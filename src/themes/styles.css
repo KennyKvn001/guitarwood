@@ -1,0 +1,716 @@
+/* Copyright 2026 Earwood */
+.styleView {
+  --edge: clamp(15px, 2vw, 25px);
+  --toast: #f6dfbb;
+  --gold-ink: #70401f;
+}
+.styleHead,
+.styleSteps,
+.styleExtras,
+.styleChallenge,
+.styleTempo,
+.rhythmTransport,
+.styleForm,
+.rhythmKey,
+.editStrokes,
+.gripNotes,
+.nowStroke,
+.listeningTask,
+.compareRhythm {
+  display: flex;
+  align-items: center;
+}
+.styleHead {
+  gap: clamp(14px, 2vw, 25px);
+  margin-bottom: 21px;
+}
+.styleHead h1 {
+  font-size: clamp(33px, 3.3vw, 46px);
+  line-height: 1.06;
+  letter-spacing: -0.047em;
+  margin: 0 0 6px;
+}
+.styleHead p {
+  margin: 0;
+  max-width: 49ch;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.styleCover {
+  flex: none;
+  width: clamp(73px, 6.7vw, 86px);
+  position: relative;
+  margin-right: 13px;
+  isolation: isolate;
+}
+.styleCover svg {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow:
+    0 1px 2px #2b170867,
+    0 4px 9px #2b170823;
+}
+.styleCover::before {
+  content: "";
+  position: absolute;
+  right: -16px;
+  width: 92%;
+  height: 92%;
+  border-radius: 50%;
+  top: 4%;
+  background: repeating-radial-gradient(
+    #31231d,
+    #31231d 1px,
+    #14100f 1px,
+    #14100f 2px
+  );
+  z-index: -1;
+  box-shadow: 0 2px 7px #2d170535;
+}
+.styleCover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: var(--timber) left center/270%;
+  mix-blend-mode: soft-light;
+  opacity: 0.48;
+}
+.styleExtras {
+  margin-left: auto;
+  gap: 8px;
+  flex: none;
+}
+.styleExtras button,
+.listeningTask button,
+.gripNotes button,
+.editStrokes button,
+.rhythmTransport .repeatStyle {
+  background: var(--white);
+  color: var(--chestnut);
+  border: 1px solid var(--rule);
+  font-weight: 650;
+  font-size: 13px;
+  padding: 10px 12px;
+}
+.styleExtras button:hover,
+.listeningTask button:hover,
+.gripNotes button:hover,
+.editStrokes button:hover,
+.rhythmTransport .repeatStyle:hover {
+  background: var(--mint);
+}
+.styleSteps {
+  gap: 5px;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 0 0;
+  margin-bottom: 16px;
+}
+.styleSteps button {
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  border-radius: 0;
+  position: relative;
+  flex: 1;
+  gap: 9px;
+  padding: 10px 5px 14px;
+  justify-content: center;
+}
+.styleSteps i {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  font: 650 12px "DM Sans Variable";
+  border: 1px solid #d3c1aa;
+  border-radius: 50%;
+  background: #fffcf588;
+  color: #7b604a;
+}
+.styleSteps button:is([aria-pressed="true"], :hover) {
+  color: var(--copper);
+}
+.styleSteps button[aria-pressed="true"] i {
+  color: var(--white);
+  border-color: var(--copper);
+  background: var(--copper);
+}
+.styleSteps button[aria-pressed="true"]::after {
+  content: "";
+  height: 3px;
+  background: currentColor;
+  position: absolute;
+  inset: auto 0 -1px;
+  border-radius: 4px 4px 0 0;
+}
+.styleCoach {
+  padding: 16px var(--edge) 17px;
+  background: linear-gradient(115deg, #efe0c9, #f7e9d2);
+  border: 1px solid #e4d2b7;
+  border-radius: 16px;
+}
+.styleCoach h2 {
+  font-size: clamp(20px, 2vw, 25px);
+  line-height: 1.13;
+  margin: 0;
+}
+.styleCoach .between {
+  gap: 10px;
+}
+.styleCoach .next {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.styleCoach p {
+  color: #473529;
+  margin: 4px 0 11px;
+  line-height: 1.47;
+}
+.styleChallenge {
+  font-size: 14px;
+  color: var(--gold-ink);
+  line-height: 1.45;
+  gap: 10px;
+  font-weight: 500;
+}
+.styleChallenge b {
+  flex: none;
+  font-size: 12px;
+  color: var(--copper);
+  border-radius: 6px;
+  padding: 4px 9px;
+  background: #fffaf1bd;
+}
+article.styleDesk {
+  margin: 16px 0 0;
+  padding: 0 var(--edge) 17px;
+  overflow: visible;
+}
+.rhythmTransport {
+  padding: 15px 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rhythmTransport .play {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  background: var(--copper);
+  color: var(--white);
+  justify-content: center;
+}
+.rhythmTransport .play:hover {
+  background: var(--chestnut);
+}
+.rhythmTransport .play svg.lucide-play {
+  margin-left: 2px;
+}
+.rhythmTransport .repeatStyle {
+  height: 40px;
+  padding: 10px;
+}
+.rhythmTransport .repeatStyle[aria-pressed="true"],
+.editStrokes button[aria-pressed="true"] {
+  background: var(--chestnut);
+  color: var(--white);
+  border-color: var(--chestnut);
+}
+.styleTempo {
+  margin-left: auto;
+  gap: 10px;
+}
+.styleTempo b {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  min-width: 56px;
+  color: var(--muted);
+}
+.styleTempo input {
+  width: clamp(75px, 9vw, 131px);
+  accent-color: var(--copper);
+  margin: 0;
+}
+.compareRhythm {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f1e7d8;
+}
+.compareRhythm button {
+  font-size: 13px;
+  padding: 7px 11px;
+  color: var(--muted);
+  background: none;
+  border-radius: 7px;
+}
+.compareRhythm button[aria-pressed="true"] {
+  color: var(--copper);
+  background: var(--white);
+  box-shadow: 0 1px 3px #46210b21;
+}
+.styleForm {
+  gap: 5px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.styleForm:has(:nth-child(5)) {
+  grid-template-columns: repeat(12, 1fr);
+}
+.styleForm button {
+  flex: 1;
+  flex-direction: column;
+  padding: 6px 0 8px;
+  gap: 1px;
+  background: var(--pale);
+  border: 1px solid #e8dbc7;
+  font-size: 15px;
+  color: var(--chestnut);
+  font-weight: 730;
+}
+.styleForm button small {
+  font-size: 11px;
+  line-height: 1.15;
+  font-weight: 560;
+}
+.styleForm button:hover,
+.rhythmGrid button:hover {
+  background: var(--mint);
+}
+.styleForm button[aria-pressed="true"] {
+  background: var(--oiled);
+  color: #ffdc9e;
+  border-color: #492814;
+}
+.styleForm button[aria-pressed="true"] small {
+  color: #fcddba;
+}
+.countDesk {
+  margin: 15px 0 12px;
+}
+.rhythmGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.rhythmGrid > div {
+  display: flex;
+  gap: 2px;
+}
+.rhythmGrid button {
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: 5px 0;
+  gap: 3px;
+  font-size: 15px;
+  background: #f8f1e6;
+  color: var(--copper);
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.rhythmGrid .hit-rest {
+  background: #faf8f3;
+  color: #c5b59f;
+}
+.rhythmGrid button small {
+  font-size: 12px;
+  font-weight: 570;
+  line-height: 1.2;
+}
+.rhythmGrid button:first-child small {
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 790;
+}
+.rhythmGrid button[aria-pressed="true"] {
+  border-color: #c88135;
+  background: #fada9e;
+  color: #542708;
+}
+.rhythmGrid b {
+  font:
+    680 14px/1.15 "DM Sans Variable",
+    sans-serif;
+}
+.rhythmKey {
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.rhythmKey span {
+  color: var(--muted);
+  gap: 5px;
+  font-size: 12px;
+}
+.rhythmKey span b {
+  color: var(--copper);
+  font-size: 13px;
+}
+.nowStroke {
+  border-top: 1px solid var(--rule);
+  padding-top: 13px;
+  gap: 12px;
+}
+.nowStroke button {
+  flex: none;
+  font-size: 16px;
+  background: var(--mint);
+  color: var(--chestnut);
+  padding: 12px 15px;
+}
+.nowStroke b {
+  font-size: 13px;
+}
+.nowStroke small {
+  font-size: 12px;
+  line-height: 1.45;
+  display: block;
+  padding-top: 2px;
+}
+.styleDesk .instrument {
+  margin: 14px 0 0;
+  padding-top: 0;
+  border-top: none;
+}
+.styleDesk .underNeck {
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+.chordCheck {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.chordCheck h3,
+.listeningTask h3 {
+  margin: 4px 0;
+  font-size: 21px;
+}
+.gripNotes,
+.editStrokes {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.editGroove {
+  margin: 12px 0 15px;
+  padding: 13px;
+  border-radius: 10px;
+  background: var(--pale);
+}
+.editGroove p {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+.editStrokes button {
+  padding: 9px 10px;
+}
+.editStrokes .restoreBar {
+  margin-left: auto;
+  background: none;
+}
+.listeningTask {
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px var(--edge);
+  border-bottom: 1px solid var(--rule);
+}
+.listeningTask button {
+  flex: none;
+}
+.listeningTask label {
+  color: var(--copper);
+  margin: 0 0 9px;
+}
+.listeningTask p {
+  max-width: 64ch;
+  font-size: 14px;
+  margin: 4px 0;
+}
+.listeningTask a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-weight: 650;
+  font-size: 13px;
+}
+@media (min-width: 901px) and (max-height: 950px) {
+  aside {
+    padding-block: 17px;
+  }
+  .brand {
+    margin-bottom: 19px;
+  }
+  nav {
+    margin-bottom: 13px;
+  }
+  nav button {
+    min-height: 35px;
+    padding-block: 8px;
+    margin-bottom: 0;
+  }
+  nav label {
+    margin-top: 19px;
+  }
+}
+@media (max-width: 1090px) {
+  .styleExtras {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+  .styleExtras button {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+  .styleHead p,
+  .styleCoach p {
+    font-size: 14px;
+  }
+  .styleChallenge {
+    font-size: 13px;
+  }
+  .rhythmTransport {
+    gap: 7px;
+  }
+}
+@media (max-width: 700px) {
+  .styleHead {
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-bottom: 10px;
+  }
+  .styleHead > div:nth-child(2) {
+    flex: 1;
+  }
+  .styleExtras {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  .styleHead h1 {
+    font-size: 31px;
+  }
+  .styleHead p {
+    font-size: 13px;
+  }
+  .styleSteps {
+    gap: 0;
+    margin-bottom: 12px;
+  }
+  .styleSteps button {
+    font-size: 12px;
+    gap: 5px;
+    flex-direction: column;
+    padding: 8px 0 10px;
+  }
+  .styleSteps i {
+    width: 21px;
+    height: 21px;
+    font-size: 11px;
+  }
+  .styleCoach {
+    padding: 13px 14px;
+  }
+  .styleCoach .next {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+  .styleCoach .stepActions {
+    gap: 4px;
+  }
+  .styleCoach .between {
+    align-items: flex-start;
+  }
+  .styleCoach p {
+    margin-top: 9px;
+  }
+  .styleChallenge {
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .rhythmTransport {
+    gap: 8px;
+  }
+  .styleForm:has(:nth-child(5)) {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .rhythmGrid {
+    gap: 4px;
+  }
+  .rhythmGrid:has(> div > :nth-child(3)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .styleTempo {
+    flex: 1;
+    min-width: 130px;
+    justify-content: end;
+  }
+  .styleTempo input {
+    flex: 1;
+    min-width: 50px;
+    max-width: 145px;
+  }
+  .styleDesk .instrument {
+    margin-inline: 0;
+  }
+  .listeningTask {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-inline: 5px;
+  }
+  .topline:has(+ .workspace .styleView) .switcher button {
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 485px) {
+  .compareRhythm {
+    order: 4;
+  }
+  .rhythmTransport:has(.compareRhythm) .styleTempo {
+    order: 5;
+  }
+  .rhythmTransport:has(.compareRhythm) .repeatStyle {
+    margin-right: auto;
+  }
+  .styleView {
+    --edge: 12px;
+  }
+  .styleCoach:has(.backStep) .between {
+    flex-wrap: wrap;
+  }
+  .styleCoach:has(.backStep) .stepActions {
+    order: -1;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .styleHead h1 {
+    font-size: 27px;
+  }
+  .styleCover {
+    width: 59px;
+  }
+  .rhythmKey {
+    gap: 6px 12px;
+  }
+  .styleForm {
+    gap: 4px;
+  }
+  .styleForm button {
+    font-size: 14px;
+  }
+  .styleDesk .instrument small {
+    white-space: normal;
+  }
+  .compareRhythm button {
+    padding: 7px 8px;
+  }
+}
+.layerMix,
+.grooveChange {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+.layerMix small,
+.grooveChange small {
+  font-size: 13px;
+}
+.layerMix .chordStrip button {
+  border-radius: 7px;
+  border: 0;
+  width: auto;
+  color: var(--muted);
+  padding: 8px 11px;
+}
+.layerMix .chordStrip button[aria-pressed="true"] {
+  color: var(--white);
+}
+.grooveChange label {
+  color: var(--copper);
+}
+.grooveChange b {
+  font-size: 14px;
+  border-left: 1px solid #d8c4ac;
+  padding-left: 12px;
+}
+.gripNotes {
+  margin-top: 12px;
+}
+.gripNotes button {
+  text-align: left;
+}
+.gripNotes button small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.gripNotes button[aria-pressed="true"] {
+  border-color: #cd9653;
+  background: #fae9cc;
+}
+.degreeHelp {
+  font-size: 14px;
+  min-height: 42px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 15px;
+}
+.topline .switcher button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.topline .switcher {
+  flex: none;
+}
+@media (max-width: 535px) {
+  .topline:has(.switcher) .breadcrumb {
+    max-width: 23%;
+    overflow-wrap: anywhere;
+  }
+  .grooveChange {
+    gap: 7px;
+  }
+  .layerMix .chordStrip button {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 414px) {
+  .topline:has(.switcher) .breadcrumb {
+    display: none;
+  }
+  .topline .switcher {
+    margin-right: auto;
+  }
+  .gripNotes button {
+    flex: 1;
+    min-width: 115px;
+  }
+}
+@media (max-width: 349px) {
+  .topline:has(.switcher) .mobileTune:not(.compactUpload) {
+    display: none;
+  }
+  .topline .switcher button {
+    font-size: 11px;
+  }
+  .layerMix .chordStrip {
+    flex-wrap: wrap;
+  }
+}
+.listeningTask p.styleTransfer {
+  margin-top: 9px;
+  margin-bottom: 6px;
+}
+.styleTransfer b {
+  color: var(--copper);
+  display: block;
+}

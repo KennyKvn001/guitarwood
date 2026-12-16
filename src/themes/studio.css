@@ -1,0 +1,1372 @@
+/* Copyright 2026 Earwood */
+:root {
+  --ink: #1c322f;
+  --pine: #113531;
+  --mint: #dfede5;
+  --pale: #f2f5f0;
+  --rule: #e1e4da;
+  --muted: #586860;
+  --gold: #ffc969;
+  --paper: #f8f8f3;
+  --white: #fff;
+  --gutter: clamp(18px, 3.7vw, 62px);
+  --rail: 248px;
+}
+body {
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 15px;
+}
+main {
+  width: 100%;
+  display: grid;
+  margin: 0;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  gap: 0;
+}
+button,
+summary,
+select {
+  font-size: 14px;
+  letter-spacing: -0.012em;
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+button:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+a:focus-visible,
+input:focus-visible,
+.selectTitle:focus-within {
+  outline: 3px solid #e39936;
+  outline-offset: 2px;
+}
+select {
+  font: inherit;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  background: white;
+  border: 1px solid var(--rule);
+  height: 36px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+p,
+small,
+span {
+  color: var(--muted);
+}
+p {
+  line-height: 1.54;
+  margin: 8px 0 14px;
+}
+h1 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 570;
+  margin: 3px 0 7px;
+}
+h2,
+h3 {
+  font-weight: 590;
+  letter-spacing: -0.03em;
+}
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+aside {
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--pine);
+  color: white;
+  border: none;
+  border-radius: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 25px 15px 18px;
+  margin: 0;
+}
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 10px 27px;
+}
+.brand strong {
+  font-weight: 570;
+  font-size: 29px;
+  letter-spacing: -0.045em;
+}
+.brand > svg {
+  width: 36px;
+  height: 36px;
+  color: var(--pine);
+  background: var(--gold);
+  padding: 6px;
+  border-radius: 51% 48% 52% 10%;
+  transform: rotate(-8deg);
+}
+.songLink,
+.tuneLink {
+  padding: 12px 13px;
+  justify-content: start;
+  border: 1px solid #ffffff28;
+  color: var(--gold);
+  margin: 0 3px 2px;
+  gap: 11px;
+}
+.songLink svg:last-child,
+.tuneLink svg:last-child {
+  margin-left: auto;
+}
+.tuneLink:hover,
+.tuneLink[aria-pressed="true"] {
+  background: #ffffff13;
+}
+nav {
+  display: block;
+  overflow: visible;
+  margin-bottom: 26px;
+}
+nav label {
+  color: #9eb8ae;
+  margin: 24px 13px 9px;
+  font-size: 10.5px;
+}
+nav button {
+  width: 100%;
+  padding: 10px 12px;
+  gap: 12px;
+  margin: 0 0 2px;
+  font-weight: 510;
+  font-size: 14px;
+  color: #deebe4;
+  min-height: 39px;
+  white-space: normal;
+}
+nav button:hover {
+  background: #ffffff0d;
+}
+nav i,
+.selected i {
+  display: grid;
+  width: 21px;
+  height: auto;
+  color: #8eafa4;
+  border-radius: 0;
+  font-size: 12px;
+  background: none;
+  font-variant-numeric: tabular-nums;
+}
+nav i svg {
+  color: #ffd285;
+}
+nav .selected,
+nav .selected:hover {
+  background: #2e554c;
+  color: #fff;
+  font-weight: 700;
+}
+nav .selected i {
+  color: var(--gold);
+}
+nav .selected:after {
+  content: "";
+  background: var(--gold);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-left: auto;
+}
+.progress {
+  margin: auto 11px 0;
+  font-size: 12px;
+  font-weight: 540;
+  color: #b3ccc3;
+}
+.progress b {
+  color: white;
+  font-weight: 650;
+}
+.progress progress {
+  width: 100%;
+  height: 5px;
+  margin: 10px 0 0;
+}
+.progress progress::-webkit-progress-bar {
+  background: #ffffff26;
+}
+.progress progress::-webkit-progress-value {
+  background: var(--gold);
+}
+.topline {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  background: #ffffff94;
+  min-height: 66px;
+  padding: 10px var(--gutter);
+}
+.breadcrumb {
+  font-size: 14px;
+  font-weight: 730;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+}
+.breadcrumb span {
+  font-size: 14px;
+  font-weight: 490;
+}
+.switcher {
+  margin: 0;
+  padding: 3px;
+  gap: 0;
+  border-radius: 10px;
+  background: #ebeee8;
+}
+.switcher button {
+  font-size: 13px;
+  padding: 7px 17px;
+}
+.switcher button[aria-pressed="true"] {
+  color: var(--pine);
+  box-shadow: 0 1px 4px #10251d1a;
+}
+.guideLink,
+.mobileTune {
+  color: var(--muted);
+  gap: 7px;
+}
+.guideLink span,
+.mobileTune span {
+  font-size: 13px;
+  font-weight: 640;
+}
+.scrim,
+.openMenu,
+.closeMenu,
+.mobileTune {
+  display: none;
+}
+.workspace {
+  margin: 0 auto;
+  max-width: 1160px;
+  padding: 26px var(--gutter) 58px;
+}
+article,
+details {
+  border-color: var(--rule);
+  border-radius: 16px;
+}
+.teacher,
+.tuningPage {
+  padding: 0;
+  background: none;
+  margin: 0;
+  border: 0;
+}
+.songHead,
+.selectTitle,
+.stepMarks,
+.stepActions,
+.tempo,
+.barControl,
+.pickInfo,
+.keyLabels,
+.targets,
+.sources,
+.assignment {
+  display: flex;
+  align-items: center;
+}
+.songHead {
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.sleeve {
+  width: 77px;
+  height: 77px;
+  flex: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px #2f17151c;
+}
+.sky {
+  fill: var(--sky, #ed814f);
+}
+.hill {
+  fill: var(--hill, #b5452f);
+}
+.sun {
+  fill: var(--sun, #ffe4a1);
+}
+.building {
+  fill: var(--building, #ffbc64);
+}
+.shadow {
+  fill: var(--night, #233c40);
+}
+.cover1 {
+  --sky: #5c8263;
+  --hill: #e5b04e;
+  --night: #123934;
+}
+.cover2 {
+  --sky: #266a7e;
+  --building: #e4b488;
+  --hill: #eb6636;
+  --night: #192f49;
+}
+.cover3 {
+  --sky: #e4a849;
+  --building: #ce603a;
+  --hill: #a5352d;
+}
+.cover4 {
+  --sky: #225284;
+  --hill: #86c1c7;
+  --night: #122c4a;
+}
+.cover5 {
+  --sky: #bb5236;
+  --hill: #ffc65f;
+  --night: #301d42;
+}
+.cover6 {
+  --sky: #70466f;
+  --hill: #ea917b;
+  --night: #302338;
+}
+.cover7 {
+  --sky: #2b685b;
+  --hill: #b8d9bf;
+}
+.cover8 {
+  --sky: #142f4d;
+  --night: #aa4145;
+  --building: #ee9c5b;
+  --hill: #cc6146;
+}
+.songTitle {
+  flex: 1;
+  min-width: 0;
+}
+.selectTitle {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  gap: 10px;
+}
+.selectTitle svg {
+  flex: none;
+  transition: transform 0.18s;
+}
+.selectTitle:hover svg {
+  transform: translateY(3px);
+}
+.selectTitle select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+}
+.songTitle small {
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.songTitle em {
+  font-style: normal;
+  padding-inline: 4px;
+}
+.stepSelect {
+  margin-left: auto;
+  min-width: 120px;
+  text-align: right;
+}
+.stepSelect label {
+  justify-content: end;
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  margin-bottom: 5px;
+}
+.stepMarks {
+  gap: 4px;
+  justify-content: end;
+}
+.stepMarks button {
+  font-size: 12px;
+  width: 27px;
+  height: 28px;
+  padding: 0;
+  color: var(--muted);
+  background: #e8ebe3;
+  font-variant-numeric: tabular-nums;
+}
+.stepMarks button:hover,
+.stepMarks button.past {
+  color: var(--blue);
+  background: #d7e5da;
+}
+.stepMarks button[aria-pressed="true"] {
+  color: white;
+  background: var(--blue);
+}
+.instruction {
+  padding: 17px 21px 18px;
+  background: #e7efe7;
+  border-radius: 14px;
+  position: relative;
+}
+.instruction h2,
+.pairGuide h2 {
+  margin: 0;
+  font-family: "DM Sans Variable", sans-serif;
+  font-weight: 750;
+  font-size: 20px;
+  letter-spacing: -0.035em;
+}
+.instruction p {
+  color: #324e44;
+  margin: 4px 0 0;
+  font-size: 15px;
+  max-width: 85ch;
+}
+.instruction .between {
+  gap: 8px;
+}
+.stepActions {
+  gap: 7px;
+  flex: none;
+}
+.next {
+  padding: 11px 15px;
+  border-radius: 9px;
+}
+.instruction .next,
+.pairGuide .next {
+  font-size: 13px;
+  padding: 9px 14px;
+}
+.backStep {
+  background: #ffffff91;
+  padding: 9px;
+  color: var(--blue);
+}
+.desk,
+.pairGuide,
+.earDrill {
+  background: var(--white);
+  margin-top: 18px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: 0 3px 10px #22392804;
+  padding: 0 20px 18px;
+}
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.transport .play {
+  background: var(--blue);
+  width: 45px;
+  height: 45px;
+  color: white;
+}
+.transport .play:hover {
+  background: #0e463a;
+}
+.transport .play svg.lucide-play {
+  margin-left: 2px;
+}
+.barControl {
+  gap: 2px;
+}
+.barControl b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.barControl button {
+  padding: 8px 5px;
+}
+.transport select {
+  font-size: 13px;
+  background: var(--pale);
+  border: 0;
+}
+.loop {
+  padding: 9px 10px;
+  color: var(--muted);
+}
+.loop span {
+  font-size: 13px;
+  font-weight: 650;
+  color: inherit;
+}
+.loop[aria-pressed="true"],
+.toolbox > button[aria-pressed="true"],
+.layers .hide[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--blue);
+}
+.tempo {
+  margin-left: auto;
+  gap: 12px;
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tempo input {
+  max-width: clamp(84px, 9vw, 150px);
+  accent-color: var(--blue);
+  height: 5px;
+  cursor: pointer;
+}
+.layers {
+  gap: 5px;
+  align-items: center;
+  margin: 12px 0 6px;
+}
+.layers button,
+.toolbox button {
+  padding: 8px 12px;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.layers button[aria-pressed="true"] {
+  background: var(--mint);
+  color: #164c3d;
+}
+.layers .hide {
+  margin-left: auto;
+}
+.instrument {
+  margin: 12px 0 4px;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.instrument .between {
+  gap: 12px;
+  margin: 0 0 5px;
+  justify-content: flex-start;
+}
+.instrument .between > b {
+  font-size: 14px;
+}
+.instrument .between button {
+  padding: 6px 8px;
+  color: var(--blue);
+  font-size: 12px;
+}
+.instrument .between button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+}
+.instrument small {
+  font-weight: 490;
+  font-size: 12px;
+}
+.keyLabels {
+  gap: 14px;
+  margin-left: auto;
+}
+.keyLabels small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+.keyLabels small:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ecad31;
+}
+.keyLabels small + small:before {
+  background: #38789e;
+}
+.teacher .instrument .between > b {
+  display: none;
+}
+.teacher .keyLabels {
+  margin-left: 0;
+  margin-right: auto;
+}
+.teacher .instrument {
+  margin: 0;
+}
+.teacher .instrument .between {
+  margin-bottom: 7px;
+}
+.instrument small[aria-live] {
+  margin: 7px 0 2px;
+}
+.guitarBody {
+  border-radius: 10px;
+  background: linear-gradient(95deg, #efae60, #e5a24a 88%, #cc8437);
+}
+.wood {
+  min-width: 500px;
+  background:
+    repeating-linear-gradient(3deg, #ffffff04 0 1px, transparent 1px 5px),
+    linear-gradient(97deg, #34231c, #5e3926 55%, #36231c);
+  padding: 5px 0 9px;
+}
+.wire button {
+  height: 34px;
+}
+.wire .pluck {
+  border-right: 2px solid #cdb69bba;
+}
+.wire .pluck:nth-child(2) {
+  border-right: 4px solid #eedabe;
+}
+.wire.numbers span {
+  line-height: 18px;
+}
+.pickInfo {
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  min-height: 39px;
+  margin: 5px 0 9px;
+  padding: 8px 12px;
+  background: #faf6eb;
+  border-radius: 8px;
+}
+.pickInfo b,
+.pickInfo small {
+  font-size: 13px;
+  color: #79501d;
+}
+.pickInfo b {
+  font-weight: 750;
+}
+.tabSheet {
+  display: flex;
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #aec2b4 transparent;
+  min-width: 0;
+  padding: 2px 0 4px;
+}
+.tabKey,
+.beatButton {
+  display: grid;
+  grid-template-rows: 23px repeat(6, 16px);
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 0;
+  padding: 2px 0 5px;
+}
+.tabKey {
+  width: 34px;
+  flex: none;
+  text-align: center;
+  background: white;
+  z-index: 2;
+  position: sticky;
+  left: 0;
+}
+.tabKey small,
+.beatButton small {
+  font-size: 12px;
+  align-self: center;
+  font-weight: 670;
+}
+.tabKey b {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--muted);
+}
+.beatButton {
+  flex: 1 0 32px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+}
+.beatButton span {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.beatButton span:before {
+  content: "";
+  height: 1px;
+  background: #d3d9d0;
+  position: absolute;
+  width: 100%;
+  top: 50%;
+}
+.beatButton b {
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 16px;
+  min-width: 20px;
+  border-radius: 4px;
+  position: relative;
+}
+.beatButton[aria-pressed="true"] {
+  background: #ffefd0;
+}
+.beatButton[aria-pressed="true"] b {
+  background: var(--gold);
+  color: #40290e;
+}
+.counting,
+.toolbox,
+.connection {
+  font-size: 13px;
+}
+.counting {
+  margin: 7px 0;
+}
+.toolbox {
+  gap: 5px 8px;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+  margin-top: 12px;
+  align-items: center;
+}
+.toolbox > button,
+.editPanel button,
+.earDrill button:not(.next) {
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+.toolbox .microphone {
+  margin: 0 0 0 auto;
+  gap: 6px;
+  max-width: 100%;
+}
+.toolbox .microphone button {
+  color: white;
+}
+.toolbox .microphone button[aria-pressed="false"] ~ small,
+.teacherMessage:empty {
+  display: none;
+}
+.teacherMessage,
+.earDrill b[role="status"] {
+  display: block;
+  color: var(--blue);
+  margin-top: 12px;
+}
+.connection {
+  margin: 10px 0 0;
+}
+.desk details {
+  padding: 0;
+  border: 0;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+.desk summary {
+  padding: 9px 0 2px;
+  gap: 8px;
+  color: var(--blue);
+  font-size: 13px;
+}
+.editPanel {
+  background: var(--pale);
+  padding: 12px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.editPanel p {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.editPanel .library {
+  gap: 8px;
+}
+.assignment {
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 4px 14px;
+}
+.assignment p {
+  margin: 4px 0 0;
+  color: var(--ink);
+}
+.assignment button {
+  background: var(--mint);
+  color: var(--blue);
+  padding: 11px 16px;
+}
+.listening {
+  border-top: 1px solid var(--rule);
+  padding: 16px 4px 0;
+}
+.listening h3 {
+  margin-top: 8px;
+  font-size: 20px;
+}
+.listening p {
+  margin: 6px 0;
+}
+.recording article {
+  padding: 0;
+  margin: 8px;
+  border: none;
+}
+.recording {
+  margin-top: 12px;
+}
+.tuningPage > p {
+  max-width: 85ch;
+}
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+}
+.pairs button {
+  background: white;
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 11px 4px;
+  font-size: 14px;
+}
+.pairs button[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+.pairs button[aria-pressed="true"] small {
+  color: #cce9dc;
+}
+.pairs button:hover:not([aria-pressed="true"]) {
+  background: var(--mint);
+}
+.pairs small {
+  font-size: 12px;
+}
+.pairGuide,
+.earDrill {
+  padding-top: 18px;
+}
+.pairGuide .between {
+  gap: 8px;
+}
+.targets {
+  gap: 18px;
+  margin: 12px 0;
+  padding: 14px;
+  background: var(--pale);
+  border-radius: 9px;
+}
+.targets div {
+  flex: 1;
+  font-weight: 750;
+  color: var(--blue);
+  font-size: 18px;
+}
+.targets small {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+}
+.advice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin: 24px 0 12px;
+}
+.advice p {
+  margin-bottom: 0;
+}
+.earDrill .library,
+.sources {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.earDrill h2 {
+  margin-bottom: 8px;
+}
+.sources {
+  margin: 22px 0;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+@media (max-width: 1100px) {
+  :root {
+    --rail: 219px;
+    --gutter: 22px;
+  }
+  aside {
+    padding: 22px 10px 16px;
+  }
+  nav button {
+    gap: 9px;
+    font-size: 13.5px;
+  }
+  .stepMarks {
+    gap: 3px;
+  }
+  .stepMarks button {
+    width: 23px;
+    height: 27px;
+  }
+  .transport {
+    gap: 8px;
+  }
+  .desk {
+    padding-inline: 15px;
+  }
+  .layers button {
+    font-size: 12.5px;
+    padding: 8px;
+  }
+  .guideLink span {
+    display: none;
+  }
+  .songHead {
+    gap: 14px;
+  }
+}
+@media (max-width: 950px) {
+  main {
+    display: block;
+  }
+  aside {
+    display: none;
+    position: fixed;
+    width: 250px;
+    z-index: 12;
+    inset: 0 auto 0 0;
+  }
+  .menuOpen aside,
+  .closeMenu,
+  .openMenu,
+  .mobileTune {
+    display: flex;
+  }
+  .menuOpen .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #11272270;
+    z-index: 11;
+    border-radius: 0;
+  }
+  .closeMenu {
+    margin-left: auto;
+  }
+  .openMenu {
+    padding: 7px;
+    margin-left: -7px;
+  }
+  .mobileTune {
+    padding: 7px;
+  }
+  .topline {
+    gap: 10px;
+    min-height: 60px;
+  }
+  .workspace {
+    padding-top: 20px;
+  }
+  .brand {
+    margin-bottom: 18px;
+  }
+  .breadcrumb span {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --gutter: 14px;
+  }
+  .stepSelect {
+    min-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .stepSelect label {
+    margin: 0;
+  }
+  .stepMarks {
+    gap: 4px;
+  }
+  .stepMarks button {
+    width: 26px;
+  }
+  .songHead {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 12px;
+  }
+  .sleeve {
+    height: 62px;
+    width: 62px;
+  }
+  .songTitle small {
+    font-size: 12px;
+  }
+  .selectTitle {
+    gap: 6px;
+  }
+  .songTitle h1 {
+    font-size: clamp(24px, 5.5vw, 29px);
+  }
+  .instruction {
+    padding: 13px 14px 14px;
+  }
+  .instruction h2,
+  .pairGuide h2 {
+    font-size: 17px;
+  }
+  .instruction p {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .instruction .next,
+  .pairGuide .next {
+    padding: 9px 11px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .desk,
+  .pairGuide {
+    margin-top: 12px;
+    padding-inline: 12px;
+  }
+  .transport {
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: space-between;
+    padding: 10px 0;
+  }
+  .transport .play {
+    width: 39px;
+    height: 39px;
+  }
+  .transport select {
+    font-size: 12px;
+    padding: 0 3px;
+  }
+  .loop {
+    padding: 8px;
+  }
+  .loop span {
+    display: none;
+  }
+  .barControl b {
+    font-size: 13px;
+  }
+  .barControl button {
+    padding: 7px 3px;
+  }
+  .tempo {
+    width: 100%;
+    gap: 12px;
+    margin: 6px 0 0;
+    justify-content: center;
+  }
+  .tempo input {
+    max-width: none;
+    min-width: 0;
+    flex: 1;
+  }
+  .layers {
+    gap: 4px;
+  }
+  .layers button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .instrument {
+    margin-inline: 0;
+  }
+  .keyLabels {
+    gap: 9px;
+  }
+  .keyLabels small {
+    font-size: 11.5px;
+  }
+  .wire button {
+    height: 36px;
+  }
+  .soundhole {
+    flex-basis: 48px;
+  }
+  .mobileTune span {
+    display: none;
+  }
+  .toolbox .microphone {
+    margin: 0;
+  }
+  .toolbox button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .advice {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pairs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .targets {
+    gap: 10px;
+  }
+  .targets div {
+    font-size: 15px;
+  }
+  .assignment {
+    gap: 12px;
+  }
+  .assignment button {
+    padding: 10px;
+  }
+}
+@media (max-width: 530px) {
+  .topline {
+    gap: 5px;
+    min-height: 54px;
+    padding-block: 7px;
+  }
+  .topline button:not(.openMenu) {
+    padding: 7px;
+  }
+  .breadcrumb {
+    font-size: 13px;
+    line-height: 1.16;
+  }
+  .switcher button {
+    font-size: 12px;
+  }
+  .workspace {
+    padding-top: 15px;
+  }
+  .stepActions {
+    gap: 4px;
+  }
+  .backStep {
+    padding: 8px 6px;
+  }
+  .instruction .next {
+    max-width: 110px;
+    line-height: 1.1;
+  }
+  .instruction .next svg {
+    flex-shrink: 0;
+  }
+  .layers {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 4px;
+    margin-top: 8px;
+  }
+  .layers button {
+    flex: none;
+  }
+  .teacher .instrument .between {
+    gap: 5px;
+  }
+  .instrument .between button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .pickInfo {
+    gap: 5px 10px;
+  }
+  .pickInfo small {
+    font-size: 12px;
+  }
+  .beatButton {
+    flex-basis: 28px;
+  }
+  .tabKey {
+    width: 24px;
+  }
+  .assignment p {
+    font-size: 14px;
+  }
+  .assignment button {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .instruction p {
+    line-height: 1.45;
+  }
+  .tuningPage .between {
+    flex-wrap: wrap;
+  }
+  .tuningPage .between button {
+    font-size: 12px;
+  }
+}
+@media (max-height: 790px) and (min-width: 951px) {
+  aside {
+    padding-block: 16px;
+  }
+  nav label {
+    margin: 15px 13px 6px;
+  }
+  nav button {
+    min-height: 33px;
+    padding-block: 8px;
+  }
+  .brand {
+    margin-bottom: 16px;
+  }
+  .workspace {
+    padding-top: 16px;
+  }
+  .songHead {
+    margin-bottom: 14px;
+  }
+  .sleeve {
+    width: 64px;
+    height: 64px;
+  }
+  .desk {
+    margin-top: 12px;
+  }
+  .transport {
+    padding: 10px 0;
+  }
+  .instruction {
+    padding-block: 12px;
+  }
+  .wire button {
+    height: 31px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.cover9 {
+  --sky: #264963;
+  --hill: #658878;
+  --night: #102635;
+}
+.cover10 {
+  --sky: #a4412d;
+  --hill: #cea243;
+  --night: #283632;
+}
+.cover11 {
+  --sky: #5a344e;
+  --hill: #e09977;
+  --night: #282635;
+}
+@media (max-width: 950px) and (min-width: 701px) {
+  .breadcrumb .midBrand {
+    display: block;
+    font:
+      570 20px "Fraunces Variable",
+      serif;
+    letter-spacing: -0.05em;
+    border-right: 1px solid #ced6cf;
+    padding-right: 14px;
+  }
+  .songHead {
+    margin-bottom: 14px;
+  }
+  .sleeve {
+    width: 68px;
+    height: 68px;
+  }
+  .instruction {
+    padding-block: 13px;
+  }
+  .desk {
+    margin-top: 14px;
+  }
+  .transport {
+    padding: 10px 0;
+  }
+  .teacher .instrument .between {
+    margin-bottom: 3px;
+  }
+}
+@media (max-width: 640px) {
+  .wire .pluck:nth-child(2),
+  .wire.numbers span:nth-child(2) {
+    position: sticky;
+    left: 29px;
+    z-index: 2;
+    background: #41291e;
+  }
+  .stepMarks {
+    gap: 3px;
+  }
+  .stepMarks button {
+    width: 23px;
+    min-height: 30px;
+  }
+  .songHead .stepSelect {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .wire .pluck:nth-child(2) {
+    padding-right: 1px;
+  }
+  .teacher .instrument small[aria-live] {
+    font-size: 11.5px;
+  }
+}
+.midBrand {
+  display: none;
+}
+.studyPiece {
+  color: var(--blue);
+  margin-top: 6px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+.studyPiece:hover {
+  background: #d5e4d5;
+}
+@media (max-width: 380px) {
+  .stepMarks {
+    gap: 2px;
+  }
+  .stepMarks button {
+    width: 21px;
+  }
+  .instruction .next {
+    max-width: 100px;
+  }
+}

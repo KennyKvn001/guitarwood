@@ -1,0 +1,1051 @@
+/* Copyright 2026 Earwood */
+:root {
+  --timber: url("./workshop.jpg");
+  --ink: #33241d;
+  --pine: #2b1a12;
+  --mint: #f3e4ce;
+  --pale: #f9f3e9;
+  --paper: #f6f1e8;
+  --white: #fffcf7;
+  --rule: #e1d5c5;
+  --muted: #726153;
+  --gold: #f3be6e;
+  --copper: #8a461f;
+  --chestnut: #58351f;
+  --oiled:
+    linear-gradient(105deg, #26150dee, #301c11b8),
+    var(--timber) left center/260% 100%;
+  --panel-shadow: 0 4px 12px #4d260606, 0 1px 2px #4d260609;
+}
+body {
+  --blue: var(--copper);
+  background:
+    radial-gradient(ellipse at 70% 0%, #fffcf5aa, transparent 80%), var(--paper);
+}
+aside {
+  background:
+    linear-gradient(170deg, #271913b8, #26170ff2),
+    var(--timber) left top/990px 500px;
+  box-shadow: inset -1px 0 #100906a1;
+}
+.brand strong,
+.midBrand {
+  color: #fff4e3;
+}
+.brand > svg {
+  background: linear-gradient(135deg, #ffdb98, #db903d);
+  box-shadow: 0 3px 9px #0c050533;
+}
+nav button {
+  color: #f1e1ce;
+}
+nav i,
+nav label,
+.progress {
+  color: #cbb29b;
+}
+nav .selected,
+nav .selected:hover {
+  background: #f4bf6a21;
+  box-shadow: inset 0 0 0 1px #f4bf6a28;
+  color: #fff2d7;
+}
+.songLink,
+.songLink[aria-pressed="true"],
+.songLink:hover {
+  background: linear-gradient(120deg, #f9d18e, #e3a251);
+  color: #321d0e;
+  box-shadow:
+    inset 0 1px #ffe5bc,
+    0 2px 7px #17090138;
+}
+.tuneLink {
+  color: #ffe0ac;
+}
+.menuOpen .scrim {
+  background: #25170d7a;
+}
+.topline {
+  background: #fffbf2e6;
+  border-bottom-color: #dacbb7;
+}
+.breadcrumb .midBrand {
+  color: var(--ink);
+  border-right-color: var(--rule);
+}
+.topline .songBack,
+.compactUpload,
+.switcher,
+.topline .switcher {
+  background: #f0e5d4;
+  color: var(--chestnut);
+}
+.topline .switcher button[aria-pressed="true"] {
+  background: var(--white);
+}
+button:hover,
+summary:hover,
+.studyPiece:hover,
+.stepMarks button.past,
+.stepMarks button:hover {
+  background-color: var(--mint);
+}
+.topline button:hover {
+  background-color: #e9d8c0;
+}
+button.next:hover,
+.transport .play:hover,
+.songActions button.next:hover:not(:disabled) {
+  background: var(--chestnut);
+  color: white;
+}
+aside button:not(.songLink, .selected):hover {
+  background: #ffffff12;
+}
+article:not(.teacher, .tuningPage, .songStudio),
+.desk,
+.pairGuide,
+.earDrill,
+.studioBoard,
+.warmup,
+details:not(.barEditor, .chordColors, .studioBoard > details) {
+  background-color: var(--white);
+  box-shadow: var(--panel-shadow);
+  border-color: var(--rule);
+}
+.instruction {
+  background: linear-gradient(112deg, #f0e2cc, #f7ecda);
+  border: 1px solid #e6d6bf;
+}
+.instruction p {
+  color: #554331;
+}
+.instruction h2 {
+  color: var(--ink);
+}
+.stepMarks button,
+.pathSteps i {
+  background: #e9dece;
+}
+.layers button[aria-pressed="true"],
+.coach[aria-pressed="true"],
+.stepMarks button.past,
+.transport .loop[aria-pressed="true"],
+.assignment,
+.player,
+.pickInfo {
+  background: var(--mint);
+  color: var(--chestnut);
+}
+.tabSheet {
+  scrollbar-color: #b69b79 transparent;
+}
+.tabSheet .beatButton[aria-pressed="true"],
+.teacher .beatButton[aria-pressed="true"] {
+  background: #f9e1b6;
+}
+.desk,
+.warmup,
+.studioBoard,
+.pairGuide,
+.earDrill {
+  box-shadow: var(--panel-shadow);
+}
+.songCover {
+  min-height: clamp(300px, 25vw, 365px);
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(92deg, #170e08af 0%, #21120755 44%, transparent 69%),
+    var(--timber) center center/cover;
+  color: #fff9eb;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 0 1px #4a2604a3,
+    0 5px 16px #4724081c;
+  overflow: hidden;
+  position: relative;
+}
+.songCover.dragging {
+  outline: 4px dashed var(--gold);
+  outline-offset: -10px;
+}
+.coverCopy {
+  padding: clamp(28px, 3.4vw, 50px);
+  max-width: 66%;
+}
+.coverCopy label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #f1c283;
+}
+.coverCopy h1 {
+  font-family: "Fraunces Variable", serif;
+  font-size: clamp(40px, 4.2vw, 62px);
+  font-weight: 510;
+  line-height: 1.07;
+  letter-spacing: -0.05em;
+  margin: 14px 0 10px;
+  text-wrap: balance;
+}
+.coverCopy h1 em {
+  font-weight: 440;
+  color: #f5c27f;
+  white-space: nowrap;
+}
+.coverCopy p {
+  color: #fff1dda8;
+  color: #f2e3d2;
+  font-size: clamp(14px, 1.16vw, 16px);
+  max-width: 41ch;
+  margin: 0 0 24px;
+}
+.uploadActions {
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+.uploadActions button {
+  font-size: 14px;
+  min-height: 45px;
+  padding: 12px 17px;
+  border: 1px solid transparent;
+  gap: 9px;
+  border-radius: 10px;
+}
+.chooseTrack {
+  color: #2b1708;
+  background: linear-gradient(#ffdb9c, #efb361);
+  box-shadow:
+    inset 0 1px 0 #ffebbf,
+    0 2px 5px #25170f42;
+}
+.chooseTrack:hover {
+  background: #ffdfaa;
+}
+.tryTrack {
+  color: #fff6e5;
+  background: #2a140c57;
+  border-color: #ffedd695 !important;
+  backdrop-filter: blur(9px);
+}
+.tryTrack:hover {
+  background: #573620cc;
+}
+.coverCopy small {
+  display: block;
+  color: #dfc9b3;
+  font-size: 12px;
+  font-weight: 460;
+  margin-top: 11px;
+}
+.lessonSequence {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding: 24px 8px;
+  gap: 12px;
+  justify-content: space-between;
+}
+.lessonSequence li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--chestnut);
+  white-space: nowrap;
+}
+.lessonSequence li:not(:last-child) {
+  flex: 1;
+  justify-content: start;
+}
+.lessonSequence li svg {
+  color: #9c602e;
+}
+.lessonSequence li svg + svg {
+  color: #aa9478;
+  margin: 0 auto;
+}
+.warmup {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: 21px 23px 17px;
+}
+.warmHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.warmHeading h2 {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  margin: 0;
+  font-weight: 550;
+}
+.warmHeading p {
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+.chordStrip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--rule);
+  background: #f6ecdd;
+  padding: 4px;
+  border-radius: 11px;
+}
+.chordStrip button {
+  height: 33px;
+  min-width: 36px;
+  color: var(--chestnut);
+  font-size: 14px;
+  padding: 6px 9px;
+}
+.chordStrip button[aria-pressed="true"] {
+  background: var(--chestnut);
+  color: #fff9ee;
+  box-shadow: 0 2px 4px #3b201427;
+}
+.chordStrip button:last-child {
+  border-left: 1px solid #d9c6ae;
+  border-radius: 0;
+  color: var(--copper);
+}
+.warmup .instrument > .between {
+  display: none;
+}
+.warmup .instrument {
+  margin: 16px 0 0;
+}
+.warmup .instrument small[aria-live] {
+  margin-top: 12px;
+}
+.privacyLine {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 17px auto 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.privacyLine svg {
+  flex: none;
+}
+.guitarBody {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #d599491c 0 2px,
+      #f5dca318 2px 4px,
+      #ad712b12 4px 5px,
+      transparent 5px 8px
+    ),
+    linear-gradient(120deg, #fad48a, #e9b96a 80%, #d59342);
+  border: 1px solid #3c2013;
+  box-shadow:
+    0 2px #422312,
+    0 4px 9px #40240e24,
+    inset 0 1px #ffe3a0;
+  isolation: isolate;
+}
+.wood {
+  background:
+    linear-gradient(100deg, #27140dc9, #401c0d6e 47%, #190f0bcc),
+    var(--timber) left center/257% 120%;
+  box-shadow:
+    inset 0 8px 10px #12060068,
+    inset 0 -6px 7px #1408026e;
+  border-right: 3px solid #251710;
+}
+.wire {
+  grid-template-columns: 29px 37px 1.31fr 1.24fr 1.17fr 1.11fr 1.05fr 1fr 0.94fr 0.89fr 0.84fr 0.79fr 0.75fr 0.7fr;
+}
+.wire .pluck {
+  border-right: 3px solid transparent;
+  border-image: linear-gradient(90deg, #866847, #f0dbbd 55%, #9c8063 95%) 1;
+  box-shadow: inset -3px 0 3px #1308042e;
+}
+.wire .pluck:nth-child(2) {
+  border-image: none;
+  border-right: 5px solid #f6e5bd;
+  box-shadow: 2px 0 4px #281304ab;
+}
+.wire button.openString {
+  background: #26140c98;
+  color: #fbe0bc;
+}
+.wire.numbers span {
+  color: #fce2bc;
+}
+.wire .pluck:before,
+.soundhole button:after {
+  right: -3px;
+  background: linear-gradient(#fffde9, #c6a782);
+  box-shadow:
+    0 1px 2px #130802e0,
+    0 3px 3px #15080399;
+  z-index: 1;
+}
+.wire:nth-child(n + 5) .pluck:before,
+.soundhole button:nth-child(n + 4):after {
+  background: linear-gradient(#ffdf91, #dab275 49%, #a07845);
+  box-shadow: 0 2px 2px #1c0c03b0;
+}
+.wire .pluck span {
+  z-index: 2;
+  font-size: 12px;
+}
+.pluck.shapeDot span {
+  background: #346987;
+  border-color: #9ac9e5;
+}
+.pluck.soundingNote span,
+.pluck:active span {
+  background: linear-gradient(#ffe6a0, #efb451);
+  border: 1px solid #ffe2a1;
+  box-shadow:
+    inset 0 -2px 2px #ad682c44,
+    0 0 0 3px #f1bf6347,
+    0 3px 4px #18080096;
+  color: #3a1e0b;
+}
+.pluck.missedPitch span {
+  background: #b93424;
+  border: 2px dashed #ffd1c1;
+  box-shadow: 0 0 0 3px #f184746b;
+  color: white;
+}
+.soundhole {
+  flex-basis: clamp(80px, 10vw, 130px);
+}
+.soundhole:before {
+  inset: 0 -12px;
+  clip-path: inset(0 12px);
+  background: radial-gradient(
+    circle closest-side,
+    #0f0805 0%,
+    #25130d 55%,
+    #140803 61%,
+    #100706 64%,
+    #ae723e 65%,
+    #f8d497 66%,
+    #472511 67%,
+    #29160c 69%,
+    #e7bb73 70%,
+    #653614 71%,
+    #8b582b 75%,
+    #26160a 76%,
+    #ffe7ac 77%,
+    #4b2a14 78%,
+    #e6b26b 79%,
+    transparent 80%
+  );
+}
+.songStudio .fileHeading {
+  padding: 15px 21px;
+  background:
+    linear-gradient(90deg, #1e0d03b5, #23120973 50%, #2f160664),
+    var(--timber) center 37% / cover;
+  color: #fff4dd;
+  border-radius: 15px;
+  box-shadow: 0 3px 6px #4b2b1617;
+}
+.fileHeading label {
+  color: var(--gold);
+  font-size: 10px;
+}
+.fileHeading .disc {
+  color: #f6bd70;
+  background: repeating-radial-gradient(
+    #2d1910 0 3px,
+    #643e27 4px,
+    #271409 5px
+  );
+  border: 1px solid #f5cb8959;
+}
+.fileHeading button {
+  background: #201005af;
+  color: var(--white);
+  border: 1px solid #fff4dd60;
+  backdrop-filter: blur(7px);
+}
+.fileHeading button:hover {
+  background: #412318;
+}
+.fileHeading h1 {
+  font-size: clamp(23px, 2.2vw, 31px);
+}
+.pathSteps {
+  margin: 12px 0 14px;
+}
+.pathSteps button {
+  font-size: 13px;
+}
+.pathSteps button[aria-pressed="true"] {
+  color: var(--copper);
+  border-bottom-color: var(--copper);
+}
+.pathSteps button[aria-pressed="true"] i {
+  background: var(--copper);
+}
+.pathSteps i {
+  height: 22px;
+}
+.pathSteps button:last-child i {
+  background: var(--chestnut);
+  color: var(--white);
+}
+.songStudio .instruction {
+  padding: 14px 18px;
+}
+.songStudio .instruction h2 {
+  font-family: "Fraunces Variable", serif;
+  font-weight: 540;
+  font-size: 23px;
+}
+.barWalk {
+  margin-top: 8px;
+  border-top: 1px solid #d6bf9e99;
+  padding-top: 7px;
+}
+.walkToggle {
+  gap: 7px;
+  color: var(--copper);
+  padding: 4px 0;
+  font-size: 14px;
+}
+.walkToggle[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.walkContent p,
+.walkContent small {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.walkContent p {
+  margin-top: 3px;
+}
+.walkBeats,
+.walkNotes,
+.walkFoot {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-top: 9px;
+}
+.walkBeats button,
+.walkNotes button {
+  background: #fffaf2ce;
+  border-radius: 9px;
+  border: 1px solid #dfcaaf;
+  color: var(--chestnut);
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.walkNotes button:hover,
+.walkBeats button:hover {
+  background: #fff9e6;
+  border-color: #b97234;
+}
+.walkBeats button small {
+  font-size: 11.5px;
+}
+.walkNotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+}
+.walkNotes button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  text-align: left;
+  gap: 3px 10px;
+  align-items: center;
+}
+.walkNotes button span {
+  font-size: 11px;
+  gap: 5px;
+  color: var(--copper);
+  font-weight: 680;
+}
+.walkNotes button b {
+  font-size: 15px;
+  text-align: right;
+}
+.walkNotes button small {
+  grid-column: 1/-1;
+  font-size: 12px;
+  color: var(--ink);
+}
+.walkNotes button small:last-child {
+  color: var(--muted);
+}
+.walkFoot {
+  align-items: center;
+  font-size: 13px;
+  justify-content: space-between;
+}
+.walkFoot small {
+  font-size: 12px;
+  flex: 1;
+  min-width: 200px;
+}
+.walkFoot b {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: var(--copper);
+}
+.walkFoot .next {
+  flex: none;
+}
+.coachNotice {
+  font-size: 13px;
+  background: var(--pale);
+  color: var(--chestnut);
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.recordDeck {
+  margin-bottom: 10px;
+}
+.studioBoard .timeline time {
+  color: var(--chestnut);
+}
+.songWave svg {
+  fill: #c4a080;
+}
+.songWave .past {
+  fill: #754226;
+}
+.songWave .waveRange {
+  fill: #ffdd95;
+}
+.studioBoard .songActions button[aria-pressed="true"]:not(.next),
+.studioBoard .songActions button:hover:not(.next, :disabled) {
+  border-color: #d9b98a;
+  background: #f5e5ca;
+  color: #753c15;
+}
+.studioBoard .songActions button:not(.next),
+.studioBoard .songActions select {
+  background-color: var(--white);
+}
+.studioBoard .songActions button.next,
+.studioBoard button.next {
+  background-color: var(--chestnut);
+  color: #fff7e5;
+}
+.studioBoard .songActions button.next:hover,
+.studioBoard button.next:hover {
+  background: #733a1b;
+}
+.studioBoard .songActions .micStart[aria-pressed="true"] {
+  background: #974634;
+}
+.studioBoard .tuneCells button[aria-pressed="true"]:not(.next),
+.studioBoard .chordBeats button[aria-pressed="true"]:not(.next) {
+  background: #ffdfa4;
+  border-color: #ca863d;
+}
+.sectionTools {
+  margin-bottom: 5px;
+}
+.barEditor .sectionTools button {
+  font-size: 12px;
+}
+.sectionTools button:first-child {
+  color: var(--copper);
+}
+.practiceOrigin,
+.microphoneLine {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 7px 0 10px;
+}
+.microphoneLine {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.microphoneLine meter {
+  height: 14px;
+  width: 80px;
+  accent-color: var(--copper);
+}
+.editPractice {
+  margin-left: auto;
+}
+.coachActions {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.practiceCard {
+  border-radius: 12px;
+  padding: 13px 16px;
+  background: #f6ead5;
+  border: 1px solid #ead8bc;
+  margin: 10px 0;
+}
+.practiceCard .between {
+  font-size: 12px;
+  color: var(--muted);
+}
+.practiceCard label {
+  color: var(--chestnut);
+  font-size: 10px;
+}
+.practiceCard p {
+  font-size: 13px;
+  color: var(--chestnut);
+  margin: 3px 0 0;
+}
+.practiceCard b {
+  font-size: 15px;
+  line-height: 1.38;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.practiceCard .between b {
+  font-size: 12px;
+}
+.practiceCard .songActions {
+  margin-top: 10px;
+}
+.noteTrail {
+  display: flex;
+  gap: 5px;
+  margin: 6px 0 10px;
+}
+.noteTrail i {
+  height: 4px;
+  background: #d9c7ad;
+  flex: 1;
+  border-radius: 4px;
+  min-width: 0;
+}
+.noteTrail .matched {
+  background: #467a5b;
+}
+.noteTrail .current {
+  background: var(--copper);
+}
+.practiceCard.hasMiss {
+  border-color: #d79275;
+  background: #fff0e5;
+}
+.hasMiss .noteTrail .current {
+  background: #be4d32;
+}
+.practiceCard .fix {
+  color: #913a20;
+  font-weight: 600;
+}
+.practiceCard.complete {
+  background: #e7efe2;
+  border-color: #c3d4b8;
+}
+.projectFooter {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  font-size: 13px;
+  padding: 16px 2px 0;
+}
+.projectFooter div {
+  flex: 1;
+  min-width: 184px;
+}
+.projectFooter small {
+  display: block;
+  margin-top: 4px;
+}
+.projectFooter button {
+  border: 1px solid var(--rule);
+  background: #fffaf2;
+}
+.projectFooter button:not(:disabled):hover {
+  background: #ecdfc9;
+}
+@media (min-width: 1200px) {
+  .coverCopy {
+    padding: 38px 40px;
+  }
+  .coverCopy h1 {
+    max-width: 13ch;
+    font-size: clamp(48px, 4.2vw, 59px);
+  }
+  .coverCopy h1 em {
+    display: block;
+  }
+}
+@media (max-width: 1199px) {
+  .songCover {
+    min-height: 310px;
+  }
+  .coverCopy {
+    padding: 30px;
+  }
+  .coverCopy h1 {
+    font-size: 45px;
+  }
+  .coverCopy h1 em {
+    display: block;
+  }
+  .coverCopy p {
+    margin-bottom: 19px;
+    max-width: 36ch;
+  }
+  .lessonSequence {
+    padding: 21px 2px;
+    gap: 8px;
+  }
+  .lessonSequence li {
+    gap: 7px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .coverCopy h1 {
+    font-size: 42px;
+  }
+  .coverCopy {
+    padding: 25px 23px;
+    max-width: 69%;
+  }
+  .lessonSequence li {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .lessonSequence li svg {
+    width: 16px;
+  }
+  .pathSteps button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .warmup {
+    padding: 17px 16px 13px;
+  }
+  .uploadActions button {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 670px) {
+  .lessonSequence {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    padding-block: 16px;
+  }
+  .lessonSequence li {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .lessonSequence li svg + svg {
+    display: none;
+  }
+  .songCover {
+    background-position: 59% center;
+    border-radius: 16px;
+  }
+  .songCover:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      #1b0a05ab 25%,
+      #1b0a053a 78%,
+      transparent
+    );
+  }
+  .coverCopy {
+    position: relative;
+    max-width: 81%;
+    padding: 24px;
+  }
+  .coverCopy h1 {
+    font-size: 39px;
+  }
+  .coverCopy label {
+    font-size: 10px;
+  }
+  .coverCopy p {
+    font-size: 14px;
+    line-height: 1.45;
+    max-width: 31ch;
+  }
+  .uploadActions {
+    gap: 8px;
+  }
+  .uploadActions button {
+    font-size: 12px;
+    min-height: 40px;
+    padding: 8px 11px;
+  }
+  .coverCopy small {
+    font-size: 11px;
+  }
+  .warmup .instrument {
+    margin-inline: 0;
+  }
+  .warmHeading {
+    gap: 10px;
+  }
+  .warmHeading h2 {
+    font-size: 23px;
+  }
+  .chordStrip {
+    gap: 2px;
+  }
+  .chordStrip button {
+    height: 34px;
+  }
+  .warmup .guitarBody,
+  .songStudio .guitarBody {
+    border-radius: 8px;
+  }
+  .soundhole {
+    flex-basis: 61px;
+  }
+  .wire button.openString {
+    background: #2b180e;
+  }
+  .wire.numbers span:nth-child(2) {
+    background: #321c11;
+  }
+  .fileHeading .disc {
+    display: none;
+  }
+  .songStudio .fileHeading {
+    padding: 12px 13px;
+  }
+  .songStudio .instruction {
+    padding: 11px 12px;
+  }
+  .songStudio .instruction h2 {
+    font-size: 19px;
+  }
+  .walkBeats button {
+    flex: 1;
+    min-width: 62px;
+    padding: 7px 3px;
+    gap: 3px;
+    flex-direction: column;
+    font-size: 12px;
+  }
+  .walkBeats button svg {
+    display: none;
+  }
+  .walkNotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .walkNotes button {
+    padding: 7px;
+    gap: 3px;
+  }
+  .walkNotes button small {
+    font-size: 11px;
+  }
+  .walkNotes button span {
+    gap: 3px;
+  }
+  .recordBars select {
+    max-width: 132px;
+  }
+  .projectFooter div {
+    flex-basis: 100%;
+  }
+  .projectFooter button {
+    font-size: 12px;
+  }
+  .pathSteps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .pathSteps button {
+    font-size: 11px;
+    flex-direction: column;
+  }
+  .practiceCard {
+    padding: 10px 12px;
+  }
+  .practiceCard b {
+    font-size: 14px;
+  }
+}
+@media (max-width: 500px) {
+  .coverCopy {
+    padding: 22px 18px;
+    max-width: 100%;
+  }
+  .coverCopy p {
+    max-width: 27ch;
+    font-size: 13px;
+  }
+  .coverCopy h1 {
+    font-size: 36px;
+  }
+  .songCover {
+    background-position: 61% center;
+  }
+  .uploadActions button {
+    font-size: 12px;
+  }
+  .lessonSequence li {
+    font-size: 10.5px;
+  }
+  .pathSteps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .pathSteps button {
+    font-size: 12px;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 5px 2px;
+  }
+  .pathSteps i {
+    width: 19px;
+    height: 19px;
+    font-size: 11px;
+  }
+  .pathSteps i svg {
+    max-width: 13px;
+  }
+  .warmup {
+    padding: 14px 12px;
+  }
+  .songStudio .instrument {
+    margin-inline: 0;
+  }
+  .privacyLine {
+    align-items: flex-start;
+  }
+  .songActions .editPractice {
+    margin-left: 0;
+  }
+}
+@media (max-width: 370px) {
+  .uploadActions button {
+    font-size: 11.5px;
+    padding: 7px;
+  }
+  .lessonSequence {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 12px;
+  }
+  .walkNotes {
+    grid-template-columns: 1fr;
+  }
+}

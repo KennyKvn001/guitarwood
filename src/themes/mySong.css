@@ -1,0 +1,616 @@
+/* Copyright 2026 Earwood */
+.songLink,
+.songLink:hover,
+.songLink[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--pine);
+  margin-bottom: 7px;
+}
+.songLink:hover,
+.songLink[aria-pressed="true"] {
+  background: #ffda93;
+}
+.openSong,
+.songBack {
+  color: var(--blue);
+  background: var(--mint);
+}
+.mySong {
+  --lift: #fff5db;
+  --ochre: #80531a;
+}
+.mySong [role="alert"],
+.songMessage {
+  color: #913e2c;
+  background: #fff1df;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 9px;
+}
+.mySong > h1 {
+  margin: 9px 0 6px;
+}
+.mySong > p {
+  max-width: 60ch;
+}
+.dropSong,
+.loadSong {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed #8ca99b;
+  background: #edf3eb;
+  border-radius: 20px;
+  padding: clamp(26px, 5vw, 60px) 20px;
+  text-align: center;
+  margin-top: 24px;
+}
+.dropSong.hovering {
+  background: #d8ebdc;
+  border-color: var(--blue);
+}
+.disc {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    #18443c 1px,
+    #18443c 3px,
+    #245349 4px,
+    #18443c 5px
+  );
+  color: var(--gold);
+  box-shadow: 0 4px 14px #19362623;
+}
+.dropSong h2 {
+  font-size: 29px;
+  margin: 22px 0 0;
+}
+.dropSong p {
+  font-size: 14px;
+  margin: 6px 0 20px;
+}
+.dropSong small {
+  display: block;
+  max-width: 52ch;
+  margin-top: 22px;
+  font-size: 13px;
+}
+.dropSong .songActions {
+  justify-content: center;
+}
+.dropSong .songActions button {
+  padding: 13px 17px;
+  font-size: 14px;
+}
+.roadmap {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  margin: 28px 0;
+}
+.roadmap li {
+  border-top: 2px solid #c8d7cd;
+  padding-top: 12px;
+}
+.roadmap small {
+  color: var(--blue);
+  font-size: 12px;
+}
+.roadmap b {
+  display: block;
+  font-weight: 630;
+  margin-top: 6px;
+  font-size: 15px;
+}
+.songStudio {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+.fileHeading,
+.songActions,
+.pathSteps,
+.listenStart,
+.recordBars,
+.timeline,
+.edge,
+.projectFooter,
+.captureMic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fileHeading {
+  gap: 14px;
+}
+.fileHeading .disc {
+  width: 53px;
+  height: 53px;
+  flex: none;
+}
+.fileHeading > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.fileHeading button {
+  color: var(--blue);
+  font-size: 13px;
+  flex: none;
+}
+.fileHeading h1 {
+  font-size: clamp(24px, 2.5vw, 35px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 3px 0;
+}
+.pathSteps {
+  margin: 18px 0 13px;
+  gap: 3px;
+}
+.pathSteps button {
+  flex: 1;
+  gap: 7px;
+  border-radius: 0;
+  padding: 8px 3px 11px;
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 2px solid var(--rule);
+}
+.pathSteps i {
+  font-size: 12px;
+  width: 22px;
+  height: 22px;
+  background: #e7ebe4;
+}
+.pathSteps [aria-pressed="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.pathSteps [aria-pressed="true"] i {
+  background: var(--blue);
+  color: white;
+}
+.songStudio .instruction {
+  padding-block: 12px;
+}
+.songStudio .instruction p {
+  font-size: 14px;
+  max-width: 100%;
+}
+.studioBoard {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 15px 18px;
+  margin-top: 14px;
+}
+.recordDeck {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 12px;
+}
+.timeline {
+  display: flex;
+  gap: 12px;
+  padding: 0 0 8px;
+}
+.timeline time {
+  font-size: 12px;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+}
+.songWave {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  height: 46px;
+}
+.songWave svg,
+.songWave input {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.songWave svg {
+  fill: #92b3a3;
+}
+.songWave .past {
+  fill: var(--blue);
+}
+.songWave .waveRange {
+  fill: #ffe1a0;
+}
+.songWave .waveCursor {
+  stroke: var(--pine);
+  stroke-width: 2;
+}
+.songWave input {
+  opacity: 0;
+  cursor: pointer;
+}
+.songWave:focus-within {
+  outline: 2px solid var(--gold);
+  border-radius: 4px;
+}
+.songActions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.songActions button,
+.songActions select {
+  border: 1px solid var(--rule);
+  font-weight: 630;
+  background: white;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.15;
+  min-height: 35px;
+  gap: 6px;
+  padding: 8px 11px;
+}
+.songActions select {
+  height: auto;
+}
+.songActions button.next,
+.songActions button.next:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+.songActions button:hover:not(:disabled),
+.songActions button[aria-pressed="true"]:not(.next) {
+  background: var(--mint);
+  color: var(--blue);
+  border-color: #c0d6c8;
+}
+.songActions .next[aria-pressed="true"] {
+  background: var(--pine);
+}
+.recordBars {
+  margin-left: auto;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.recordBars button {
+  padding: 6px 7px;
+  border: 0;
+}
+.barEditor,
+.studioBoard > details {
+  border: 0;
+  padding: 0;
+  margin: 5px 0 0;
+}
+.barEditor summary,
+.studioBoard > details summary {
+  color: var(--blue);
+  font-size: 13px;
+  padding: 8px 2px;
+}
+.barEditor summary small {
+  font-size: 12px;
+}
+.barEditor .songActions {
+  padding: 6px 0;
+}
+.barEditor .edge {
+  border-radius: 8px;
+  background: var(--pale);
+  gap: 3px;
+  padding-right: 7px;
+}
+.edge button {
+  border: none;
+  background: none;
+}
+.edge input {
+  font: inherit;
+  font-size: 13px;
+  width: 82px;
+  padding: 6px;
+  background: white;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  border-radius: 6px;
+}
+.edge small,
+.songActions small {
+  font-size: 12px;
+}
+.barEditor p,
+.hints p,
+.studioBoard > details p,
+.linkNotes {
+  font-size: 13px;
+  margin: 5px 0 12px;
+}
+.listenStart,
+.projectFooter {
+  justify-content: space-between;
+}
+.listenStart b {
+  font-size: 14px;
+  font-weight: 580;
+}
+.chordBeats,
+.tuneCells,
+.harmonyChoice,
+.family,
+.arrangementActions,
+.pending {
+  margin: 9px 0;
+}
+.chordBeats button:not(:last-child),
+.tuneCells button:not(:first-child, :last-child) {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  padding: 7px 3px;
+  justify-items: center;
+  background: var(--paper);
+}
+.chordBeats button[aria-pressed="true"],
+.tuneCells button[aria-pressed="true"]:not(:first-child, :last-child) {
+  background: var(--lift);
+  color: var(--ochre);
+  border-color: #e9c070;
+}
+.chordBeats button small,
+.tuneCells button small {
+  font-size: 11px;
+  color: inherit;
+}
+.chordBeats button b,
+.tuneCells button b {
+  font-size: 14px;
+}
+.tuneCells {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.tuneCells button:first-child,
+.tuneCells button:last-child {
+  padding: 8px 5px;
+  border: none;
+}
+.family button {
+  padding: 6px 12px;
+  min-height: 30px;
+}
+.hints {
+  border-top: 1px solid var(--rule);
+  padding-top: 6px;
+  margin-top: 9px;
+}
+.hints .songActions > button:first-child {
+  color: var(--blue);
+  border: 0;
+}
+.hints .songActions > button:not(:first-child) {
+  background: var(--lift);
+  color: var(--ochre);
+}
+.hints small,
+.hints p {
+  font-size: 12px;
+}
+.hints p {
+  margin: 2px 8px 0;
+}
+.arrangementActions .next {
+  margin-left: auto;
+}
+.songStudio .instrument {
+  margin-top: 9px;
+}
+.songStudio .pickInfo {
+  margin-top: 7px;
+}
+.captureMic {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.captureMic .microphone {
+  gap: 8px;
+  margin: 9px 0;
+}
+.captureMic .microphone small {
+  font-size: 12px;
+}
+.captureMic button {
+  font-size: 13px;
+  padding: 10px 12px;
+}
+.projectFooter {
+  padding: 10px 2px;
+}
+.projectFooter small {
+  font-size: 12px;
+}
+.projectFooter button {
+  white-space: nowrap;
+  color: var(--blue);
+}
+@media (max-width: 950px) {
+  .compactUpload {
+    background: var(--mint);
+    color: var(--blue);
+  }
+  .compactUpload span {
+    color: inherit;
+  }
+  .studioBoard {
+    padding: 12px;
+  }
+}
+@media (max-width: 810px) {
+  .mobileTune span {
+    display: none;
+  }
+  .recordBars {
+    margin-left: 0;
+  }
+  .roadmap {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .pathSteps button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 600px) {
+  .pathSteps {
+    gap: 1px;
+  }
+  .pathSteps button {
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px 1px 8px;
+    font-size: 12px;
+  }
+  .fileHeading {
+    gap: 9px;
+  }
+  .fileHeading .disc {
+    width: 40px;
+    height: 40px;
+  }
+  .fileHeading button {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .projectFooter {
+    flex-wrap: wrap;
+  }
+  .studioBoard {
+    padding: 10px 9px;
+  }
+  .songActions {
+    gap: 5px;
+  }
+  .songActions button,
+  .songActions select {
+    font-size: 12px;
+    padding: 8px;
+    min-height: 38px;
+  }
+  .songStudio .instruction h2 {
+    font-size: 16px;
+  }
+  .timeline {
+    gap: 6px;
+  }
+  .timeline time {
+    font-size: 11px;
+  }
+  .recordBars {
+    margin-left: auto;
+  }
+  .tuneCells {
+    gap: 2px;
+  }
+  .tuneCells button:first-child,
+  .tuneCells button:last-child {
+    padding: 5px 1px;
+  }
+  .tuneCells button b {
+    font-size: 12px;
+  }
+  .barEditor summary {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .barEditor summary small {
+    font-size: 11px;
+  }
+  .listenStart {
+    flex-wrap: wrap;
+  }
+  .listenStart .next {
+    margin-left: auto;
+  }
+  .songStudio .instrument .between > b {
+    display: none;
+  }
+  .songStudio .keyLabels {
+    margin-right: auto;
+    margin-left: 0;
+  }
+  .songStudio .instrument .between {
+    gap: 3px;
+  }
+  .songStudio .keyLabels small {
+    font-size: 11px;
+  }
+  .songBack {
+    font-size: 12px;
+  }
+  .songStudio .pickInfo {
+    gap: 6px;
+  }
+}
+@media (max-width: 430px) {
+  .midBrand {
+    display: none;
+  }
+  .dropSong {
+    padding-inline: 12px;
+  }
+  .dropSong h2 {
+    font-size: 25px;
+  }
+  .topline .breadcrumb {
+    font-size: 12px;
+  }
+  .topline .switcher button {
+    font-size: 11.5px;
+  }
+  .songStudio .instruction .next {
+    padding-inline: 8px;
+  }
+  .songStudio .instruction .between {
+    flex-wrap: wrap;
+  }
+  .songStudio .stepActions {
+    margin-left: auto;
+  }
+  .chordBeats button:last-child {
+    max-width: 75px;
+  }
+}
+.songStudio .walkthrough,
+.songStudio .chordColors {
+  font-size: 13px;
+  color: var(--blue);
+  margin: 6px 0 0;
+}
+.songStudio .walkthrough summary,
+.songStudio .chordColors summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 4px 0;
+}
+.songStudio .chordColors p {
+  font-size: 13px;
+  margin: 6px 0;
+}
+.songStudio .chordBeats button:not(:last-child) b {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .songStudio .chordBeats button:not(:last-child) {
+    min-width: 52px;
+  }
+}
