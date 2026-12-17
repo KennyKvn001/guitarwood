@@ -172,9 +172,6 @@ nav i,
   background: none;
   font-variant-numeric: tabular-nums;
 }
-nav i svg {
-  color: #ffd285;
-}
 nav .selected,
 nav .selected:hover {
   background: #2e554c;
@@ -237,7 +234,7 @@ nav .selected:after {
 .switcher {
   margin: 0;
   padding: 3px;
-  gap: 0;
+  gap: var(--control-gap);
   border-radius: 10px;
   background: #ebeee8;
 }
@@ -409,8 +406,9 @@ details {
   margin-bottom: 5px;
 }
 .stepMarks {
-  gap: 4px;
+  gap: var(--control-gap);
   justify-content: end;
+  flex-wrap: wrap;
 }
 .stepMarks button {
   font-size: 12px;
@@ -451,10 +449,10 @@ details {
   max-width: 85ch;
 }
 .instruction .between {
-  gap: 8px;
+  gap: var(--control-gap);
 }
 .stepActions {
-  gap: 7px;
+  gap: var(--control-gap);
   flex: none;
 }
 .next {
@@ -545,9 +543,8 @@ details {
   cursor: pointer;
 }
 .layers {
-  gap: 5px;
   align-items: center;
-  margin: 12px 0 6px;
+  margin: 12px 0 var(--control-gap);
 }
 .layers button,
 .toolbox button {
@@ -670,6 +667,7 @@ details {
 }
 .tabSheet {
   display: flex;
+  gap: var(--beat-gap);
   position: relative;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -724,6 +722,12 @@ details {
   width: 100%;
   top: 50%;
 }
+/* Bridge the space between beats so the six strings still read as a single tab. */
+.beatButton:not(:last-child) span::before {
+  left: 0;
+  width: calc(100% + var(--beat-gap));
+  pointer-events: none;
+}
 .beatButton b {
   display: grid;
   place-items: center;
@@ -751,7 +755,6 @@ details {
   margin: 7px 0;
 }
 .toolbox {
-  gap: 5px 8px;
   border-top: 1px solid var(--rule);
   padding-top: 10px;
   margin-top: 12px;
@@ -806,9 +809,6 @@ details {
   margin: 0 0 8px;
   font-size: 14px;
 }
-.editPanel .library {
-  gap: 8px;
-}
 .assignment {
   justify-content: space-between;
   gap: 20px;
@@ -848,7 +848,7 @@ details {
 .pairs {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--control-gap);
   margin-top: 20px;
 }
 .pairs button {
@@ -880,7 +880,7 @@ details {
   padding-top: 18px;
 }
 .pairGuide .between {
-  gap: 8px;
+  gap: var(--control-gap);
 }
 .targets {
   gap: 18px;
@@ -933,9 +933,6 @@ details {
   nav button {
     gap: 9px;
     font-size: 13.5px;
-  }
-  .stepMarks {
-    gap: 3px;
   }
   .stepMarks button {
     width: 23px;
@@ -1020,9 +1017,6 @@ details {
   .stepSelect label {
     margin: 0;
   }
-  .stepMarks {
-    gap: 4px;
-  }
   .stepMarks button {
     width: 26px;
   }
@@ -1068,7 +1062,7 @@ details {
   }
   .transport {
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--control-gap);
     justify-content: space-between;
     padding: 10px 0;
   }
@@ -1102,9 +1096,6 @@ details {
     max-width: none;
     min-width: 0;
     flex: 1;
-  }
-  .layers {
-    gap: 4px;
   }
   .layers button {
     font-size: 12px;
@@ -1157,7 +1148,7 @@ details {
 }
 @media (max-width: 530px) {
   .topline {
-    gap: 5px;
+    gap: var(--control-gap);
     min-height: 54px;
     padding-block: 7px;
   }
@@ -1173,9 +1164,6 @@ details {
   }
   .workspace {
     padding-top: 15px;
-  }
-  .stepActions {
-    gap: 4px;
   }
   .backStep {
     padding: 8px 6px;
@@ -1196,9 +1184,6 @@ details {
   }
   .layers button {
     flex: none;
-  }
-  .teacher .instrument .between {
-    gap: 5px;
   }
   .instrument .between button {
     font-size: 12px;
@@ -1329,9 +1314,6 @@ details {
     z-index: 2;
     background: #41291e;
   }
-  .stepMarks {
-    gap: 3px;
-  }
   .stepMarks button {
     width: 23px;
     min-height: 30px;
@@ -1360,12 +1342,6 @@ details {
   background: #d5e4d5;
 }
 @media (max-width: 380px) {
-  .stepMarks {
-    gap: 2px;
-  }
-  .stepMarks button {
-    width: 21px;
-  }
   .instruction .next {
     max-width: 100px;
   }

@@ -22,6 +22,7 @@ import {
   AudioLines,
 } from "lucide-react";
 import { Instrument } from "@app/components/Instrument";
+import { lessonStepKey } from "@app/common/music/lessonProgress";
 import { Listener } from "@app/components/Listener";
 import { Song } from "@app/components/Improv";
 import { teaching, guideForPiece } from "@app/views/songTeacher/teaching";
@@ -52,6 +53,7 @@ import { getTranslation as t } from "@app/i18n";
 
 interface SongTeacherProps {
   index: number;
+  completed?: boolean;
   onPractice: () => void;
   onLesson: (lesson: number) => void;
   onComplete: () => void;
@@ -71,12 +73,13 @@ function loadEdits(): Edits {
 }
 export function SongTeacher({
   index,
+  completed,
   onPractice,
   onLesson,
   onComplete,
 }: Readonly<SongTeacherProps>) {
   const lesson = teaching[index];
-  const progressKey = "earwoodStep." + index;
+  const progressKey = lessonStepKey(index);
   const [step, setStep] = useState(() => {
     try {
       const number = Number(sessionStorage.getItem(progressKey));
@@ -347,10 +350,7 @@ export function SongTeacher({
       return;
     }
     try {
-      sessionStorage.setItem(
-        "earwoodStep." + target.lesson,
-        String(target.step),
-      );
+      sessionStorage.setItem(lessonStepKey(target.lesson), String(target.step));
     } catch {
       /* Fall back to the start of the lesson when storage is unavailable. */
     }
@@ -362,7 +362,6 @@ export function SongTeacher({
       return;
     }
     if (last) {
-      selectStep(0);
       onComplete();
       return;
     }
@@ -460,14 +459,16 @@ export function SongTeacher({
                   <ArrowLeft size={17} />
                 </button>
               )}
-              <button className="next" onClick={handleNext}>
-                {t(custom ? "return" : last ? "finish" : "next")}{" "}
-                {last && !custom ? (
-                  <Check size={16} />
-                ) : (
-                  <ArrowRight size={16} />
-                )}
-              </button>
+              {(custom || !completed || !last) && (
+                <button className="next" onClick={handleNext}>
+                  {t(custom ? "return" : last ? "finish" : "next")}{" "}
+                  {last && !custom ? (
+                    <Check size={16} />
+                  ) : (
+                    <ArrowRight size={16} />
+                  )}
+                </button>
+              )}
             </div>
           </div>
           <p>
@@ -639,6 +640,7 @@ export function SongTeacher({
             positions={hidden ? [] : positions}
             active={hidden ? [] : current.places.map(pitch)}
             onPick={handlePick}
+            previewStrums={editing}
             grip={
               hidden
                 ? undefined

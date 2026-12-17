@@ -90,7 +90,7 @@ export function SongWelcome({
               {t("demo")}
             </button>
           </div>
-          <small>{t("msgChordHint")}</small>
+          <small className="demoHint">{t("msgDemoIntro")}</small>
         </div>
       </div>
       <div id="welcome-chords" hidden={!finding}>
@@ -130,7 +130,7 @@ export function SongWelcome({
             </button>
           </div>
         </div>
-        <Instrument grip={grip} />
+        <Instrument grip={grip} chordShape={grip} />
       </div>
       <div className="privacyLine">
         <LockKeyhole size={13} />

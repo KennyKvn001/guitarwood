@@ -67,7 +67,7 @@ export const teaching: Lesson[] = [
       [
         "Hear both at once",
         "All parts",
-        "Pick low E and high G together. On beat 2 move the bass up to A and the melody down to F♯. This opposite motion keeps two lines distinct.",
+        "Pick low E and high G together. On beat 2 move the bass up to A and the melody down to F♯. Moving in opposite directions keeps the two parts easy to tell apart.",
         "Play only the bass while singing the melody. Then swap roles.",
       ],
     ],
@@ -149,9 +149,9 @@ export const teaching: Lesson[] = [
     song: Piece.RisingSun,
     steps: [
       [
-        "Locate the third",
+        "Find the note that makes it minor",
         "All parts",
-        "Pick column 3. C on string 2, fret 1 gives Am its minor sound. A chord is a group of notes heard together. Its root gives it a name. Its third gives major or minor color.",
+        "Pick column 3. C on string 2, fret 1 gives Am its minor sound. A chord is a group of notes heard together. One note gives it its name. Another, here C, decides whether it sounds major (bright) or minor (darker).",
         "Keep open A ringing. Play C, then C♯ one fret higher.",
       ],
       [
@@ -163,7 +163,7 @@ export const teaching: Lesson[] = [
       [
         "Check the next shape",
         "All parts",
-        "In D major, the third is F♯. Pick the top note on beat 4, then lower it one fret to F. Keep open D underneath to hear D minor.",
+        "In D major, the note that makes it bright is F♯. Pick the top note on beat 4, then lower it one fret to F. Keep open D underneath to hear D minor.",
         "Sing both versions, then identify the recorded one without looking.",
         2,
       ],
@@ -267,7 +267,7 @@ export const teaching: Lesson[] = [
       [
         "Leave room for a reply",
         "Backing",
-        "Sing a two-note call over A7. Answer over D7 using the same rhythm and a different last note. A plain 7 means a major chord with a lowered seventh added.",
+        "Sing a two-note call over A7. Answer over D7 using the same rhythm and a different last note. A plain 7 means a major chord with one extra bluesy note.",
         "Play the full 12-bar backing in Practice. Leave one silent beat after every answer.",
         0,
         undefined,
@@ -276,7 +276,7 @@ export const teaching: Lesson[] = [
       [
         "Take it to Stormy Monday",
         "All parts",
-        "Hear the opening change from G9 to C9. A 9 adds a higher second to a seventh chord. Our line starts on A, the ninth of G. Keep its rhythm and sing a reply over C9.",
+        "Hear the opening change from G9 to C9. A 9 chord adds one extra high note for colour. Our line starts on A, the extra note in G9. Keep its rhythm and sing a reply over C9.",
         "Switch to Backing. Leave beat 1 empty and make up a different ending over G9.",
         0,
         Piece.StormyMonday,
@@ -285,7 +285,7 @@ export const teaching: Lesson[] = [
       [
         "Move a blues phrase",
         "Backing",
-        "Find B♭ at fret 6 on string 1 over C9. As G9 returns, slide up to B at fret 7. That one-fret lift changes the lowered seventh of C into the major third of G.",
+        "Find B♭ at fret 6 on string 1 over C9. As G9 returns, slide up to B at fret 7. That one-fret move takes you from a note that fits C9 to one that fits G9.",
         "Play both notes over the change, then add a third note by ear.",
         1,
         Piece.StormyMonday,
@@ -304,7 +304,7 @@ export const teaching: Lesson[] = [
       [
         "Hear the chord change",
         "All parts",
-        "Dm7, G7 and Cmaj7 begin on notes 2, 5 and 1 of C major. Jazz players call this a ii–V–I. Hear the last C of Dm7 fall one fret to B on G7.",
+        "Dm7, G7 and Cmaj7 are the most common chord move in jazz, often called a two-five-one. Hear the last C of Dm7 fall one fret to B on G7.",
         "Sing the new pitch before the bass changes.",
         0,
         undefined,
@@ -313,7 +313,7 @@ export const teaching: Lesson[] = [
       [
         "Resolve by one fret",
         "Tune",
-        "The last F over G7 falls to E over Cmaj7. Play string 1 fret 1, then open. Tension easing as the chord changes is called resolution.",
+        "The last F over G7 falls to E over Cmaj7. Play string 1 fret 1, then open. That feeling of tension letting go as the chord changes is called resolution.",
         "Play only those two notes across the change.",
         1,
         undefined,
@@ -340,8 +340,8 @@ export const teaching: Lesson[] = [
       [
         "Take it to Autumn Leaves",
         "All parts",
-        "In the first three changes of this standard, Am7 leads to D7 and then Gmaj7. Our high line lands on C, F♯ and B. Those are the thirds. Sing just those three notes.",
-        "Switch to Bass. Supply the thirds on string 1 at frets 8, 2 and 7.",
+        "In the first three changes of this standard, Am7 leads to D7 and then Gmaj7. Our high line lands on C, F♯ and B. Those notes give each chord its flavour. Sing just those three notes.",
+        "Switch to Bass. Add those flavour notes yourself on string 1 at frets 8, 2 and 7.",
         0,
         Piece.AutumnLeaves,
         3,
@@ -349,7 +349,7 @@ export const teaching: Lesson[] = [
       [
         "Turn toward E minor",
         "Backing",
-        "Start on F♯m7♭5, a minor seventh chord with its fifth lowered a fret. Hear B7 pull to Em7. On string 2, move D♯ at fret 4 up to E at fret 5 as the bass goes home.",
+        "Start on F♯m7♭5, a tense, dark-sounding chord. Hear B7 pull to Em7. On string 2, move D♯ at fret 4 up to E at fret 5 as the bass goes home.",
         "Use those last two notes to end three different solos.",
         4,
         Piece.AutumnLeaves,
@@ -378,10 +378,10 @@ export const teaching: Lesson[] = [
         "Keep B–C–B even while the bass rings.",
       ],
       [
-        "Hear the ninth",
+        "Hear the shimmer note",
         "All parts",
-        "E above Dm7 is the ninth, a note two frets above a higher D. Let the open high E ring. Add F at fret 1, then come back to E.",
-        "Play E again over Cmaj7 in bar 4. It is now the third.",
+        "Over Dm7, E is an extra colour note that adds shimmer. Let the open high E ring. Add F at fret 1, then come back to E.",
+        "Play E again over Cmaj7 in bar 4. Now it is one of the chord’s main notes.",
         1,
       ],
       [
@@ -394,8 +394,8 @@ export const teaching: Lesson[] = [
       [
         "Take it to Brown Sugar",
         "All parts",
-        "The verse changes twice per bar. Hear E to A, then B to F. Play the bass on beats 1 and 3. Let the upper line answer on 2 and 4. The 13 in F13 adds D, the sixth note of F major up an octave.",
-        "Sing G over Em7. Keep it on A7, where it becomes the lowered seventh.",
+        "The verse changes twice per bar. Hear E to A, then B to F. Play the bass on beats 1 and 3. Let the upper line answer on 2 and 4. F13 is F7 with an extra high D for colour.",
+        "Sing G over Em7. Keep it on A7, where it adds a bluesy edge.",
         0,
         Piece.BrownSugar,
         2,
@@ -429,7 +429,7 @@ export const teaching: Lesson[] = [
       [
         "Connect the voices",
         "All parts",
-        "Pick together where notes line up. Let the thumb rest when the high part moves alone. On beat 3, D♯ above B suggests B major pulling toward E minor.",
+        "Pick together where notes line up. Let the thumb rest when the high part moves alone. On beat 3, the D♯ makes the music want to move back home to E minor.",
         "Play the bar slowly. Keep the thumb quieter than the upper line.",
       ],
       [

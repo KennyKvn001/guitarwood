@@ -26,7 +26,7 @@ const server = createServer(async (input, output) => {
   }
   const path = input.url.split("?")[0];
   if (
-    (path === "/" || path === "/Earwood.html") &&
+    ["/", "/GuitarWood.html", "/Earwood.html", "/index.html"].includes(path) &&
     ["GET", "HEAD"].includes(input.method)
   ) {
     try {
@@ -62,5 +62,5 @@ const server = createServer(async (input, output) => {
   await chords(input, output, () => output.writeHead(404).end());
 });
 server.listen(port, "127.0.0.1", () =>
-  console.log("Earwood  http://127.0.0.1:" + port + "/Earwood.html#my-song"),
+  console.log("GuitarWood  http://127.0.0.1:" + port + "/GuitarWood.html"),
 );

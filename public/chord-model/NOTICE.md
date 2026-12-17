@@ -1,0 +1,7 @@
+# On-device chord analysis
+
+GuitarWood loads these files from its own web server. The worker in `analyze.mjs` supplies local artifact URLs, divides recordings into overlapping sections and joins recognized chord intervals.
+
+- The [LV-Chordia browser engine](https://github.com/openmirlab/lv-chordia/tree/91f77c5f829cf5839b7a28af84728153eebd7a53/js) and [published model](https://huggingface.co/openmirlab/lv-chordia-onnx/tree/30ca3b290eeed981539a6c8a757da18613972b21) are based on Music X Lab’s work. See `engine/LICENSE`, `engine/THIRD_PARTY_NOTICES.md`, `model/LICENSE` and `model/LICENSE.librosa`. Artifact hashes are pinned in `engine/artifacts.js` and `model/dsp/manifest.json`.
+- [ONNX Runtime Web 1.23.2](https://github.com/microsoft/onnxruntime/tree/v1.23.2) provides the WebAssembly runtime. See `runtime/LICENSE` and [the runtime’s third-party notices](https://github.com/microsoft/onnxruntime/blob/v1.23.2/ThirdPartyNotices.txt).
+- [wasm-audio-resampler 2.0.0](https://github.com/geekuillaume/wasm-audio-resampler/tree/93a19febc96d03ef98bede78434d3c0989373477) supplies the MIT wrapper and separately licensed LGPL libsoxr binary. See `engine/assets/DEPENDENCY.txt`, `LICENSE.wrapper`, `LICENSE.soxr` and `COPYING.LESSER` in that directory. The linked source includes the submodule reference and build steps. To use a rebuilt copy, replace `engine/assets/soxr.wasm` and its matching factory module `soxr-factory.mjs`, rebuild GuitarWood and reload the page with the browser cache cleared.

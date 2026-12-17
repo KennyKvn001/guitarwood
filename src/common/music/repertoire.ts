@@ -125,7 +125,7 @@ export const songs: Study[] = [
   {
     title: "Spanish Romance",
     artist: "Anonymous",
-    skill: "Voicing the melody",
+    skill: "Bringing out the melody",
     meter: "3/4",
     beats: 3,
     subdivisions: 3,
@@ -148,7 +148,7 @@ export const songs: Study[] = [
     ...common,
     title: "Bourrée in E minor",
     artist: "J. S. Bach · BWV 996",
-    skill: "Two independent lines",
+    skill: "Two parts at once",
     description:
       "Start on the first full bar, after the two lead-in notes. Listen to the thumb climb as the melody falls. See how the two lines meet on each beat.",
     source:
@@ -163,7 +163,7 @@ export const songs: Study[] = [
   {
     title: "Asturias (Leyenda)",
     artist: "Isaac Albéniz · guitar version",
-    skill: "String crossing",
+    skill: "Moving between strings",
     meter: "3/4",
     beats: 3,
     subdivisions: 4,
@@ -231,7 +231,7 @@ export const songs: Study[] = [
   {
     ...swing,
     title: "Blues in A",
-    artist: "Earwood · original blues study",
+    artist: "GuitarWood · original blues study",
     skill: "Shuffle & blue notes",
     description:
       "Answer a short phrase over A7 with a variation over D7. Let the third bar’s E♭ lean into E.",
@@ -245,10 +245,10 @@ export const songs: Study[] = [
   {
     ...swing,
     title: "Jazz in C",
-    artist: "Earwood · original jazz study",
-    skill: "Connecting chord tones",
+    artist: "GuitarWood · original jazz study",
+    skill: "Moving smoothly between chords",
     description:
-      "A ii–V–I in C. The chords begin on notes 2, 5 and 1 of C major. Hear F resolve to E when G7 becomes Cmaj7.",
+      "The most common chord move in jazz, here in C. Hear F settle onto E when G7 becomes Cmaj7.",
     bars: [
       line("Dm7", "11 - 15 - 23 - - 21"),
       line("G7", "20 - 23 13 - 23 - 11"),
@@ -260,10 +260,10 @@ export const songs: Study[] = [
     ...common,
     speed: 64,
     title: "Velvet Pocket",
-    artist: "Earwood · original neo-soul study",
-    skill: "Offbeat ornaments",
+    artist: "GuitarWood · original neo-soul study",
+    skill: "Decorations between the beats",
     description:
-      "Let the chord arrive first. Slip the high notes into the gaps. Listen for the ninth, B, above A minor.",
+      "Let the chord arrive first. Slip the high notes into the gaps. Listen for the extra B shimmering above A minor.",
     bars: [
       line("Am9", "- - - 20 21 20 - 10"),
       line("Dm9", "- 10 - 11 10 - - 23"),
@@ -283,7 +283,7 @@ export const songs: Study[] = [
   {
     title: "Recuerdos de la Alhambra",
     artist: "Francisco Tárrega",
-    skill: "Even tremolo",
+    skill: "Fast, even repeated notes",
     meter: "3/4",
     beats: 6,
     subdivisions: 4,
@@ -306,10 +306,10 @@ export const songs: Study[] = [
     ...swing,
     title: "Stormy Monday",
     artist: "T-Bone Walker · chord study",
-    skill: "Ninth chords in G",
+    skill: "Rich blues chords in G",
     speed: 56,
     description:
-      "Try our line over the opening G9–C9–G9–G9 changes. A ninth adds the note two frets above the higher root. Listen for A above G and D above C.",
+      "Try our line over the opening G9–C9–G9–G9 changes. Each 9 chord has one extra high note for colour. Listen for A above G and D above C.",
     source:
       "https://guitarcontrol.com/play-stormy-monday-guitar-t-bone-walker-stormy-monday-blues/",
     bars: [

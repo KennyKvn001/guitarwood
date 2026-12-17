@@ -51,16 +51,14 @@ nav .selected:hover {
   color: #fff2d7;
 }
 .songLink,
-.songLink[aria-pressed="true"],
-.songLink:hover {
-  background: linear-gradient(120deg, #f9d18e, #e3a251);
-  color: #321d0e;
-  box-shadow:
-    inset 0 1px #ffe5bc,
-    0 2px 7px #17090138;
-}
 .tuneLink {
   color: #ffe0ac;
+}
+/* One active look for Home, My song and Tune by ear, so only the current page stands out. */
+aside :is(.songLink, .tuneLink)[aria-pressed="true"] {
+  background: #f4bf6a25;
+  border-color: #f4bf6a66;
+  color: #fff2d7;
 }
 .menuOpen .scrim {
   background: #25170d7a;
@@ -99,7 +97,7 @@ button.next:hover,
   background: var(--chestnut);
   color: white;
 }
-aside button:not(.songLink, .selected):hover {
+aside button:not([aria-pressed="true"], .selected):hover {
   background: #ffffff12;
 }
 article:not(.teacher, .tuningPage, .songStudio),
@@ -294,7 +292,7 @@ details:not(.barEditor, .chordColors, .studioBoard > details) {
 .chordStrip {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--control-gap);
   border: 1px solid var(--rule);
   background: #f6ecdd;
   padding: 4px;
@@ -536,7 +534,7 @@ details:not(.barEditor, .chordColors, .studioBoard > details) {
 .walkNotes,
 .walkFoot {
   display: flex;
-  gap: 7px;
+  gap: var(--control-gap);
   flex-wrap: wrap;
   align-items: stretch;
   margin-top: 9px;
@@ -905,9 +903,6 @@ details:not(.barEditor, .chordColors, .studioBoard > details) {
   .warmHeading h2 {
     font-size: 23px;
   }
-  .chordStrip {
-    gap: 2px;
-  }
   .chordStrip button {
     height: 34px;
   }
@@ -1007,7 +1002,6 @@ details:not(.barEditor, .chordColors, .studioBoard > details) {
   }
   .pathSteps {
     grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
   }
   .pathSteps button {
     font-size: 12px;

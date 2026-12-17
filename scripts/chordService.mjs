@@ -9,6 +9,11 @@ const maximumRequest = 512;
 const maximumResult = 12_000_000;
 const timeout = 30_000;
 const lease = 15 * 60_000;
+const success = 200;
+const accepted = 202;
+const created = 201;
+const hasData = (code) => [success, accepted, created].includes(code);
+const ended = new Set(["failed", "cancelled", "error"]);
 const empty = (status) => ({ status, data: {} });
 
 async function readJson(stream, maximum) {
@@ -41,7 +46,7 @@ function send(path, body) {
       },
       (reply) => {
         const status = reply.statusCode;
-        if (status !== 200) {
+        if (!hasData(status)) {
           reply.resume();
           resolve({
             ...empty(status),
@@ -87,12 +92,35 @@ function annotations(data) {
 
 export function createChordService(forward = send) {
   const jobs = new Map();
+  const pending = new Map();
+
+  async function startJob(url) {
+    const reply = await forward(submitPath, { url });
+    if (!hasData(reply.status)) {
+      return reply;
+    }
+    // The provider queues work with HTTP 202. Our generated client expects
+    // the local endpoint to return a 200 envelope with the job handle.
+    const { job_id, status } = reply.data ?? {};
+    if (typeof job_id !== "string" || !/^[A-Za-z0-9_-]{1,160}$/.test(job_id)) {
+      return empty(502);
+    }
+    jobs.set(job_id, { url, expires: Date.now() + lease });
+    return { status: success, data: { job_id, status } };
+  }
+  function forget(id) {
+    const entry = jobs.get(id);
+    if (entry) {
+      jobs.delete(id);
+      pending.delete(entry.url);
+    }
+  }
   return async function serveChords(input) {
     const route = input.url;
     const current = Date.now();
-    for (const [job, expires] of jobs) {
+    for (const [job, { expires }] of jobs) {
       if (expires < current) {
-        jobs.delete(job);
+        forget(job);
       }
     }
     if (route === submitPath && input.method === "POST") {
@@ -103,29 +131,44 @@ export function createChordService(forward = send) {
       if (typeof body?.url !== "string" || !publicVideo.test(body.url)) {
         return empty(400);
       }
-      const reply = await forward(route, { url: body.url });
-      if (reply.status !== 200) {
-        return reply;
+      // Reopening a lesson while analysis runs must not submit the same
+      // public video twice or charge a second request against the quota.
+      const previous = pending.get(body.url);
+      if (previous) {
+        return previous;
       }
-      const { job_id, status } = reply.data;
-      if (
-        typeof job_id !== "string" ||
-        !/^[A-Za-z0-9_-]{1,160}$/.test(job_id)
-      ) {
-        return empty(502);
+      const job = startJob(body.url);
+      pending.set(body.url, job);
+      let queued = false;
+      try {
+        const result = await job;
+        queued = result.status === success;
+        return result;
+      } finally {
+        if (!queued) {
+          pending.delete(body.url);
+        }
       }
-      jobs.set(job_id, Date.now() + lease);
-      return { status: 200, data: { job_id, status } };
     }
     const match = jobRoute.exec(route);
     if (input.method !== "GET" || !match || !jobs.has(match[1])) {
       return empty(404);
     }
     const reply = await forward(route);
-    if (reply.status !== 200) {
+    if (
+      reply.status === 404 ||
+      reply.status === 410 ||
+      ended.has(reply.data?.status)
+    ) {
+      forget(match[1]);
+    }
+    if (!hasData(reply.status)) {
       return reply;
     }
     if (match[2]) {
+      if (reply.status === accepted) {
+        return empty(409);
+      }
       return { status: 200, data: annotations(reply.data) };
     }
     const { status, progress_percentage } = reply.data;
@@ -152,7 +195,8 @@ export function createChordMiddleware() {
     const origin = input.headers.origin;
     if (
       !addresses.includes(host) ||
-      input.headers["x-earwood"] !== "chords" ||
+      (input.headers["x-guitarwood"] ?? input.headers["x-earwood"]) !==
+        "chords" ||
       ((origin || input.method === "POST") && origin !== "http://" + host) ||
       (input.headers["sec-fetch-site"] &&
         input.headers["sec-fetch-site"] !== "same-origin")

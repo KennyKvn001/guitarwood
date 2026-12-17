@@ -5,7 +5,7 @@ export const styles = [
     intro:
       "Build a solo like a conversation. Sing a short idea, play it, then give it a different ending.",
     guide:
-      "Use G, A, B, D and E. Together these five notes make the G major pentatonic scale, a set of notes that work well together here. G is home. The same short idea repeated with a change is called a motif.",
+      "Use G, A, B, D and E. These five notes always sound good together here. Players call them the G major pentatonic scale. G is home. Repeating a short idea with a small change makes a solo sound like it is going somewhere.",
     challenge:
       "Sing a new answer before touching the strings. Keep the first three notes and change the rest. End on G. Then play your answer over a friend holding a G chord.",
     parts: [
@@ -31,9 +31,9 @@ export const styles = [
     intro:
       "Play a swinging A blues line. Hear the tension in a single note and learn where to take it.",
     guide:
-      "Tap four beats. Divide each into three equal parts by saying ONE-trip-let. Pick on ONE and let for a long-short pair called a shuffle. A, C, D, E and G make A minor pentatonic. Add E♭, the blue note between D and E, for a brief rough edge. ♭ means one fret lower.",
+      "Tap four beats. Divide each into three equal parts by saying ONE-trip-let. Pick on ONE and let for a long-short pair called a shuffle. A, C, D, E and G are five notes that always fit the blues in A. Add E♭, the “blue note” between D and E, for a moment of grit. ♭ means one fret lower.",
     challenge:
-      "Try this over A7, an A chord with G added. Play the question twice. On the second pass, hold the blue note a little longer before moving to E. Finish with your own answer on A.",
+      "Try this over A7, an A chord with a bluesy G added. Play the question twice. On the second pass, hold the blue note a little longer before moving to E. Finish with your own answer on A.",
     parts: [
       [
         "Shuffle question",
@@ -57,9 +57,9 @@ export const styles = [
     intro:
       "Outline three changing chords with a single line. Hear how one note leads your ear into the next chord.",
     guide:
-      "Imagine Dm7, G7 and Cmaj7, one chord per phrase. In C these chords start on the second, fifth and first notes of the scale, hence ii–V–I. A seventh chord adds a fourth sound to a basic three-note chord. Pick its notes separately and you have an arpeggio. Swing by counting ONE-trip-let and playing long then short.",
+      "Imagine Dm7, G7 and Cmaj7, one chord per phrase. This is the most common chord move in jazz. Each chord has four notes. Pick them one at a time and your line spells out the chord. Players call that an arpeggio. Swing by counting ONE-trip-let and playing long then short.",
     challenge:
-      "Have a friend play Dm7, G7 and Cmaj7 for four beats each. First play just F, B and E, one per chord. These are the thirds, the notes that tell you major or minor. Then fill the gaps with your own line.",
+      "Have a friend play Dm7, G7 and Cmaj7 for four beats each. First play just F, B and E, one per chord. These are the notes that give each chord its flavour. Then fill the gaps with your own line.",
     parts: [
       [
         "Dm7 · Trace the chord",
@@ -68,12 +68,12 @@ export const styles = [
       ],
       [
         "G7 · Build tension",
-        "G7 means G dominant seven. Its notes are G, B, D and F. Start on B and finish on F. Shift your hand down the neck during the long D.",
+        "G7 is a G chord with an extra F that makes it want to move on. Its notes are G, B, D and F. Start on B and finish on F. Shift your hand down the neck during the long D.",
         "e7:2 e3:1 B3:3 e1:6",
       ],
       [
         "Cmaj7 · Resolve",
-        "C major seven uses C, E, G and B. Move F down just one fret to open E. That release of tension is called resolution. Finish B to C on the second string.",
+        "C major seven uses C, E, G and B. Move F down just one fret to open E. That feeling of tension letting go is what makes the ending sound finished. Finish B to C on the second string.",
         "e0:3 e3:2 e0:1 B0:2 B1:4",
       ],
     ],
@@ -83,7 +83,7 @@ export const styles = [
     intro:
       "Make a melody float around the beat using space, tiny decorations and smooth changes between notes.",
     guide:
-      "Count 1 e & a, 2 e & a, 3 e & a, 4 e & a. Say “one ee and uh” evenly. Each syllable is a quarter of a beat. Starting between the strong counts is syncopation. Practice over Am9, an A minor chord with G and B added. The B gives this line its soft, suspended sound.",
+      "Count 1 e & a, 2 e & a, 3 e & a, 4 e & a. Say “one ee and uh” evenly. Each word is a quarter of a beat. Starting between the main counts gives the line its laid-back feel. Practice over Am9, a soft A minor chord with two extra notes. The B gives this line its floating sound.",
     challenge:
       "Play the full line over Am9. For a richer ending, play B-string fret 5 and thin E fret 5 together with thumb and index. Two notes played together are a double stop. Try this with the mic off, then make a new ending using the same rhythm.",
     parts: [

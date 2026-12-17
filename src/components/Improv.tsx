@@ -402,22 +402,24 @@ export function Improv({ styleIndex }: Readonly<ImprovProps>) {
                 {transposeText(track.create, shift)}
               </p>
             )}
-            {step === 0 && (
-              <button
-                onClick={() => {
-                  setShift((shift + 1 + Math.floor(Math.random() * 5)) % 6);
-                  setResponse("");
-                  setHints(false);
-                  setBoard(false);
-                  setHold("");
-                }}
-              >
-                Try another key by ear
+            <div className="library">
+              {step === 0 && (
+                <button
+                  onClick={() => {
+                    setShift((shift + 1 + Math.floor(Math.random() * 5)) % 6);
+                    setResponse("");
+                    setHints(false);
+                    setBoard(false);
+                    setHold("");
+                  }}
+                >
+                  Try another key by ear
+                </button>
+              )}
+              <button onClick={() => setHints(!hints)}>
+                {hints ? "Hide hints" : "Reveal key & chord notes"}
               </button>
-            )}
-            <button onClick={() => setHints(!hints)}>
-              {hints ? "Hide hints" : "Reveal key & chord notes"}
-            </button>
+            </div>
             {hints && (
               <p>
                 <b>

@@ -1,10 +1,20 @@
 // Copyright 2026 Earwood
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { names, tuning, chordAt } from "@app/common/music/backing";
 import { getTranslation as t } from "@app/i18n";
 import { play } from "@app/common/audio/audio";
 const labels = ["E", "A", "D", "G", "B", "e"];
 const strings = [5, 4, 3, 2, 1, 0];
+const frets = Array.from({ length: 13 }, (_, i) => i);
+const mutedFret = -1;
+
+function fretOnString(places: readonly string[] | undefined, string: number) {
+  const place = places?.find(
+    (value) => Number(value[0]) === tuning.length - string,
+  );
+  return place ? Number(place.slice(1)) : undefined;
+}
+
 interface InstrumentProps {
   symbol?: string;
   styleIndex?: number;
@@ -16,6 +26,8 @@ interface InstrumentProps {
   palette?: number[];
   onPick?: (note: number, string: number, fret: number) => void;
   grip?: string[];
+  chordShape?: readonly string[];
+  previewStrums?: boolean;
   correction?: string;
   assessment?: boolean;
 }
@@ -30,6 +42,8 @@ export function Instrument({
   palette = [],
   onPick,
   grip,
+  chordShape,
+  previewStrums = false,
   correction,
   assessment,
 }: Readonly<InstrumentProps>) {
@@ -38,8 +52,28 @@ export function Instrument({
     [readout, setReadout] = useState("");
   const lastString = useRef<number | null>(null);
   const neck = useRef<HTMLDivElement>(null);
-  const chord = symbol ? chordAt(symbol, shift, styleIndex) : undefined;
-  const frets = Array.from({ length: 13 }, (_, i) => i);
+  const chord = useMemo(
+    () => (symbol ? chordAt(symbol, shift, styleIndex) : undefined),
+    [symbol, shift, styleIndex],
+  );
+  const strumFrets = useMemo(
+    () =>
+      tuning.map((_, string) => {
+        // A lesson may highlight just one note. Only a full chord defines which strings to mute.
+        const held = fretOnString(grip, string);
+        if (held !== undefined) {
+          return held;
+        }
+        if (chordShape?.length) {
+          return fretOnString(chordShape, string) ?? mutedFret;
+        }
+        if (chord) {
+          return chord.frets[string];
+        }
+        return frets.find((fret) => labels[string] + fret === focus) ?? 0;
+      }),
+    [grip, chordShape, chord, focus],
+  );
   function highlight(string: number, fret: number, source: string) {
     const note = tuning[string] + shift + fret;
     setTapped(labels[string] + fret);
@@ -106,21 +140,18 @@ export function Instrument({
       element.scrollLeft += (left + right - pinned - box.right) / 2;
     }
   }, [focus, symbol, active.join(), grip?.join(), positions.join()]);
-  function pick(string: number, fret: number) {
+  function pick(string: number, fret: number, previewOnly = false) {
     const note = tuning[string] + fret + shift;
     play([[note]], 0.94, true);
     highlight(string, fret, "");
-    onPick?.(note, 6 - string, fret);
+    if (!previewOnly) {
+      onPick?.(note, tuning.length - string, fret);
+    }
   }
   function strum(string: number) {
-    const assigned = grip?.find((place) => Number(place[0]) === 6 - string);
-    const fret = grip?.length
-      ? assigned
-        ? Number(assigned.slice(1))
-        : -1
-      : (chord?.frets[string] ?? 0);
+    const fret = strumFrets[string];
     if (fret >= 0) {
-      pick(string, fret);
+      pick(string, fret, previewStrums);
     }
   }
   function sweep(event: React.PointerEvent<HTMLDivElement>) {
@@ -242,7 +273,8 @@ export function Instrument({
                                 : palette.includes(note % 12)
                                   ? "passing"
                                   : "";
-                    const muted = fret === 0 && finger === -1;
+                    const muted =
+                      fret === 0 && strumFrets[string] === mutedFret;
                     const title =
                       "String " +
                       (6 - string) +
@@ -293,8 +325,13 @@ export function Instrument({
           {strings.map((string) => (
             <button
               key={string}
-              aria-label={"Strum string " + (6 - string)}
-              className={chord?.frets[string] === -1 ? "skipString" : ""}
+              aria-label={t("msgStrumString") + " " + (tuning.length - string)}
+              title={
+                strumFrets[string] === mutedFret
+                  ? t("msgMutedString")
+                  : undefined
+              }
+              className={strumFrets[string] === mutedFret ? "skipString" : ""}
               onClick={(event) => {
                 if (!event.detail) {
                   strum(string);

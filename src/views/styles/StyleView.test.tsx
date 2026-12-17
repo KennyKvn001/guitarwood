@@ -112,7 +112,7 @@ it("plays the jazz guide tones F and B over G7 and highlights only the two sound
     screen.getByRole("button", { name: /String 6, fret 3,/ }).className,
   ).not.toContain("soundingNote");
   click(/2 Chords/);
-  click(/Minor third/);
+  click(new RegExp(t("noteRoles")[3].replace(/[()]/g, "\\$&")));
   expect(screen.getByText(t("noteTips")[3])).toBeTruthy();
 });
 it("moves from the neo-soul top B to C and back without changing the bass", () => {

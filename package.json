@@ -26,7 +26,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "test": "vitest run && node src/common/audio/pitch.test.mjs && node src/common/music/backing.test.mjs && node scripts/model.test.mjs",
+    "test": "vitest run && node scripts/chordService.test.mjs && node src/common/audio/pitch.test.mjs && node src/common/music/backing.test.mjs && node scripts/model.test.mjs",
     "lint": "eslint src vite.config.ts",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css,mjs}\" scripts index.html vite.config.ts eslint.config.mjs package.json tsconfig.json public/chord-model/analyze.mjs",
     "check": "pnpm run format:check && pnpm run lint && pnpm run build && pnpm run test",

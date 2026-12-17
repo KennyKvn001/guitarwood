@@ -1,8 +1,12 @@
 // Copyright 2026 Earwood
-import {getTranslation as t} from "@app/i18n/songText";
-import {names} from "@app/common/music/backing";
-import {high, phraseSeconds} from "@app/views/mySong/songDemo";
-import {analyzeSlice, type AudioStudy, type Harmony,} from "@app/views/mySong/songAnalysis";
+import { getTranslation as t } from "@app/i18n/songText";
+import { names } from "@app/common/music/backing";
+import { high, phraseSeconds } from "@app/views/mySong/songDemo";
+import {
+  analyzeSlice,
+  type AudioStudy,
+  type Harmony,
+} from "@app/views/mySong/songAnalysis";
 import {
   arrangePhrase,
   blankPhrase,
@@ -15,7 +19,7 @@ import {
   pickPlace,
   timeAt,
 } from "@app/views/mySong/songDraft";
-import {noteName, pitch, placeLabel} from "@app/common/music/arrangements";
+import { noteName, pitch, placeLabel } from "@app/common/music/arrangements";
 
 const demoRoots = [0, 9, 5, 7, 0];
 const alignmentTolerance = 0.05;

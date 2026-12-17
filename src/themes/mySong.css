@@ -1,14 +1,6 @@
 /* Copyright 2026 Earwood */
-.songLink,
-.songLink:hover,
-.songLink[aria-pressed="true"] {
-  background: var(--gold);
-  color: var(--pine);
-  margin-bottom: 7px;
-}
-.songLink:hover,
-.songLink[aria-pressed="true"] {
-  background: #ffda93;
+.songLink {
+  margin-bottom: var(--control-gap);
 }
 .openSong,
 .songBack {
@@ -125,7 +117,7 @@
 .captureMic {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--control-gap);
 }
 .fileHeading {
   gap: 14px;
@@ -153,7 +145,6 @@
 }
 .pathSteps {
   margin: 18px 0 13px;
-  gap: 3px;
 }
 .pathSteps button {
   flex: 1;
@@ -198,7 +189,6 @@
 }
 .timeline {
   display: flex;
-  gap: 12px;
   padding: 0 0 8px;
 }
 .timeline time {
@@ -245,7 +235,6 @@
 }
 .songActions {
   flex-wrap: wrap;
-  gap: 6px;
 }
 .songActions button,
 .songActions select {
@@ -290,7 +279,7 @@
 .studioBoard > details {
   border: 0;
   padding: 0;
-  margin: 5px 0 0;
+  margin: var(--control-gap) 0 0;
 }
 .barEditor summary,
 .studioBoard > details summary {
@@ -302,12 +291,11 @@
   font-size: 12px;
 }
 .barEditor .songActions {
-  padding: 6px 0;
+  padding: var(--control-gap) 0;
 }
 .barEditor .edge {
   border-radius: 8px;
   background: var(--pale);
-  gap: 3px;
   padding-right: 7px;
 }
 .edge button {
@@ -378,7 +366,7 @@
 }
 .tuneCells {
   flex-wrap: nowrap;
-  gap: 4px;
+  gap: var(--beat-gap);
 }
 .tuneCells button:first-child,
 .tuneCells button:last-child {
@@ -471,9 +459,6 @@
   }
 }
 @media (max-width: 600px) {
-  .pathSteps {
-    gap: 1px;
-  }
   .pathSteps button {
     flex-direction: column;
     gap: 5px;
@@ -497,9 +482,6 @@
   .studioBoard {
     padding: 10px 9px;
   }
-  .songActions {
-    gap: 5px;
-  }
   .songActions button,
   .songActions select {
     font-size: 12px;
@@ -509,17 +491,11 @@
   .songStudio .instruction h2 {
     font-size: 16px;
   }
-  .timeline {
-    gap: 6px;
-  }
   .timeline time {
     font-size: 11px;
   }
   .recordBars {
     margin-left: auto;
-  }
-  .tuneCells {
-    gap: 2px;
   }
   .tuneCells button:first-child,
   .tuneCells button:last-child {
@@ -547,9 +523,6 @@
   .songStudio .keyLabels {
     margin-right: auto;
     margin-left: 0;
-  }
-  .songStudio .instrument .between {
-    gap: 3px;
   }
   .songStudio .keyLabels small {
     font-size: 11px;
@@ -613,4 +586,31 @@
   .songStudio .chordBeats button:not(:last-child) {
     min-width: 52px;
   }
+}
+
+.stepCompare {
+  margin: 4px 0 12px;
+}
+.stepCompare summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.stepCompare dl,
+.guideGlossary {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+.stepCompare dt,
+.guideGlossary dt {
+  font-weight: 700;
+}
+.stepCompare dd,
+.guideGlossary dd {
+  margin: 2px 0 0;
+  max-width: 70ch;
+}
+.guitarGuide h3 {
+  margin: 20px 0 6px;
+  font-size: 1rem;
 }

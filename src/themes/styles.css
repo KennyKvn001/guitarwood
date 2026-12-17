@@ -79,7 +79,7 @@
 }
 .styleExtras {
   margin-left: auto;
-  gap: 8px;
+  gap: var(--control-gap);
   flex: none;
 }
 .styleExtras button,
@@ -101,8 +101,28 @@
 .rhythmTransport .repeatStyle:hover {
   background: var(--mint);
 }
+.styleLearn summary {
+  font-weight: 700;
+  color: var(--ink);
+}
+.styleLearn p {
+  margin: 4px 0 10px;
+  max-width: 70ch;
+  line-height: 1.5;
+}
+.styleLearn ol {
+  margin: 0 0 6px;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  line-height: 1.45;
+}
+.styleLearn li b {
+  color: var(--copper);
+  margin-right: 4px;
+}
 .styleSteps {
-  gap: 5px;
+  gap: var(--control-gap);
   border-bottom: 1px solid var(--rule);
   padding: 0 0 0;
   margin-bottom: 16px;
@@ -235,7 +255,7 @@ article.styleDesk {
   margin: 0;
 }
 .compareRhythm {
-  gap: 2px;
+  gap: var(--control-gap);
   padding: 3px;
   border-radius: 10px;
   background: #f1e7d8;
@@ -253,7 +273,7 @@ article.styleDesk {
   box-shadow: 0 1px 3px #46210b21;
 }
 .styleForm {
-  gap: 5px;
+  gap: var(--control-gap);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
@@ -294,11 +314,11 @@ article.styleDesk {
 .rhythmGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
+  gap: var(--control-gap);
 }
 .rhythmGrid > div {
   display: flex;
-  gap: 2px;
+  gap: var(--beat-gap);
 }
 .rhythmGrid button {
   min-width: 0;
@@ -393,7 +413,7 @@ article.styleDesk {
 .gripNotes,
 .editStrokes {
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--control-gap);
 }
 .editGroove {
   margin: 12px 0 15px;
@@ -461,7 +481,6 @@ article.styleDesk {
   .styleExtras {
     flex-direction: column;
     align-items: stretch;
-    gap: 5px;
   }
   .styleExtras button {
     font-size: 12px;
@@ -475,7 +494,7 @@ article.styleDesk {
     font-size: 13px;
   }
   .rhythmTransport {
-    gap: 7px;
+    gap: var(--control-gap);
   }
 }
 @media (max-width: 700px) {
@@ -499,7 +518,6 @@ article.styleDesk {
     font-size: 13px;
   }
   .styleSteps {
-    gap: 0;
     margin-bottom: 12px;
   }
   .styleSteps button {
@@ -520,9 +538,6 @@ article.styleDesk {
     padding: 9px 10px;
     font-size: 12px;
   }
-  .styleCoach .stepActions {
-    gap: 4px;
-  }
   .styleCoach .between {
     align-items: flex-start;
   }
@@ -533,14 +548,8 @@ article.styleDesk {
     align-items: flex-start;
     gap: 7px;
   }
-  .rhythmTransport {
-    gap: 8px;
-  }
   .styleForm:has(:nth-child(5)) {
     grid-template-columns: repeat(6, 1fr);
-  }
-  .rhythmGrid {
-    gap: 4px;
   }
   .rhythmGrid:has(> div > :nth-child(3)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -597,9 +606,6 @@ article.styleDesk {
   }
   .rhythmKey {
     gap: 6px 12px;
-  }
-  .styleForm {
-    gap: 4px;
   }
   .styleForm button {
     font-size: 14px;
@@ -676,7 +682,7 @@ article.styleDesk {
     overflow-wrap: anywhere;
   }
   .grooveChange {
-    gap: 7px;
+    gap: var(--control-gap);
   }
   .layerMix .chordStrip button {
     font-size: 12px;

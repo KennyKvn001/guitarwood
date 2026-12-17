@@ -5,22 +5,18 @@ import { sectionKey } from "@app/views/mySong/chords/sectionKey";
 import {
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   Volume2,
   Guitar,
   Square,
 } from "lucide-react";
 import { getTranslation as t } from "@app/i18n/songText";
-import { clock } from "@app/views/mySong/components/SongTransport";
 import { label, type Phrase } from "@app/views/mySong/songDraft";
-import { watchAt, type VideoLink } from "@app/views/mySong/youtube/videoLink";
 import type { ChordChart } from "@app/views/mySong/youtube/chordChart";
 
 const barsPerPage = 6;
 const source = "https://magic-chords.dev/api";
 interface ChordStripProps {
   chart: ChordChart;
-  reference?: VideoLink;
   local?: boolean;
   bars: Phrase[];
   shown: number;
@@ -31,7 +27,6 @@ interface ChordStripProps {
 }
 export function ChordStrip({
   chart,
-  reference,
   local,
   bars,
   shown,
@@ -45,8 +40,6 @@ export function ChordStrip({
     [bars, shown, local],
   );
   const first = Math.floor(shown / barsPerPage) * barsPerPage;
-  const current = bars[shown];
-  const at = current.start + (local ? (reference?.start ?? 0) : 0);
   return (
     <section className="chordMap" aria-label={t("msgChart")}>
       <div className="chartTitle">
@@ -64,12 +57,6 @@ export function ChordStrip({
             {t("msgSectionBars")} {section.start + 1}–{section.end} ·{" "}
             {t("msgTryKey")} {label(section.key)} {t("msgAsHome")}
           </button>
-        )}
-        {reference && (
-          <a href={watchAt(reference, at)} target="_blank" rel="noreferrer">
-            {t("msgOriginalAt")} {clock(Math.floor(at)).split(".")[0]}{" "}
-            <ExternalLink size={13} />
-          </a>
         )}
       </div>
       <div className="chartStrip">

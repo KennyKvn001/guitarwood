@@ -3,15 +3,14 @@ import React, { useState, useEffect, useCallback } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Guitar,
+  House,
   BookOpen,
   Play,
   Square,
   Volume2,
-  Check,
   ArrowRight,
   Lightbulb,
   RotateCcw,
-  ChevronDown,
   Menu,
   X,
   Ear,
@@ -19,77 +18,22 @@ import {
   Headphones,
   FileMusic,
 } from "lucide-react";
-import { round, lessons, notes } from "@app/common/music/course";
+import { round, lessons } from "@app/common/music/course";
 import { play, stop } from "@app/common/audio/audio";
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/fraunces/index.css";
 import "@app/themes/theme.css";
 import { Listener } from "@app/components/Listener";
+import { LessonCompletion } from "@app/components/LessonCompletion";
+import { resetLessonSteps } from "@app/common/music/lessonProgress";
 import { Solo } from "@app/views/solos/Solo";
-import { ChordLibrary } from "@app/components/Fretboard";
-function Guide() {
-  return (
-    <details open>
-      <summary>
-        <BookOpen size={18} /> Guitar guide <ChevronDown size={16} />
-      </summary>
-      <p>
-        Standard tuning from thickest to thinnest. Tap to compare with each open
-        string. To tune without a device, open Tune by ear.
-      </p>
-      <div className="row">
-        {["E", "A", "D", "G", "B", "E"].map((note, i) => (
-          <button key={i} onClick={() => play([[[40, 45, 50, 55, 59, 64][i]]])}>
-            {note}
-          </button>
-        ))}
-      </div>
-      <p>
-        High E fret guide · Each fret raises the sound by one small step. ♯
-        means sharp, one step higher. The E at 12 is an octave higher, the same
-        note name at twice the frequency.
-      </p>
-      <div className="row">
-        {notes.map((note, i) => (
-          <button key={i} onClick={() => play([[64 + i]])}>
-            {note}
-            <small>{i}</small>
-          </button>
-        ))}
-      </div>
-      <ChordLibrary />
-      <p>
-        Guitar lessons behind the arrangements ·{" "}
-        <a href="https://www.andyguitar.co.uk/videos/day-12-blues-in-a-with-the-famous-blues-shuffle-riff">
-          Andy Guitar on the blues shuffle
-        </a>{" "}
-        ·{" "}
-        <a href="https://www.jazzguitar.be/files/courses/complete-chord-melody/Complete-Chord-Melody.pdf#page=147">
-          Jazz Guitar Online on shell chords
-        </a>{" "}
-        ·{" "}
-        <a href="https://www.guitarworld.com/lessons/sweet-gospel-triads">
-          Guitar World on neo-soul embellishments
-        </a>
-      </p>
-      <p>
-        University of Iowa acoustic guitar recordings via{" "}
-        <a href="https://github.com/nbrosowsky/tonejs-instruments">
-          N. Brosowsky’s Tone.js Instruments
-        </a>{" "}
-        · trimmed and resampled under{" "}
-        <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
-      </p>
-    </details>
-  );
-}
+import { GuitarGuide } from "@app/views/guide/GuitarGuide";
 import { ExerciseGuitar } from "@app/components/ExerciseGuitar";
 interface ExerciseProps {
   index: number;
-  advance: () => void;
-  complete: () => void;
+  onComplete: () => void;
 }
-function Exercise({ index, advance, complete }: Readonly<ExerciseProps>) {
+function Exercise({ index, onComplete }: Readonly<ExerciseProps>) {
   const [preview, setPreview] = useState(""),
     [turn, setTurn] = useState(0),
     [task, setTask] = useState(() => round(index, 0)),
@@ -314,14 +258,8 @@ function Exercise({ index, advance, complete }: Readonly<ExerciseProps>) {
             {line}
           </p>
         ))}
-        <button
-          className="next"
-          onClick={() => {
-            complete();
-            advance();
-          }}
-        >
-          Complete lesson <ArrowRight size={18} />
+        <button className="next" onClick={onComplete}>
+          {t("msgCompleteLesson")} <ArrowRight size={18} />
         </button>
       </article>
     </>
@@ -347,12 +285,37 @@ import {
 } from "@app/views/styles/stylePatterns";
 import { getTranslation as styleText } from "@app/i18n/styleText";
 import "@app/themes/styles.css";
+import "@app/themes/layout.css";
+import { HomeView } from "@app/views/home/HomeView";
+import type { VideoLink } from "@app/views/mySong/youtube/videoLink";
 function lessonName(id: number) {
   const genre = courseStyles[id];
   return genre ? styleText("lessons")[genre].name : lessons[id][0];
 }
 type Activity = "lesson" | "practice" | "study" | "improv";
 const songRoute = "#my-song";
+const homeRoute = "#home";
+const tuneRoute = "#tune";
+const guideRoute = "#guide";
+type Panel = "home" | "lesson" | "tune" | "guide" | "song";
+function currentPanel(): Panel {
+  switch (location.hash) {
+    case songRoute:
+      return "song";
+    case tuneRoute:
+      return "tune";
+    case guideRoute:
+      return "guide";
+    default:
+      return routes.includes(location.hash.slice(1)) ? "lesson" : "home";
+  }
+}
+function visit(hash: string) {
+  if (location.hash !== hash) {
+    history.pushState({ guitarWood: true }, "", hash);
+  }
+  window.scrollTo(0, 0);
+}
 
 const routes = [
   "match",
@@ -382,14 +345,9 @@ function chapterOf(index: number) {
 function App() {
   const library = useRecording();
   const [menu, setMenu] = useState(false);
-  const [panel, setPanel] = useState<"lesson" | "tune" | "guide" | "song">(
-    location.hash === songRoute
-      ? "song"
-      : location.hash === "#tune"
-        ? "tune"
-        : "lesson",
-  );
+  const [panel, setPanel] = useState<Panel>(currentPanel);
   const [activity, setActivity] = useState<Activity>("lesson");
+  const [retrying, setRetrying] = useState(false);
   const [index, setIndex] = useState(
       Math.max(0, routes.indexOf(location.hash.slice(1))),
     ),
@@ -407,12 +365,10 @@ function App() {
   useEffect(() => {
     function handleHash() {
       const route = location.hash.slice(1);
-      if (location.hash === songRoute) {
-        setPanel("song");
-      } else if (route === "tune") {
-        setPanel("tune");
-      } else {
-        setPanel("lesson");
+      const next = currentPanel();
+      setPanel(next);
+      setRetrying(false);
+      if (next === "lesson") {
         setActivity("lesson");
         setIndex(Math.max(0, routes.indexOf(route)));
       }
@@ -431,21 +387,20 @@ function App() {
       window.removeEventListener("keydown", close);
     };
   }, []);
-  function select(i: number, mode: Activity = "lesson") {
-    history.replaceState(null, "", "#" + routes[i]);
+  const select = useCallback((i: number, mode: Activity = "lesson") => {
+    visit("#" + routes[i]);
     setMenu(false);
     setPanel("lesson");
+    setRetrying(false);
     setActivity(mode);
     setIndex(i);
-    window.scrollTo(0, 0);
-  }
-  function complete() {
-    const updated = [...new Set([...done, index])];
-    setDone(updated);
-    try {
-      localStorage.earwoodV2 = JSON.stringify(updated);
-    } catch {}
-  }
+  }, []);
+  const handleHome = useCallback(() => {
+    visit(homeRoute);
+    setMenu(false);
+    setPanel("home");
+    stop();
+  }, []);
   const handleSong = useCallback(
     (file?: File) => {
       if (file) {
@@ -453,20 +408,32 @@ function App() {
       }
       setPanel("song");
       setMenu(false);
-      history.replaceState(null, "", songRoute);
-      window.scrollTo(0, 0);
+      visit(songRoute);
     },
     [library.load],
+  );
+  const handleWorkshop = useCallback(() => handleSong(), [handleSong]);
+  const handleImport = useCallback(
+    (link: VideoLink) => {
+      library.importVideo(link);
+      handleSong();
+    },
+    [library.importVideo, handleSong],
   );
   const handleTune = () => {
     setPanel("tune");
     setMenu(false);
-    history.replaceState(null, "", "#tune");
-    window.scrollTo(0, 0);
+    visit(tuneRoute);
   };
   const genre = courseStyles[index];
   const extra = activity === "study" || activity === "improv";
-  const handleBack = () => select(index, activity);
+  const handleBack = useCallback(() => {
+    if (history.state?.guitarWood) {
+      history.back();
+    } else {
+      handleHome();
+    }
+  }, [handleHome]);
   const handleActivity = useCallback((mode: Activity) => {
     setActivity(mode);
     window.scrollTo(0, 0);
@@ -483,10 +450,35 @@ function App() {
     () => handleActivity("improv"),
     [handleActivity],
   );
-  const handleComplete = () => {
-    complete();
+  const completed = panel === "lesson" && done.includes(index) && !retrying;
+  const lastLesson = index === lessonOrder.at(-1);
+  const handleComplete = useCallback(() => {
+    stop();
+    if (!done.includes(index)) {
+      const updated = [...done, index];
+      setDone(updated);
+      try {
+        localStorage.earwoodV2 = JSON.stringify(updated);
+      } catch {
+        // Keep the completed lesson visible even if the browser blocks storage.
+      }
+    }
+    setRetrying(false);
+    handleActivity("lesson");
+  }, [done, index, handleActivity]);
+  const handleRetry = useCallback(() => {
+    stop();
+    resetLessonSteps(index, genre);
+    setRetrying(true);
+    handleActivity("lesson");
+  }, [index, genre, handleActivity]);
+  const handleContinue = useCallback(() => {
+    if (lastLesson) {
+      handleHome();
+      return;
+    }
     select(nextLesson(index));
-  };
+  }, [lastLesson, handleHome, select, index]);
   return (
     <SongContext.Provider value={handleSong}>
       <main className={menu ? "menuOpen" : ""}>
@@ -500,7 +492,9 @@ function App() {
         <aside>
           <div className="brand">
             <Guitar size={26} />
-            <strong>{t("brand")}</strong>
+            <button className="brandLink" onClick={handleHome}>
+              <strong>{t("brand")}</strong>
+            </button>
             <button
               aria-label={t("back")}
               className="closeMenu"
@@ -509,6 +503,15 @@ function App() {
               <X size={19} />
             </button>
           </div>
+          <button
+            className="tuneLink sideHome"
+            aria-pressed={panel === "home"}
+            onClick={handleHome}
+          >
+            <House size={18} />
+            {t("msgHome")}
+            <ChevronRight size={15} />
+          </button>
           <button
             className="songLink"
             aria-pressed={panel === "song"}
@@ -542,14 +545,7 @@ function App() {
                   }
                   onClick={() => select(i)}
                 >
-                  <i>
-                    {done.includes(i) ? (
-                      <Check size={16} />
-                    ) : (
-                      String(number + 1).padStart(2, "0")
-                    )}
-                  </i>
-                  {lessonName(i)}
+                  <i>{String(number + 1).padStart(2, "0")}</i> {lessonName(i)}
                 </button>
               </React.Fragment>
             ))}
@@ -575,19 +571,31 @@ function App() {
               <Menu size={20} />
             </button>
             <div className="breadcrumb">
-              <strong className="midBrand">{t("brand")}</strong>
+              <button
+                className="homeShortcut"
+                onClick={handleHome}
+                aria-label={t("msgHome")}
+                title={t("msgHome")}
+              >
+                <House size={17} />
+                <strong className="midBrand">{t("brand")}</strong>
+              </button>
               {panel === "lesson" && (
                 <span>
                   {t("chapters")[chapterOf(index)]} <ChevronRight size={14} />
                 </span>
               )}
-              {panel === "song"
-                ? songText("title")
-                : panel === "tune"
-                  ? t("tune")
-                  : panel === "guide"
-                    ? t("tools")
-                    : lessonName(index)}
+              {panel === "home" ? (
+                <b className="homeCrumb">{t("msgHome")}</b>
+              ) : panel === "song" ? (
+                songText("title")
+              ) : panel === "tune" ? (
+                t("tune")
+              ) : panel === "guide" ? (
+                t("tools")
+              ) : (
+                lessonName(index)
+              )}
             </div>
             {panel === "lesson" && (
               <div className="switcher">
@@ -606,11 +614,7 @@ function App() {
                 </button>
               </div>
             )}
-            {panel === "song" ? (
-              <button className="songBack" onClick={handleBack}>
-                {t("back")}
-              </button>
-            ) : (
+            {panel !== "song" && (
               <button
                 className="mobileTune compactUpload"
                 aria-label={songText("title")}
@@ -638,7 +642,7 @@ function App() {
                   handleBack();
                 } else {
                   setPanel("guide");
-                  window.scrollTo(0, 0);
+                  visit(guideRoute);
                 }
               }}
             >
@@ -647,18 +651,35 @@ function App() {
             </button>
           </div>
           <div className="workspace">
-            {panel === "song" ? (
+            {completed && (
+              <LessonCompletion
+                title={lessonName(index)}
+                last={lastLesson}
+                onRetry={handleRetry}
+                onContinue={handleContinue}
+              />
+            )}
+            {panel === "home" ? (
+              <HomeView
+                done={done}
+                hasSong={Boolean(library.recording || library.video)}
+                onLesson={select}
+                onWorkshop={handleWorkshop}
+                onImport={handleImport}
+              />
+            ) : panel === "song" ? (
               <MySong library={library} />
             ) : panel === "tune" ? (
               <TuneByEar onBack={handleBack} />
             ) : panel === "guide" ? (
               <>
                 <button onClick={handleBack}>{t("back")}</button>
-                <Guide />
+                <GuitarGuide />
               </>
             ) : genre && !extra ? (
               <StyleView
-                key={genre + activity}
+                key={genre + activity + completed}
+                completed={completed && activity === "lesson"}
                 genre={genre}
                 practice={activity === "practice"}
                 onPractice={handlePractice}
@@ -668,7 +689,8 @@ function App() {
               />
             ) : activity === "lesson" || activity === "study" ? (
               <SongTeacher
-                key={index}
+                key={index + "-" + completed}
+                completed={completed && activity === "lesson"}
                 index={index}
                 onLesson={(target) =>
                   select(target, courseStyles[target] ? "study" : "lesson")
@@ -700,8 +722,7 @@ function App() {
                   <Exercise
                     key={index}
                     index={index}
-                    complete={complete}
-                    advance={() => select(nextLesson(index))}
+                    onComplete={handleComplete}
                   />
                 )}
               </>

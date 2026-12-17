@@ -26,6 +26,7 @@ footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--control-gap);
 }
 header > div {
   height: 76px;
@@ -254,7 +255,7 @@ h2 {
 }
 .row {
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--control-gap);
 }
 .row > div,
 .row > button {
@@ -268,6 +269,10 @@ h2 {
   gap: 2px;
   font-size: 21px;
   min-width: 46px;
+}
+.answers > div {
+  display: grid;
+  gap: var(--control-gap);
 }
 .answers button {
   width: 100%;
@@ -394,7 +399,7 @@ section {
 }
 .score {
   display: flex;
-  gap: 3px;
+  gap: var(--beat-gap);
   margin: 10px 0;
 }
 .score button {
@@ -488,6 +493,7 @@ input[type="file"] {
 }
 .library {
   display: flex;
+  gap: var(--control-gap);
   flex-wrap: wrap;
 }
 .library button[aria-pressed="true"] {
@@ -504,7 +510,6 @@ input[type="file"] {
 }
 .instrument .between {
   flex-wrap: wrap;
-  gap: 4px;
   margin: 0 0 8px;
 }
 .instrument .between button {
@@ -742,7 +747,6 @@ input[type="file"] {
 }
 .fingerstyle .library {
   margin-bottom: 14px;
-  gap: 6px;
 }
 .fingerstyle .player select {
   max-width: 180px;
@@ -754,7 +758,7 @@ input[type="file"] {
 .pickingGrid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 4px;
+  gap: var(--beat-gap);
   margin: 12px 0;
 }
 .pickingGrid button {
@@ -766,6 +770,9 @@ input[type="file"] {
   color: white;
 }
 @media (max-width: 500px) {
+  .pickingGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .pickingGrid span {
     font-size: 12px;
   }

@@ -1,0 +1,472 @@
+/* Copyright 2026 GuitarWood */
+:root {
+  --section-gap: 18px;
+  --control-gap: 8px;
+  --beat-gap: 6px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.workspace {
+  padding-block-start: var(--section-gap);
+}
+.homeView,
+.homeRoutes,
+.styleChoices,
+.workspace .mySong,
+.workspace .songStudio,
+.workspace .styleView,
+.workspace .teacher,
+.workspace .tuningPage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--section-gap);
+}
+.workspace :is(.mySong, .songStudio, .styleView, .teacher, .tuningPage) > *,
+.workspace .mySong > #welcome-chords:not([hidden]) {
+  margin-block: 0;
+  min-width: 0;
+}
+.workspace .teacher > .teacherMessage:empty {
+  display: none;
+}
+.workspace .mySong > .lessonSequence {
+  padding-block: 0;
+}
+.workspace .mySong > .resumeSong {
+  justify-self: start;
+}
+.workspace .mySong .videoStage {
+  gap: var(--section-gap);
+}
+.workspace .songStudio .demoNote {
+  color: var(--chestnut);
+  font-size: 14px;
+  line-height: 1.5;
+  padding-inline: 2px;
+}
+.workspace .songStudio .fileHeading button {
+  white-space: nowrap;
+}
+.topline .homeShortcut,
+.brand .brandLink {
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.brand .brandLink strong {
+  font-size: 26px;
+}
+.brand {
+  margin-inline: 6px;
+  gap: 9px;
+}
+.brand > svg {
+  flex: none;
+}
+aside .tuneLink.sideHome {
+  margin-bottom: var(--control-gap);
+}
+aside nav button + button {
+  margin-top: var(--control-gap);
+}
+.breadcrumb .homeShortcut {
+  display: none;
+  color: var(--chestnut);
+  gap: 8px;
+}
+.homeCrumb {
+  font-size: 15px;
+}
+.homeView .coverCopy {
+  width: 100%;
+  max-width: 74%;
+}
+.homeCover .coverCopy h1 {
+  font-size: clamp(39px, 4.5vw, 64px);
+  margin: 13px 0;
+  text-wrap: balance;
+}
+.homeCover .coverCopy p {
+  max-width: 43ch;
+  margin-bottom: 20px;
+}
+.songCover .videoImport {
+  width: min(100%, 465px);
+  margin-bottom: var(--section-gap);
+}
+.homeCover .videoImport {
+  margin-bottom: 0;
+}
+.coverCopy .autoChordOption {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font:
+    500 12px/1.45 "DM Sans Variable",
+    sans-serif;
+  color: #fff1df;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-top: 10px;
+  gap: 8px;
+  width: fit-content;
+}
+.autoChordOption input {
+  margin: 0;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.coverCopy .demoHint {
+  line-height: 1.45;
+  max-width: 55ch;
+  color: #f4e6d2;
+}
+.homeRoutes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.homeRoutes > button,
+.styleChoices > button {
+  min-width: 0;
+  position: relative;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  box-shadow: var(--panel-shadow);
+  text-align: left;
+  border-radius: 16px;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    transform 0.16s var(--ease-out);
+}
+.homeRoutes > button:hover,
+.styleChoices > button:hover {
+  border-color: #b27b50;
+  background: var(--pale);
+}
+.homeRoutes > button {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: clamp(17px, 2vw, 25px);
+  gap: 7px;
+}
+.homeRoutes .routeLabel {
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 740;
+  color: var(--copper);
+  padding-right: 26px;
+}
+.homeRoutes strong {
+  font-size: clamp(21px, 2.1vw, 28px);
+  font-weight: 560;
+  line-height: 1.2;
+}
+.homeRoutes small,
+.styleChoices small {
+  font-size: 14px;
+  font-weight: 470;
+  line-height: 1.43;
+  max-width: 48ch;
+}
+.homeRoutes button > svg {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  color: var(--copper);
+  transition: transform 0.2s var(--ease-out);
+}
+.homeRoutes button:hover > svg {
+  transform: translate(2px, -2px);
+}
+.homeRoutes progress {
+  width: 100%;
+  height: 5px;
+  margin: 10px 0 0;
+}
+.homeRoutes progress::-webkit-progress-bar {
+  background: #eadcc7;
+}
+.homeRoutes progress::-webkit-progress-value {
+  background: var(--copper);
+}
+.homeRoutes progress::-moz-progress-bar {
+  background: var(--copper);
+  border-radius: 10px;
+}
+.homeStyles h2 {
+  margin: 0 0 var(--section-gap);
+  font-size: clamp(24px, 2.3vw, 31px);
+}
+.styleChoices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.styleChoices > button {
+  padding: 16px 14px;
+  gap: 13px;
+  justify-content: flex-start;
+}
+.styleChoices > button > svg {
+  margin-left: auto;
+  color: var(--muted);
+  flex: none;
+}
+.styleChoices .styleCover {
+  width: clamp(43px, 4.8vw, 58px);
+  margin-right: 10px;
+}
+.styleChoices .styleCover::before {
+  right: -10px;
+}
+.styleChoices span {
+  display: grid;
+  gap: 3px;
+  color: var(--ink);
+}
+.styleChoices b {
+  font-size: 17px;
+  line-height: 1.15;
+}
+.styleChoices small {
+  font-size: 13px;
+}
+@media (max-width: 1100px) {
+  .styleChoices > button {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .styleChoices > button > svg {
+    display: none;
+  }
+}
+@media (max-width: 950px) {
+  .breadcrumb .homeShortcut {
+    display: flex;
+    min-height: 34px;
+  }
+  .breadcrumb .homeShortcut:hover {
+    color: var(--copper);
+  }
+  .brand .brandLink strong {
+    font-size: 23px;
+  }
+  .homeCover .coverCopy {
+    max-width: 80%;
+  }
+}
+@media (max-width: 740px) {
+  :root {
+    --section-gap: 14px;
+  }
+  .styleChoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .topline .breadcrumb:has(.homeCrumb) .midBrand {
+    display: block;
+    font-size: 20px;
+  }
+  .homeCrumb {
+    display: none;
+  }
+}
+@media (max-width: 670px) {
+  .homeCover .coverCopy {
+    max-width: 100%;
+  }
+  .homeCover .coverCopy h1 {
+    font-size: clamp(35px, 8vw, 43px);
+  }
+  .coverCopy .autoChordOption {
+    font-size: 11.5px;
+    align-items: flex-start;
+  }
+  .autoChordOption input {
+    margin-top: 1px;
+  }
+  .videoEntry .chooseTrack {
+    font-size: 12px;
+  }
+}
+@media (max-width: 550px) {
+  .homeRoutes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .styleChoices > button {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+    gap: 12px;
+  }
+  .styleChoices .styleCover {
+    width: 52px;
+  }
+  .styleChoices > button > svg {
+    display: block;
+    position: absolute;
+    right: 12px;
+    top: 16px;
+  }
+  .workspace .songStudio .fileHeading {
+    flex-wrap: wrap;
+    gap: var(--control-gap);
+    padding: 14px;
+  }
+  .fileHeading .disc {
+    display: none;
+  }
+  .workspace .songStudio .fileHeading h1 {
+    font-size: 20px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .workspace .songStudio .fileHeading button {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  .topline:has(.switcher) .breadcrumb {
+    display: none;
+  }
+  .topline .switcher {
+    margin-right: auto;
+  }
+  .topline:has(.homeCrumb) .mobileTune span {
+    display: none;
+  }
+}
+@media (max-width: 369px) {
+  .breadcrumb:has(.homeCrumb) .homeShortcut svg {
+    display: none;
+  }
+  .videoEntry span {
+    display: none;
+  }
+  .videoEntry .chooseTrack {
+    padding-inline: 6px;
+  }
+  .videoEntry input {
+    padding-inline: 5px;
+  }
+  .videoEntry .chooseTrack svg {
+    display: none;
+  }
+}
+
+.lessonCompletion,
+.completionStatus,
+.completionActions {
+  display: flex;
+  align-items: center;
+}
+.lessonCompletion {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-block-end: var(--section-gap);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: var(--panel-shadow);
+}
+.completionStatus {
+  gap: 12px;
+}
+.completionStatus > svg {
+  flex: none;
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--copper);
+  stroke-width: 2.6;
+}
+.completionStatus b {
+  font-size: 16px;
+  color: var(--chestnut);
+}
+.completionStatus small {
+  display: block;
+  color: var(--muted);
+  margin-top: 2px;
+  font-size: 13px;
+}
+.completionActions {
+  gap: var(--control-gap);
+}
+.completionActions button {
+  gap: var(--control-gap);
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 1px solid var(--rule);
+  color: var(--chestnut);
+}
+.completionActions .next {
+  background: var(--chestnut);
+  border-color: var(--chestnut);
+  color: var(--white);
+}
+.completionActions .next:hover {
+  background: var(--copper);
+}
+@media (max-width: 600px) {
+  .lessonCompletion {
+    padding: 13px;
+  }
+  .completionActions {
+    width: 100%;
+  }
+  .completionActions button {
+    flex: 1;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}
+h1,
+h2 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+/* Rapid fret and beat taps should never trigger double-tap zoom. */
+button,
+summary,
+select,
+input,
+label {
+  touch-action: manipulation;
+}
+aside {
+  scrollbar-color: #ffffff2e transparent;
+}
+/* Motion only marks a change of page or a press; studio.css turns it off for reduced motion. */
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.workspace > * {
+  animation: viewIn 0.24s var(--ease-out) backwards;
+}
+aside :is(.songLink, .tuneLink, nav button),
+button.next {
+  transition:
+    background-color 0.15s,
+    transform 0.16s var(--ease-out);
+}
+.homeRoutes > button:active,
+.styleChoices > button:active {
+  transform: scale(0.985);
+}
+aside :is(.songLink, .tuneLink, nav button):active,
+button.next:active:not(:disabled) {
+  transform: scale(0.97);
+}

@@ -2,9 +2,18 @@
 const lessons = {
   blues: {
     name: "Blues",
+    about:
+      "Blues is the root of most rock, soul and pop guitar. You will keep a bouncy low rhythm going and answer a singer with short guitar replies.",
+    learn: [
+      "Make your strumming bounce with a long-short rhythm called a shuffle.",
+      "Hear why the blues chords A7, D7 and E7 sound a little rough and bluesy.",
+      "Follow the famous 12-bar pattern and always know where you are in it.",
+      "Move one finger inside the rhythm to make the classic blues bass part.",
+      "Leave gaps for a singer and fill them with a short reply of your own.",
+    ],
     intro: "Keep a low shuffle moving while the guitar answers the voice.",
     transfer:
-      "Find the home chord. Count up the major scale to its fourth and fifth. In E those chords are E7, A7 and B7. Keep the shuffle and follow the changes you actually hear.",
+      "Find the chord the song keeps coming home to. The other two blues chords start 5 and 7 frets higher on the same string. In E those chords are E7, A7 and B7. Keep the shuffle and follow the changes you actually hear.",
     listening: "Stormy Monday · T-Bone Walker",
     listen:
       "Tap four through a verse. Where does the singer leave a gap for the guitar? Try answering in just one of those gaps.",
@@ -18,17 +27,17 @@ const lessons = {
       ],
       [
         "Hear what the 7 adds",
-        "A7 is a major chord with G added. That lower seventh gives a little bite even at home. Play the A bass, then pinch the higher strings together. Drop the open G string from the pinch and listen again.",
+        "A7 is a major chord with G added. That extra G gives the chord a little bite, even when it should sound settled. Play the A bass, then pinch the higher strings together. Drop the open G string from the pinch and listen again.",
         "Choose bar 5 for D7 and bar 9 for E7. Sing each new bass before you hear it.",
       ],
       [
         "Find your place in twelve bars",
-        "Four beats make a bar here. Count four bars of A7, two of D7 and two back at A7. Finish E7, D7, A7, E7. The roots A, D and E are notes 1, 4 and 5 in A major. Players call these chords I, IV and V.",
+        "Four beats make a bar here. Count four bars of A7, two of D7 and two back at A7. Finish E7, D7, A7, E7. Those three chords are the backbone of almost every blues.",
         "Start at bar 9. The last E7 pulls you back around to A7. End on A7 instead when you want a final stop.",
       ],
       [
         "Move one finger inside the shuffle",
-        "Keep open A ringing on string 5. Press string 4 at fret 2, then reach fret 4 with your ring or little finger. The top note shifts from E to F♯. These are the fifth and sixth notes counting up from A.",
+        "Keep open A ringing on string 5. Press string 4 at fret 2, then reach fret 4 with your ring or little finger. The top note shifts from E to F♯ and back. That rocking two-note move is the classic blues bass sound.",
         "Tap the two shapes. Move the same pair to strings 4 and 3 for D, then 6 and 5 for E. Lightly touch near the bridge to shorten each sound.",
       ],
       [
@@ -40,10 +49,19 @@ const lessons = {
   },
   jazz: {
     name: "Jazz",
+    about:
+      "Jazz guitar often plays softly behind a singer or soloist. You will learn to swing and to move between rich-sounding chords by changing only one or two notes.",
+    learn: [
+      "Play chords with a relaxed, swinging long-short rhythm.",
+      "Play small three-note jazz chords that keep only the notes that matter most.",
+      "Hear the most common jazz chord move, Dm7 to G7 to Cmaj7, pull back home.",
+      "Change chords by moving just one finger at a time.",
+      "Leave room for the singer and place your chords in the gaps.",
+    ],
     intro:
       "Support a melody with swinging chords that change one note at a time.",
     transfer:
-      "Use the bass to find the roots. On each chord, play just the third and seventh at first. Choose the closest pair of notes for the next chord, then add a short rhythm between vocal phrases.",
+      "Use the bass to find the roots. On each chord, play just the two notes that give it its flavour at first. Choose the closest pair of notes for the next chord, then add a short rhythm between vocal phrases.",
     listening: "Autumn Leaves · Cannonball Adderley",
     listen:
       "Sing the first phrase. Count how often the backing changes under it. Try a single quiet chord in each breath the melody takes.",
@@ -52,23 +70,23 @@ const lessons = {
     steps: [
       [
         "Put the second chord between beats",
-        "Tap four steady beats. Count “one-trip-let, two-trip-let”. Play on 1 and the last part of 2. Keep tapping through 3 and 4. This long-short division is one way to practise swing.",
-        "Comping means playing chords behind someone else. Hum a tune over the pattern. Keep your chord strokes short enough to hear the tune.",
+        "Tap four steady beats. Count “one-trip-let, two-trip-let”. Play on 1 and the last part of 2. Keep tapping through 3 and 4. This long-short feel is called swing.",
+        "You are playing chords behind someone else now. Hum a tune over the pattern. Keep your chord strokes short enough to hear the tune.",
       ],
       [
         "Find the two notes that tell the story",
-        "A shell is a small chord. Here it has the root that names the chord, plus its third and seventh. Dm7 uses D, F and C. Pinch the top two, then add D with your thumb. The missing fifth leaves room for the bass player.",
+        "This is a small three-note jazz chord. It keeps the note that names the chord plus the two notes that give it its flavour. Dm7 uses D, F and C. Pinch the top two, then add D with your thumb. The missing fifth leaves room for the bass player.",
         "Tap each chord and sing only the highest note. It moves C to B and stays on B as the bass arrives at C.",
       ],
       [
-        "Hear a ii–V–I resolve",
-        "Count C, D, E, F, G. The roots D, G, C sit on steps two, five and one. Dm7 starts the motion, G7 creates a pull and Cmaj7 feels like home. Lowercase ii means the chord is minor.",
+        "Hear three chords lead home",
+        "Dm7 starts the move, G7 builds a pull and Cmaj7 feels like home. This is the most common chord move in jazz. Players call it a two-five-one.",
         "Sing C over Dm7, drop to B on G7, then sing C over Cmaj7. Try the last change with your eyes closed.",
       ],
       [
         "Change chords with the smallest move",
-        "Guide tones are the third and seventh. Pluck strings 4 and 3 together. Keep F on string 4 fret 3 while C on string 3 falls to B. Next hold B still as F slides to E.",
-        "Play the two high notes without bass. Add each root back in. Moving each part smoothly between chords is called voice leading.",
+        "Two notes in each chord do most of the work. Pluck strings 4 and 3 together. Keep F on string 4 fret 3 while C on string 3 falls to B. Next hold B still as F slides to E.",
+        "Play the two high notes without bass. Add each bass note back in. Moving every note the shortest distance makes chord changes sound smooth.",
       ],
       [
         "Make room for the singer",
@@ -79,10 +97,19 @@ const lessons = {
   },
   "neo-soul": {
     name: "Neo-soul",
+    about:
+      "Neo-soul mixes soul, R&B and jazz. It sounds smooth and laid-back: a steady bass with soft, colourful chords and small decorations on top.",
+    learn: [
+      "Keep the bass on the beat while the high notes land just before it.",
+      "Add one extra note to a minor chord for a shimmering sound.",
+      "Switch between two chords while some of their notes stay the same.",
+      "Decorate a note by tapping the next fret with a free finger.",
+      "Build a short, catchy idea over a steady pulse.",
+    ],
     intro:
       "Let the bass sit firmly on the beat while the upper notes lean across it.",
     transfer:
-      "Take one minor chord and move its highest root up two frets for a ninth while the bass stays put. Keep the minor third and lower seventh. If that new note clashes with the sung melody, bring it back down.",
+      "Take one minor chord. Find the highest note that has the chord’s name and move it up two frets while the bass stays put. If that new note clashes with the sung melody, bring it back down.",
     listening: "Brown Sugar · D’Angelo",
     listen:
       "Listen for the low pulse first. Sing the highest note you can hear in the harmony. Notice when a little change happens above the same bass.",
@@ -90,22 +117,22 @@ const lessons = {
     steps: [
       [
         "Separate the bass from the chord",
-        "Count “one ee and uh” evenly for each beat. These four small parts are sixteenth notes. Pluck the bass on 1. Let the upper strings answer on “uh”, just before 2. This emphasis between beats is syncopation.",
+        "Count “one ee and uh” evenly for each beat. That splits each beat into four quick, even parts. Pluck the bass on 1. Let the upper strings answer on “uh”, just before 2. Landing between the beats like this gives neo-soul its laid-back feel.",
         "Keep tapping the numbers as you say the upper hits out loud. Play softer and leave the empty counts empty.",
       ],
       [
-        "Build a ninth from a minor chord",
-        "An Am7 contains A, C, E and G. The ninth is B, the second note of A minor an octave higher. Play the upper B on string 1 fret 7, then play Am9 without that string. Listen for the extra shimmer.",
-        "Lay your index lightly across frets 5 on strings 4, 3 and 2. Reach fret 7 on string 1. Pluck open A with the thumb. Try Dm9 next, where E is the ninth.",
+        "Add a shimmer to a minor chord",
+        "Am7 contains A, C, E and G. Adding a high B turns it into Am9, which sounds softer and dreamier. Play the high B on string 1 fret 7, then play Am9 without that string. Listen for what the B adds.",
+        "Lay your index lightly across frets 5 on strings 4, 3 and 2. Reach fret 7 on string 1. Pluck open A with the thumb. Try Dm9 next, where E is the extra note.",
       ],
       [
         "Follow a two-chord conversation",
         "The bass stays on A for two bars, then moves to D for two. In Am9 and Dm9, C and E belong to both chords. Keep the C under your finger on string 3 fret 5 while the thumb changes roots.",
-        "Sing E across both chords. On Am9 it helps complete the basic chord. On Dm9 the same note becomes a ninth.",
+        "Sing E across both chords. On Am9 it is one of the main chord notes. On Dm9 the same note becomes the soft extra note.",
       ],
       [
         "Decorate the note that’s already there",
-        "Pluck the high B of Am9 at fret 7. Strike fret 8 with your little finger without picking again. That is a hammer-on to C. Pull the finger slightly sideways as you lift to sound B again. The demo picks the pitches separately.",
+        "Pluck the high B of Am9 at fret 7. Tap fret 8 firmly with your little finger without picking again. You will hear C. This move is called a hammer-on. Pull the finger slightly sideways as you lift to sound B again. The demo picks the pitches separately.",
         "Keep the middle strings quiet enough to hear B–C–B. On Dm9, flatten the ring finger on strings 3 and 2 at fret 5. Use the little finger on string 2 for E–F–E at 5–6–5.",
       ],
       [
@@ -117,6 +144,15 @@ const lessons = {
   },
   funk: {
     name: "Funk",
+    about:
+      "Funk guitar is all about rhythm. You will play short, crisp chords and muted scratches so the guitar works almost like a drum.",
+    learn: [
+      "Keep your strumming hand moving down and up all the time.",
+      "Use a small three-string version of the funky E9 chord.",
+      "Make the first beat of every bar strong and clear.",
+      "Mix clear chords with muted scratch sounds.",
+      "Write your own two-bar rhythm with space in it.",
+    ],
     intro:
       "Make a tight rhythm out of small chords, muted strings and silence.",
     transfer:
@@ -129,12 +165,12 @@ const lessons = {
     steps: [
       [
         "Keep the hand moving",
-        "Count “one ee and uh” on every beat. Four equally spaced parts per beat are sixteenths. Move down, up, down, up continuously. Touch the strings only on the filled counts.",
+        "Count “one ee and uh” on every beat. That splits each beat into four quick, even parts. Move down, up, down, up the whole time. Touch the strings only on the filled counts.",
         "Mute the strings with your fretting hand and practise the motion. Then squeeze the chord only when you want it to sound.",
       ],
       [
-        "Trim a ninth chord",
-        "Play E9. E names the chord, G♯ makes it major, D supplies the lower seventh and F♯ adds a ninth. The ninth is the second note repeated higher. Brush just the three thinnest strings at fret 7.",
+        "Play a small funky chord",
+        "Play E9, the classic funk chord. Its extra notes give it a bright, punchy sound. You only need part of it: brush just the three thinnest strings at fret 7.",
         "Compare the full grip to the thin-string answer. Keep the same high shape and move it two frets down for D9.",
       ],
       [
@@ -156,9 +192,18 @@ const lessons = {
   },
   bossa: {
     name: "Bossa nova",
+    about:
+      "Bossa nova is a gentle style from Brazil. Your thumb keeps a steady bass while your fingers play soft chords around it, like a small band on one guitar.",
+    learn: [
+      "Let your thumb keep a steady bass on its own.",
+      "Play soft chords with your fingers above the thumb.",
+      "Hear a short chord sequence lead back home to C.",
+      "Play a chord a little early, just before the beat.",
+      "Accompany a whole verse while you sing.",
+    ],
     intro: "Keep an even thumb pulse under a soft, shifting chord rhythm.",
     transfer:
-      "Try a familiar four-beat song. Alternate each chord’s root and fifth with your thumb. Keep the melody unchanged as you move one high chord from beat 3 to the “and” just before it.",
+      "Try a familiar four-beat song. With your thumb, switch between the note that names each chord and the note seven frets above it. Keep the melody unchanged as you move one high chord from beat 3 to the “and” just before it.",
     listening: "The Girl from Ipanema · Getz / Gilberto",
     listen:
       "Follow João Gilberto’s low notes, then tap the higher chords. Sing the melody while playing only the low part.",
@@ -167,22 +212,22 @@ const lessons = {
     steps: [
       [
         "Give the thumb its own job",
-        "Bossa nova is a Brazilian style often counted in two. Here we count two groups together as 1, 2, 3, 4. Pick C with the thumb on 1 and G on 3. G is the fifth note counting up from C.",
+        "Bossa nova is a Brazilian style often counted in two. Here we count two groups together as 1, 2, 3, 4. Pick C with the thumb on 1 and G on 3. G always sits comfortably with C.",
         "Play four passes without the fingers. Keep the two low sounds equally spaced and equally soft.",
       ],
       [
         "Hold the chord above the bass",
-        "Cmaj7 adds B, the note just below the next C, to a C major chord. Pluck strings 4, 3 and 2 together with index, middle and ring. Let the thumb move independently.",
+        "Cmaj7 is C major with one extra note, B, which makes it sound soft and dreamy. Pluck strings 4, 3 and 2 together with index, middle and ring. Let the thumb move independently.",
         "Play the low note, then the three high notes. The upper fingers should lift only a little so their next sound stays soft.",
       ],
       [
         "Hear the way back home",
-        "Play two bars of Cmaj7, then Dm7 and G7. Listen for the return to C. Keep alternating the root, the note that names each chord, and its fifth. For D use A, for G use D.",
+        "Play two bars of Cmaj7, then Dm7 and G7. Listen for the return to C. Keep switching between the note that names each chord and its partner note. For D use A, for G use D.",
         "Sing only the bass pairs C–G, D–A and G–D. Change chords without speeding up the thumb.",
       ],
       [
         "Put a chord just before the beat",
-        "Say “one and two and three and four and”. Pluck thumb and fingers together on 1. Play the high strings alone on the “and” after 2. The thumb lands alone on 3. An early arrival like this is an anticipation.",
+        "Say “one and two and three and four and”. Pluck thumb and fingers together on 1. Play the high strings alone on the “and” after 2. The thumb lands alone on 3. Playing a chord a little early like this is the heart of the bossa nova sound.",
         "Stop on the “and” after 2, check that the thumb is ready, then continue. Add the high strings on 4.",
       ],
       [
@@ -194,6 +239,15 @@ const lessons = {
   },
   reggae: {
     name: "Reggae",
+    about:
+      "Reggae comes from Jamaica. The guitar plays short, bright chords in the gaps between the beats while the bass carries the song underneath.",
+    learn: [
+      "Play your chords between the beats instead of on them.",
+      "Use a small three-string chord shape higher up the neck.",
+      "Follow the bass through four chords without getting in its way.",
+      "Cut each chord short so the silence becomes part of the rhythm.",
+      "Leave space for a bass player and add a small reply of your own.",
+    ],
     intro: "Lock short, bright chords into the spaces between the beats.",
     transfer:
       "Use a familiar progression. Let a bass note name each chord on beat 1 and brush the thin strings on the “ands”. Keep the original changes and listen to how the new timing changes the feel.",
@@ -209,7 +263,7 @@ const lessons = {
       ],
       [
         "Find a small shape on top",
-        "A triad has three different notes. On strings 3, 2 and 1 at fret 5, play C, E and A. Together they make A minor even with C at the bottom. Add a low A separately to hear the root.",
+        "This small chord has just three notes. On strings 3, 2 and 1 at fret 5, play C, E and A. Together they still make A minor, even though A is not the lowest note. Add a low A separately to hear the root.",
         "Alternate the high chord and low A. Rest a spare finger against the unused strings to keep the chord clean.",
       ],
       [
@@ -241,32 +295,32 @@ const text = {
   barChord: "Chord for this bar",
   sixteenthCount: "Read “e & a” as “ee and uh”.",
   noteRoles: [
-    "Root",
+    "Name note",
     "",
-    "Ninth",
-    "Minor third",
-    "Major third",
-    "",
-    "",
-    "Fifth",
+    "Shimmer note",
+    "Minor (darker)",
+    "Major (brighter)",
     "",
     "",
-    "Lower seventh",
-    "Major seventh",
+    "Support note",
+    "",
+    "",
+    "Bluesy 7th",
+    "Dreamy 7th",
   ],
   noteTips: [
-    "The root gives the chord its name. Hum it after the chord stops.",
+    "This note gives the chord its name. Hum it after the chord stops.",
     "",
-    "The ninth is two frets above the root, usually played an octave higher. Leave it out once to hear what it adds.",
-    "A minor third sits three frets above the root. Move it up one fret to hear the major sound.",
-    "A major third sits four frets above the root. Move it down one fret to hear the minor sound.",
-    "",
-    "",
-    "The fifth sits seven frets above the root. Try leaving it out and listen for the notes that still identify the chord.",
+    "This extra note sits two frets above the name note, usually played higher up. Leave it out once to hear what it adds.",
+    "This note sits three frets above the name note and makes the chord sound darker. Move it up one fret to hear the brighter major sound.",
+    "This note sits four frets above the name note and makes the chord sound bright. Move it down one fret to hear the darker minor sound.",
     "",
     "",
-    "The lower seventh sits two frets below the next root. Sing up those two frets to get back home.",
-    "The major seventh is one fret below the next root. Move it up one fret and hear the pull disappear.",
+    "This note sits seven frets above the name note and makes the chord fuller. Try leaving it out. The chord still sounds the same, just thinner.",
+    "",
+    "",
+    "This note sits two frets below the next name note and adds a bluesy edge. Sing up those two frets to get back home.",
+    "This note sits one fret below the next name note and adds a soft, dreamy sound. Move it up one fret and hear the pull disappear.",
   ],
   chordRole: "Hear what each note does",
   tabs: ["Feel", "Chords", "Form", "Touch", "Arrange"],
@@ -278,6 +332,7 @@ const text = {
   of: "of",
   chapter: "Play by style",
   learn: "Learn",
+  whatYouLearn: "What you’ll learn",
   practice: "Make a groove",
   arrange: "My arrangement",
   song: "Song study",

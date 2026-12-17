@@ -1,6 +1,31 @@
 // Copyright 2026 Earwood
 const english = {
-  brand: "Earwood",
+  brand: "GuitarWood",
+  msgHome: "Home",
+  msgLessonComplete: "Lesson complete",
+  msgTryAgain: "Try again",
+  msgNextLesson: "Next lesson",
+  msgCompleteLesson: "Complete lesson",
+  msgWelcome: "Play what you",
+  msgHear: "hear.",
+  msgFindSong:
+    "Paste a YouTube link to get the chords for the entire song. Tap a bar to hear it on guitar.",
+  msgStartLesson: "Start here",
+  msgResume: "Continue learning",
+  msgReview: "Review a lesson",
+  msgPracticePaths: "Your practice",
+  msgStyles: "Play by style",
+  msgOpenWorkshop: "Open the workshop",
+  msgWorkshopNote:
+    "Upload a track or try a five-bar guitar demo. Add bass and melody one note at a time.",
+  msgStylesFocus: {
+    blues: "Bouncy rhythm and 12 bars",
+    jazz: "Rich chords and swing",
+    "neo-soul": "Smooth chord changes",
+    funk: "Muted strums",
+    bossa: "Thumb and fingers",
+    reggae: "Chords between the beats",
+  },
   subtitle: "Acoustic guitar",
   lesson: "Lesson",
   practice: "Practice",
@@ -10,23 +35,23 @@ const english = {
   chapters: ["Train your ear", "Play by style", "Arrange a song"],
   progress: "Course progress",
   intro: "Before you play",
-  back: "Back to lesson",
+  back: "Back",
   tuneIntro:
     "Start with string 6, the thickest. If it’s near its usual pitch, leave it as your low E. Match each next string to the one before it. Without a reference, all six can agree with each other and still differ from a recording.",
   tuneTitle: "Match two strings",
   tuneBody:
-    "Press lightly just behind the fret. Pluck it, then the next string open, with no finger pressing. Let both ring. Turn only the open string’s peg a little at a time until the pulsing fades.",
+    "Press lightly just behind the fret. Pluck it, then the next string open, with no finger pressing. Let both ring. Turn only the open string’s peg a little at a time until the wobble fades.",
   match: "Listen for a slow swell",
   matchBody:
-    "A wavering “wah-wah” means the pitches are close but different. These pulses are called beats. Slower beats mean a closer match. Their speed alone won’t tell you which way to turn.",
+    "A wobbling “wah-wah” sound means the two notes are close but not the same. The slower the wobble, the closer you are. The wobble alone won’t tell you which way to turn.",
   adjust: "Move one peg",
   adjustBody:
-    "Trace the open string to its peg. Turn it a little and pluck again. Faster pulses? Reverse direction. If the note is too high, go just below the target, then ease up until the pulses fade. Stop if the string feels unusually tight.",
+    "Trace the open string to its peg. Turn it a little and pluck again. Wobbling faster? Turn the other way. If the note is too high, go just below the target, then ease up until the pulses fade. Stop if the string feels unusually tight.",
   exception:
     "G to B is the exception. These open strings are four frets apart. Every other neighboring pair here is five frets apart.",
   checkTuning: "Check the whole guitar",
   checkBody:
-    "Play both open E strings. They should blend two octaves apart, the same note low and high. Repeat the five pairs, then play Em and G slowly. If one sounds rough, check both pairs touching that string. Small errors can add up.",
+    "Play both open E strings. They are the same note, one low and one high, and should blend smoothly. Repeat the five pairs, then play Em and G slowly. If one sounds rough, check both pairs touching that string. Small errors can add up.",
   remember: "From memory",
   sequence: "5 · 5 · 5 · 4 · 5",
   strings: "E · A · D · G · B · E",
@@ -44,7 +69,7 @@ const english = {
   tuningExercise: "Try it by ear",
   optional: "Optional listening drill",
   drill:
-    "Listen to two recorded guitar notes ringing together. Move the second note until the pulsing fades. Each button plays your change. Check when you think they match.",
+    "Listen to two recorded guitar notes ringing together. Move the second note until the wobble fades. Each button plays your change. Check when you think they match.",
   compare: "Play pair",
   lower: "Lower",
   higher: "Higher",
@@ -54,7 +79,7 @@ const english = {
   sharp:
     "The second string is high. Lower it just below the target, then come back up.",
   newPair: "New challenge",
-  drillHint: "Listen for slower pulses.",
+  drillHint: "Listen for a slower wobble.",
   tuningSource: "Classical Guitar Corner · The five pairs",
   pegsSource: "Fender · Tuning tips",
   beatsSource: "Hearing beats",
@@ -131,12 +156,14 @@ const english = {
   thin: "Use string 1 or 2 for the melody.",
   listenBlind: "Play and sing the phrase. Then find it on the unmarked guitar.",
   terms:
-    "The bass is the lowest part. The melody is the line you sing. Inner notes fill the chord between them. A bar groups steady beats. BPM is the number of beats per minute.",
+    "The bass is the lowest part. The melody is the line you sing. The notes in between fill out the chord. A bar is a small group of steady beats. BPM means beats per minute, so a higher number is faster.",
   chords:
-    "Plain letters mean major. A small m means minor. The third, four frets above the root in major or three in minor, sets the chord’s color. A 7 adds a note two frets below the next root, maj7 one fret below. An m9 adds a pitch two frets above that higher root to a minor seventh chord. A 9 chord adds that same high note to a 7 chord. The 13 in F13 is D. Small shapes may omit a chord tone to leave strings free for the melody.",
+    "A plain letter like C is a major chord and sounds bright. A small m, like Cm, is minor and sounds darker. Numbers add extra notes for more colour: 7 adds a bluesy note, maj7 a soft dreamy one, and 9 or 13 add a high shimmer. Small shapes sometimes leave a note out so strings stay free for the melody.",
   marked: "Gold plays now",
   positions: "In this bar",
   names: "Note names",
+  msgStrumString: "Strum string",
+  msgMutedString: "× means this string stays silent in this chord.",
   fretboard: "Fretboard",
   rhythm: "Tab",
   view: "View song",
@@ -155,6 +182,63 @@ const english = {
   bass: "Bass",
   voicing: "Chord",
   layout: "Thin string on top · 0 is open · Tap a fret or brush the sound hole",
+  guideIntro:
+    "Everything you need to read the screen and understand the words used in the lessons.",
+  guideTuning: "Tune the open strings",
+  guideTuningBody:
+    "These are the six open strings, from thickest to thinnest. Tap one to hear the sound your string should make. To tune without a tuner, open Tune by ear.",
+  guideFrets: "Notes on the thinnest string",
+  guideFretsBody:
+    "Each fret makes the sound one small step higher. ♯ (sharp) means one step higher than the letter. At fret 12 you reach E again, just higher.",
+  guideShapes: "Chord shapes",
+  guideReading: "Reading the guitar on screen",
+  guideReadingPoints: [
+    "The thinnest string is at the top and the thickest at the bottom, as if you look down at the guitar on your lap.",
+    "The numbers along the top are frets. 0 means play the string open, with no finger pressing.",
+    "Gold dots show what to play now. Blue dots show the other notes in this bar or chord.",
+    "× means leave that string silent.",
+    "In tab, each line is a string and each number is the fret to press. Numbers stacked on top of each other are played together.",
+    "Tap a fret to hear it. Drag across the sound hole to strum.",
+  ],
+  guideWords: "Music words in plain English",
+  guideGlossary: [
+    ["Note", "One sound. Its pitch is how high or low it sounds."],
+    ["Beat", "The steady pulse you tap your foot to."],
+    [
+      "Bar",
+      "A small group of beats, usually four. Songs are learned one bar at a time.",
+    ],
+    ["Tempo or BPM", "How fast the beats go. BPM means beats per minute."],
+    ["Chord", "Several notes played together, like C or Am."],
+    [
+      "Major and minor",
+      "Major chords sound bright. Minor chords, written with a small m like Am, sound darker or sadder.",
+    ],
+    [
+      "7, maj7, 9",
+      "A number after a chord adds one extra note for colour. 7 sounds bluesy, maj7 soft and dreamy, 9 adds a shimmer.",
+    ],
+    ["Bass", "The lowest notes. On guitar your thumb usually plays them."],
+    [
+      "Melody",
+      "The tune you would sing or whistle. You find it note by note, in order.",
+    ],
+    [
+      "Key",
+      "The song’s home: the note and chord where the music feels finished. You find it once for the whole song. A melody usually ends on its key note.",
+    ],
+    [
+      "Strum, pluck and pinch",
+      "Strum means brushing across several strings. Pluck means picking one string. Pinch means thumb and a finger playing together.",
+    ],
+    [
+      "Fingerstyle",
+      "Playing the bass with your thumb and the melody with your fingers at the same time.",
+    ],
+  ],
+  guideSources: "Guitar lessons behind the arrangements",
+  guideSamples: "University of Iowa acoustic guitar recordings via",
+  guideLicense: "trimmed and resampled under",
 };
 export function getTranslation<Key extends keyof typeof english>(key: Key) {
   return english[key];

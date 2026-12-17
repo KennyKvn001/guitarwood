@@ -64,7 +64,7 @@ export const tracks = [
     experiment:
       "Sing C over Dm7. Drop one fret to B over G7. Now try F over G7 falling to E over Cmaj7. These tiny moves connect chords clearly. Play only those two pairs until you can anticipate them.",
     create:
-      "Dm7, G7 and Cmaj7 start on notes 2, 5 and 1 of the C major scale. Jazz players call that a ii–V–I. Choose a landing note for each chord. Just before it arrives, play the fret above or below, then land on beat one. Try a long-short pulse by picking on ONE and let of ONE-trip-let.",
+      "Dm7, G7 and Cmaj7 start on notes 2, 5 and 1 of the C major scale. This is the most common chord move in jazz, often called a two-five-one. Choose a landing note for each chord. Just before it arrives, play the fret above or below, then land on beat one. Try a long-short pulse by picking on ONE and let of ONE-trip-let.",
   },
   {
     home: 9,
@@ -75,9 +75,9 @@ export const tracks = [
     unit: 4,
     focus: "Turn a small detail into a hook",
     experiment:
-      "Play A over Am9, then B, then A. B is the ninth, a higher version of the second note in the scale. Compare ending on B with ending on A. Try the same idea with D and E over Dm9.",
+      "Play A over Am9, then B, then A. B is an extra colour note that makes the chord shimmer. Compare ending on B with ending on A. Try the same idea with D and E over Dm9.",
     create:
-      "Count each beat as “one ee and uh”. Enter on “and” instead of “one”. This offbeat accent is syncopation. Repeat your favorite two notes as a hook, a short idea people remember. Add one quick extra note between them and leave the next beat empty.",
+      "Count each beat as “one ee and uh”. Enter on “and” instead of “one”. Landing between the beats like this gives the groove its lift. Repeat your favorite two notes as a hook, a short idea people remember. Add one quick extra note between them and leave the next beat empty.",
   },
 ];
 export const tuning = [40, 45, 50, 55, 59, 64];

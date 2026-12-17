@@ -10,12 +10,28 @@ const text = {
   msgLocalHelp:
     "Choose a recording or listen to a performance. Start with the first few bars.",
   msgLocalPrivacy:
-    "LV-Chordia runs locally. Only the chord chart is saved. Choose music you have permission to analyse.",
-  msgLocalSource: "LV-Chordia · On device",
-  msgOnline: "Ask Magic Chords",
-  msgLinkOnly: "Optional online lookup with Magic Chords",
+    "Chords are found on this device. Only the chord chart is saved. Choose music you have permission to use.",
+  msgLocalSource: "Found on this device",
+  msgOnline: "Analyze full song",
+  msgOtherSources: "Use a file, microphone or shared tab instead",
+  msgPlayerIndependent:
+    "The player is unavailable here. Chord analysis is still running.",
+  msgPlayerOptional: "You can leave the video paused.",
+  msgRetryLookup: "Retry analysis",
+  msgAutoChords: "Find chords automatically",
+  msgAutoNotice:
+    "Auto-analyze on paste · Magic Chords receives the public link.",
+  msgManualNotice: "Auto-analysis off · Open the video to learn by ear.",
+  msgOpenVideo: "Open video",
+  msgBackSongs: "Back to My song",
+  msgDemoIntro:
+    "A 15-second guitar recording. Find its five chords, then add the tune with your fingers.",
+  msgDemoListen:
+    "Start with Hear bar. Hum the lowest note, then find it on the guitar. Use Find chords to check all five bars.",
+  msgDemoChart:
+    "Tap bar 2 and play the open fifth string. Hear how the bass moves from C to A? Try the tune in Melody, then put both parts together in Fingerstyle.",
   msgTabUnsupported:
-    "Tab audio isn’t available here. Open Earwood in Chrome or Edge, use a file or try the microphone.",
+    "Tab audio isn’t available here. Open GuitarWood in Chrome or Edge, use a file or try the microphone.",
   msgMicUnavailable: "This browser can’t record sound. Choose an audio file.",
   msgMissingAudio:
     "No tab audio was shared. Select a browser tab and turn on Share tab audio, or use a file.",
@@ -26,7 +42,7 @@ const text = {
   msgRecordingFailed:
     "The sound stopped unexpectedly. Try a shorter section or choose a file.",
   msgModelIssue:
-    "The local model couldn’t start. Reopen Earwood on the local server and try a shorter recording.",
+    "The chord finder couldn’t start. Reopen GuitarWood on the local server and try a shorter recording.",
   msgSilence:
     "No clear sound came through. Turn up the source or move the microphone closer.",
   msgNoLocalChords:
@@ -36,7 +52,7 @@ const text = {
   msgWaitingInput: "Waiting for audio access",
   msgAnalyzingLocal: "Finding chords on this device",
   msgLocalProgress:
-    "The model listens for changes, then Earwood places them on the nearest beat.",
+    "GuitarWood listens for where the chords change, then lines each change up with the beat.",
   msgListeningHint:
     "Play the section you want to practise. Finish after the last chord rings.",
   msgAccessHint:
@@ -51,18 +67,23 @@ const text = {
     "This guitar guide plays the detected chords. Check the tune against the original, then add it in Melody.",
   msgFindChords: "Find chords",
   msgAnalyzeHelp:
-    "This sends the public video link to Magic Chords. Use music you have permission to analyse.",
+    "This sends the public video link to Magic Chords, an online chord finder. Use music you have permission to use.",
   msgHowChords:
-    "Get an estimated key, chord changes and playable guitar shapes, even if the player is blocked.",
-  msgChordLookup: "Finding chords",
-  msgWaiting: "This can take a few minutes. Keep this lesson open.",
+    "Get the song’s likely home key, its chords and easy guitar shapes, even if the video can’t play here.",
+  msgChordLookup: "Finding chords for the whole song",
+  msgWaiting:
+    "You can leave the song paused. The full chart opens here when analysis finishes.",
   msgStopWaiting: "Stop waiting",
+  msgCooldown: "The chord service is busy. Retrying automatically in",
+  msgSeconds: "sec",
+  msgMinutes: "min",
+  msgRetryMinutes: "Try again in about",
   msgNoChart:
     "The service couldn’t identify chords for this link. Try another public performance or choose an audio file.",
   msgQuota:
     "The chord service is busy or its request limit was reached. Try later or use an audio file.",
   msgServer:
-    "Open Earwood through the local practice server to find chords from a link.",
+    "Open GuitarWood through the local practice server to find chords from a link.",
   msgUnavailable:
     "The chord service couldn’t be reached. Check your connection or choose an audio file.",
   msgTooLong: "Choose a song under 20 minutes for a playable chord chart.",
@@ -70,7 +91,7 @@ const text = {
     "Analysis took too long. You can try again or use a local recording.",
   msgGuitarGuide: "Guitar guide",
   msgGuideIntro:
-    "Earwood’s guitar plays the estimated chords. Open the song on YouTube to check the melody.",
+    "GuitarWood’s guitar plays the estimated chords. Open the song on YouTube to check the melody.",
   msgChartIntro:
     "Play the recording to follow the chord changes. Tap a bar to hear its guitar shape and study it one beat at a time.",
   msgEstimated: "Estimated chords",
@@ -78,16 +99,15 @@ const text = {
   msgChordCompare: "Play chart on guitar",
   msgBars: "bars",
   msgByEar: "By ear",
-  msgSource: "Analysis by Magic Chords",
+  msgSource: "Chords found by Magic Chords",
   msgChartAdvice:
     "Tap a bar to hear its first shape. Edit a beat below if a chord sounds off.",
   msgGuideAdvice:
     "Listen to the original for the melody. This guide plays the chords only.",
-  msgOriginalAt: "Watch at",
   msgChartPrevious: "Previous group of bars",
   msgChartNext: "Next group of bars",
   msgGridEstimate:
-    "Check the estimated tempo and number of beats per bar. The first beat is called the downbeat.",
+    "The speed and the bar lines are a best guess. Count along and check that each bar starts on a strong “one”.",
   msgSectionBars: "Bars",
   msgTryKey: "Try",
   msgAsHome: "as home",
@@ -99,29 +119,29 @@ const text = {
   msgReduced: "Simplified for guitar",
   msgSkipped: "Left out of the guitar guide",
   msgColorHelp:
-    "In sus2 or sus4, the second or fourth note of the scale replaces the third. Try Dsus4 and then D to hear it settle. Dim and aug lower or raise the fifth by one fret in a minor or major chord, respectively.",
+    "Sus chords sound open and unfinished, as if they are waiting to move. Try Dsus4 and then D to hear it settle. Dim chords sound tense and dark. Aug chords sound dreamy and unstable.",
   msgAlternate: "Use my audio",
   msgChooseHelp:
     "For private tracks or automatic melody hints, choose a recording from your device.",
   msgLocalLink: "Open local app",
-  msgNoEmbed: "The uploader allows playback on YouTube only.",
+  msgNoEmbed: "This video only plays on YouTube itself.",
   msgTryChart: "Try the chord chart",
   msgChartTitle: "Learn the chords by ear",
   msgGuideTrack: "Play guitar guide",
   msgChordHint:
-    "Find chords from a file or a live performance. Import a YouTube link to keep the video with your chart.",
+    "Paste a YouTube link for the full chart, or use a recording from your device.",
   videoInput: "YouTube link or embed code",
-  videoHint: "YouTube link or embed code",
-  importVideo: "Import",
+  videoHint: "Paste a YouTube link",
+  importVideo: "Analyze song",
   videoInvalid: "Paste a link to one YouTube video, or its iframe embed code.",
-  videoTitle: "YouTube · By ear",
+  videoTitle: "YouTube song",
   videoConnecting: "Connecting to the YouTube player…",
   videoPrivate:
     "YouTube can’t find this video. Check the link or try a public video.",
   videoBlocked:
-    "The uploader disabled embedding. Open the song on YouTube and choose how Earwood should listen below.",
+    "The uploader only allows this video on YouTube itself. You can still get a chord chart and listen on YouTube.",
   videoOrigin:
-    "YouTube needs a web address and browser referrer. Open Earwood on localhost and allow embedded videos.",
+    "YouTube can’t play the video here. Open GuitarWood from the local server address (localhost) and allow embedded videos.",
   videoFailure:
     "The YouTube player couldn’t load. Check your connection and any content blockers, or choose an audio file.",
   playForLength:
@@ -304,12 +324,12 @@ const text = {
   practiceNext: "Practice next bar",
   nextLesson: "Learn next bar",
   readout:
-    "The number after a note name shows how high it sounds. For example, E4 is the thin open string.",
+    "The number after a note name shows how high it is. For example, E4 is the thinnest open string.",
   partLabel: "Part",
   markerWrong: "Heard",
   markerRight: "Target",
   totalBars: "bars",
-  autoBars: "Tempo estimate",
+  autoBars: "Estimated speed",
   makeDraft: "Draft whole song",
   draftHelp:
     "Fill missing parts using the estimated notes. Your own parts stay unchanged.",
@@ -337,18 +357,18 @@ const text = {
   ],
   compareSong: "Song → guitar",
   inversion:
-    "The chord root is a stretch here. The thumb takes another note from the chord so you can hold the melody.",
+    "The note that names the chord is hard to reach here, so your thumb plays another note from the same chord. That keeps the melody easy to hold.",
   choose: "Upload audio",
   swap: "Change song",
   open: "Learn this recording",
-  demo: "Try a guitar demo",
+  demo: "Try the five-bar demo",
   headline: "Play a song you love",
   intro:
     "Bring a recording. Learn one bar by ear, then build a fingerstyle version you can play on your own.",
   drop: "Drop an audio file here",
   files: "MP3, WAV, M4A or another audio format your browser can read",
   privacy:
-    "Audio analysis stays on this device. Import connects to YouTube. Online chord lookup is optional.",
+    "Files and live sound stay on this device. YouTube links use online services.",
   loading: "Reading the recording and looking for pitches…",
   failure:
     "This recording couldn’t be read. Choose a playable audio file of at least a quarter second. Try WAV or MP3.",
@@ -366,10 +386,25 @@ const text = {
   ],
   prompts: [
     "Play the track. Tap along and count a repeating group of beats, called a bar. On the first strong beat, mark the start. Mark the end on the next “one”. Loop it. If the pulse stumbles, nudge an edge.",
-    "A key is a family of notes built around a home sound. Listen to the end of a sung line. Pause and hum the note that would finish it. Find that note on any string. Compare major with minor and keep the one that sounds settled.",
-    "Choose a beat and press Hear beat. Listen for the lowest pitch. Hum it, then tap a matching fret. Try that note as the root, the note that names the chord. Compare major and minor. Keep a chord only where it changes. The lowest sound can be another note in the chord.",
-    "Pick a count and press Hear note. Sing the clearest high sound. Tap a fret on strings 1–3 to write it. An & is halfway between taps. Leave a slot empty when the note keeps ringing. Move right and ask higher, lower or same.",
+    "A song’s key is its home: the note where the music feels finished. Listen to the end of a sung line. Pause and hum the note that would finish it. Find that note on any string. Compare major with minor and keep the one that sounds settled.",
+    "Choose a beat and press Hear beat. Listen for the lowest sound. Hum it, then tap a matching fret. Try a chord named after that note, then compare major (bright) and minor (darker). Only add a chord where it changes. Sometimes the lowest sound is a different note from the same chord.",
+    "Pick a count and press Hear note. Sing the clearest high sound. Tap a fret on strings 1–3 to write it. An & means halfway between two taps. Leave a slot empty when the note keeps ringing. Move right and ask higher, lower or same.",
     "Try Bass, then Bass + melody, then Full pattern. Press My guitar to hear each layer. Tap a column under the guitar to learn that pluck.",
+  ],
+  keyVsMelody: "Key or melody: what’s the difference?",
+  keyVsMelodyPoints: [
+    [
+      "Key",
+      "One note for the whole song: its home, where the music sounds finished, like the full stop at the end of a sentence. In the demo it is C.",
+    ],
+    [
+      "Melody",
+      "Every note of the tune, one after another: the part you would sing or whistle. In the demo, bar 1 is E, G, A, G on the thinnest string.",
+    ],
+    [
+      "How they connect",
+      "A melody usually ends on the key note. Knowing the key helps the Chords step suggest chords, and the melody becomes the top part in Fingerstyle.",
+    ],
   ],
   goals: [
     "The first and last beats should join without an extra tap.",
@@ -412,7 +447,7 @@ const text = {
   tempo: "beats/min",
   seconds: "s",
   timing:
-    "Drag the timeline to move through the song. Set exact times in seconds, or tap in time to estimate the length. 4/4 counts four taps. 3/4 counts three. In 6/8, tap twice and divide each tap into three.",
+    "Drag the timeline to move through the song. Set exact times in seconds, or tap along to measure the bar. Choose 4/4 if you count four taps per bar and 3/4 for three. For 6/8, tap twice and feel each tap split into three.",
   tap: "Tap tempo",
   taps: "taps",
   invalid: "Place the end after the start and inside the recording.",
@@ -440,24 +475,24 @@ const text = {
     "Your choice matches the first suggestion. Now sing the root before it sounds.",
   family: "Try these chords first",
   familyHelp:
-    "These common chords use notes in your key. A song may also use others. A small m means minor. The third changes the sound, four frets above the root in major and three in minor.",
+    "These chords fit naturally in your key, so try them first. A song can still use others. A small m means minor, which sounds darker than major.",
   reveal: "Reveal hints",
   hide: "Hide hints",
   ear: "Try it yourself first",
   keyHint: "Whole song · likely keys",
   chordHint: "This beat · likely chords",
-  melodyHint: "This slice · prominent pitches",
+  melodyHint: "This moment · loudest notes",
   uncertain:
-    "These are listening clues. A busy mix can hide the voice or suggest another key.",
+    "These are listening clues, not answers. When many instruments play at once, the voice can get hidden or the key can be misread.",
   noSignal: "No clear match. Try a clearer passage or choose by ear.",
   lowPitch: "Low pitch",
   bass: "Bass",
   color: "Try a seventh",
   colorHelp:
-    "If major or minor sounds too plain, compare a seventh. It adds one note. We leave out the fifth, the note seven frets above the root, to free a finger for the melody. Try 7 for a blues sound, maj7 for a softer major chord or m7 for a softer minor chord.",
+    "If major or minor sounds too plain, try a seventh chord. It adds one extra note for more colour. To keep a finger free for the melody, we leave out a less important note. Try 7 for a bluesy sound, maj7 for a soft, dreamy major or m7 for a softer minor.",
   hearRoot: "Hear root",
   rootHelp:
-    "Play the lowest gold dot on its own. If it sounds below your hum, move toward higher fret numbers. If it sounds above, move back one fret at a time.",
+    "Play the lowest gold dot on its own. If it sounds lower than your hum, move to higher fret numbers. If it sounds higher, move back one fret at a time.",
   melodyFirst:
     "Tap a suggestion to hear it and write it. Listen for the singer or lead instrument. Louder notes may belong to the backing.",
   melodyAgrees:
@@ -491,7 +526,7 @@ const text = {
   up: "Up",
   down: "Down",
   same: "Repeat",
-  semitones: "fret steps in pitch",
+  semitones: "frets apart",
   fits: "belongs to",
   outside: "sits outside",
   resolution: "Try a nearby chord note for a steadier ending.",
@@ -527,7 +562,7 @@ const text = {
   missing:
     "To hear the whole pattern, keep a chord on beat 1 and enter a melody note.",
   guide:
-    "Gold marks what to play now. Read the six lines from thin to thick. Stack the numbers vertically to play at the same time. The picking hand uses the thumb for low notes, then index, middle and ring for higher strings.",
+    "Gold marks what to play now. The six lines are the strings, thinnest at the top. Numbers stacked on top of each other are played at the same time. The picking hand uses the thumb for low notes, then index, middle and ring for higher strings.",
   hold: "No notes in this part yet.",
   recording: "Recording",
   earCheck: "Check by ear",
@@ -554,7 +589,7 @@ const text = {
   firstBeat: "Choose a chord for the first beat.",
   mute: "No strum yet",
   low: "Low",
-  demoTitle: "Earwood Sessions",
+  demoTitle: "Five bars by ear",
   part: "Part",
   draft: "Your arrangement",
   pickIntro: "Select a beat below, then play that short part of the recording.",

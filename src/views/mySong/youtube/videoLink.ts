@@ -2,6 +2,7 @@
 export interface VideoLink {
   id: string;
   start: number;
+  autoAnalyze?: boolean;
 }
 export const videoPage = "https://www.youtube.com/watch?v=";
 export function watchAt(link: VideoLink, time = link.start) {

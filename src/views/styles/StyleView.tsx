@@ -13,6 +13,7 @@ import {
 import { StyleTransport } from "@app/views/styles/components/StyleTransport";
 import { GrooveEditor } from "@app/views/styles/components/GrooveEditor";
 import { Instrument } from "@app/components/Instrument";
+import { styleStepKey } from "@app/common/music/lessonProgress";
 import { getTranslation as t, type Genre } from "@app/i18n/styleText";
 import { play } from "@app/common/audio/audio";
 import { marker, pitch, placeLabel } from "@app/common/music/arrangements";
@@ -39,6 +40,7 @@ import {
 interface StyleViewProps {
   genre: Genre;
   practice: boolean;
+  completed?: boolean;
   onPractice: () => void;
   onComplete: () => void;
   onStudy?: () => void;
@@ -61,7 +63,7 @@ function playPlaces(places: string[], time = 0.96) {
 }
 function readStep(genre: Genre) {
   try {
-    const index = Number(sessionStorage.getItem("earwood.style." + genre));
+    const index = Number(sessionStorage.getItem(styleStepKey(genre)));
     return t("tabs")[index] ? index : 0;
   } catch {
     return 0;
@@ -70,6 +72,7 @@ function readStep(genre: Genre) {
 export function StyleView({
   genre,
   practice,
+  completed,
   onPractice,
   onStudy,
   onLead,
@@ -147,7 +150,7 @@ export function StyleView({
       setSelected(0);
       setColumn(0);
       try {
-        sessionStorage.setItem("earwood.style." + genre, String(index));
+        sessionStorage.setItem(styleStepKey(genre), String(index));
       } catch {
         /* The lesson works without saved steps. */
       }
@@ -282,6 +285,19 @@ export function StyleView({
         )}
       </div>
       {!practice && (
+        <details className="styleLearn" open>
+          <summary>{t("whatYouLearn")}</summary>
+          <p>{lesson.about}</p>
+          <ol>
+            {lesson.learn.map((goal, index) => (
+              <li key={goal}>
+                <b>{t("tabs")[index]}</b> {goal}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+      {!practice && (
         <div className="styleSteps">
           {t("tabs").map((label, index) => (
             <button
@@ -309,10 +325,12 @@ export function StyleView({
                 <ArrowLeft size={16} />
               </button>
             )}
-            <button className="next" onClick={handleNext}>
-              {t(last ? "finish" : "next")}
-              <ArrowRight size={15} />
-            </button>
+            {(!completed || !last) && (
+              <button className="next" onClick={handleNext}>
+                {t(last ? "finish" : "next")}
+                <ArrowRight size={15} />
+              </button>
+            )}
           </div>
         </div>
         <p>{title[1]}</p>
@@ -411,7 +429,11 @@ export function StyleView({
             </small>
           </div>
         </div>
-        <Instrument grip={current} positions={chord.map(marker)} />
+        <Instrument
+          grip={current}
+          chordShape={chord}
+          positions={chord.map(marker)}
+        />
         <p className="underNeck">
           {t("pick")} {t("meter")}{" "}
           {pattern.unit === 4 ? t("sixteenthCount") : ""}

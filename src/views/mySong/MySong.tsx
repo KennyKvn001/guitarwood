@@ -213,7 +213,7 @@ function SongWorkshop({
   onReplace,
   onResult,
 }: Readonly<WorkshopProps>) {
-  const { file, study, chart, reference } = recording;
+  const { file, study, chart } = recording;
   const noSamples = !study.samples.length;
   const videoSource = "player" in file;
   const title = videoSource ? file.name : file.name.replace(/\.[^.]+$/, "");
@@ -638,6 +638,75 @@ function SongWorkshop({
     setMessage("");
     start(all ? "all" : "guitar");
   };
+  // With a chart, the guitar and playback sit right under the chord strip so a tapped bar is played where you see it.
+  const guitar = (
+    <>
+      <Instrument
+        key={step}
+        grip={active}
+        chordShape={shape}
+        previewStrums
+        active={active.map(pitch)}
+        positions={positions.map(marker)}
+        onPick={handlePick}
+      />
+      {active.length > 0 && (
+        <div className="pickInfo">
+          <b>
+            {choosing && displayed
+              ? label(displayed)
+              : t("bar") +
+                " " +
+                (shown + 1) +
+                " · " +
+                cell.symbol +
+                " · " +
+                counts(bars[shown].meter)[position]}
+          </b>
+          {choosing || illustration ? (
+            <small>{positionsText(active)}</small>
+          ) : (
+            active.map((place) => (
+              <small key={place}>
+                {t(
+                  cell.bass.includes(place)
+                    ? "thumb"
+                    : place[0] === "1"
+                      ? "ring"
+                      : place[0] === "2"
+                        ? "middle"
+                        : "index",
+                )}{" "}
+                · {placeLabel(place)}
+              </small>
+            ))
+          )}
+        </div>
+      )}
+    </>
+  );
+  const transport = (
+    <>
+      <SongTransport
+        guitarGuide={Boolean(chart && noSamples && !videoSource)}
+        player={player}
+        study={study}
+        bar={bar}
+        step={step}
+        index={selected}
+        bars={bars}
+        onDelete={handleDelete}
+        onRemap={handleRemap}
+        onEdit={handleTiming}
+        onSelect={handleSelect}
+      />
+      {notice && (
+        <p className="coachNotice" role="status">
+          {notice}
+        </p>
+      )}
+    </>
+  );
   return (
     <article className="songStudio">
       {!videoSource && (!chart || recording.local) && (
@@ -658,10 +727,15 @@ function SongWorkshop({
               onReplace();
             }}
           >
-            <Upload size={16} />
-            {t("swap")}
+            {recording.isDemo ? <ArrowLeft size={16} /> : <Upload size={16} />}
+            {t(recording.isDemo ? "msgBackSongs" : "swap")}
           </button>
         </div>
+      )}
+      {recording.isDemo && (step === 0 || (chart && step === 2)) && (
+        <p className="demoNote">
+          {t(chart && step === 2 ? "msgDemoChart" : "msgDemoListen")}
+        </p>
       )}
       {onResult && !chart && (
         <ChordFinder onPause={pause} source={recording} onResult={onResult} />
@@ -685,7 +759,6 @@ function SongWorkshop({
       {chart && chartStep && (
         <ChordStrip
           chart={chart}
-          reference={reference}
           local={recording.local}
           shown={shown}
           bars={bars}
@@ -694,6 +767,12 @@ function SongWorkshop({
           onPlay={handleChartPlay}
           onHearKey={handleHearKey}
         />
+      )}
+      {chartStep && (
+        <div className="studioBoard chartGuitar">
+          {guitar}
+          {transport}
+        </div>
       )}
       <div className="instruction">
         <div className="between">
@@ -740,6 +819,19 @@ function SongWorkshop({
               ? t("msgGuideAdvice")
               : t("prompts")[step]}
         </p>
+        {(step === 1 || step === 3) && (
+          <details className="stepCompare">
+            <summary>{t("keyVsMelody")}</summary>
+            <dl>
+              {t("keyVsMelodyPoints").map(([term, meaning]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        )}
         {step < 5 && (
           <BarWalk
             video={noSamples}
@@ -762,24 +854,7 @@ function SongWorkshop({
         )}
       </div>
       <div className="studioBoard">
-        <SongTransport
-          guitarGuide={Boolean(chart && noSamples && !videoSource)}
-          player={player}
-          study={study}
-          bar={bar}
-          step={step}
-          index={selected}
-          bars={bars}
-          onDelete={handleDelete}
-          onRemap={handleRemap}
-          onEdit={handleTiming}
-          onSelect={handleSelect}
-        />
-        {notice && (
-          <p className="coachNotice" role="status">
-            {notice}
-          </p>
-        )}
+        {!chartStep && transport}
         {step === 5 && (
           <PracticeCoach
             key={selected + barIdentity(guided)}
@@ -919,46 +994,7 @@ function SongWorkshop({
         )}
         {step > 0 && step < 5 && (
           <>
-            <Instrument
-              key={step}
-              grip={active}
-              active={active.map(pitch)}
-              positions={positions.map(marker)}
-              onPick={handlePick}
-            />
-            {active.length > 0 && (
-              <div className="pickInfo">
-                <b>
-                  {choosing && displayed
-                    ? label(displayed)
-                    : t("bar") +
-                      " " +
-                      (shown + 1) +
-                      " · " +
-                      cell.symbol +
-                      " · " +
-                      counts(bars[shown].meter)[position]}
-                </b>
-                {choosing || illustration ? (
-                  <small>{positionsText(active)}</small>
-                ) : (
-                  active.map((place) => (
-                    <small key={place}>
-                      {t(
-                        cell.bass.includes(place)
-                          ? "thumb"
-                          : place[0] === "1"
-                            ? "ring"
-                            : place[0] === "2"
-                              ? "middle"
-                              : "index",
-                      )}{" "}
-                      · {placeLabel(place)}
-                    </small>
-                  ))
-                )}
-              </div>
-            )}
+            {!chartStep && guitar}
             {step === 4 && alternateBass && (
               <p className="linkNotes">{t("inversion")}</p>
             )}

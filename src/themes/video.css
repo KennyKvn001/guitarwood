@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   padding: 5px;
-  gap: 8px;
+  gap: var(--control-gap);
   box-shadow: 0 3px 12px #10080636;
 }
 .videoEntry:focus-within {
@@ -51,7 +51,8 @@
 .videoImport small[role="alert"] {
   margin-bottom: 0;
   padding: 8px 12px;
-  color: #842b17;
+  /* Both link fields sit on the dark wood cover. */
+  color: #ffc7a6;
 }
 .videoImport + .uploadActions button {
   padding: 9px 14px;
@@ -182,9 +183,6 @@
   }
   .videoEntry span {
     margin-left: 3px;
-  }
-  .videoEntry {
-    gap: 6px;
   }
   .videoImport + .uploadActions {
     flex-direction: row;
@@ -340,7 +338,7 @@
 .chartStrip,
 .chartBars {
   display: grid;
-  gap: 6px;
+  gap: var(--control-gap);
   min-width: 0;
 }
 .chartStrip {
@@ -409,7 +407,6 @@
   }
   .chartStrip {
     grid-template-columns: 28px minmax(0, 1fr) 28px;
-    gap: 5px;
   }
   .analyzePanel,
   .chordMap {
@@ -424,11 +421,11 @@
     margin-top: 12px;
   }
   .analysisActions {
-    gap: 6px;
+    gap: var(--control-gap);
   }
   .chartTitle,
   .chartControls {
-    gap: 6px;
+    gap: var(--control-gap);
   }
 }
 
@@ -473,7 +470,6 @@
 }
 @media (max-width: 600px) {
   .localAnalysis .analysisActions {
-    gap: 8px;
     flex-wrap: wrap;
   }
   .localAnalysis .analysisActions button {

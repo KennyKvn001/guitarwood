@@ -43,7 +43,7 @@ function videoError(code: number) {
       return t("videoFailure");
   }
 }
-function useVideoLesson(link: VideoLink) {
+function useVideoLesson(link: VideoLink, attempt: number) {
   const container = useRef<HTMLDivElement>(null);
   const [recording, setRecording] = useState<Recording>();
   const [notice, setNotice] = useState("");
@@ -53,6 +53,9 @@ function useVideoLesson(link: VideoLink) {
     if (!mount) {
       return;
     }
+    setRecording(undefined);
+    setError("");
+    setNotice("");
     if (location.protocol === "file:") {
       setError(t("videoOrigin"));
       return;
@@ -131,7 +134,7 @@ function useVideoLesson(link: VideoLink) {
       instance?.destroy();
       mount.replaceChildren();
     };
-  }, [link]);
+  }, [link, attempt]);
   return { recording, error, notice, container };
 }
 interface YouTubeLessonProps {
@@ -149,7 +152,7 @@ export function YouTubeLesson({
   const [attempt, setAttempt] = useState(0);
   return (
     <VideoStage
-      key={attempt}
+      attempt={attempt}
       link={link}
       onResult={onResult}
       onReplace={onReplace}
@@ -160,6 +163,7 @@ export function YouTubeLesson({
   );
 }
 interface VideoStageProps extends YouTubeLessonProps {
+  attempt: number;
   onRetry: () => void;
 }
 function VideoStage({
@@ -167,17 +171,18 @@ function VideoStage({
   onResult,
   onReplace,
   onRetry,
+  attempt,
   children,
 }: Readonly<VideoStageProps>) {
-  const { recording, error, notice, container } = useVideoLesson(link);
-  const { chart, problem, progress, analyze, cancel, temporary } =
-    useChordChart(link.id);
+  const { recording, error, notice, container } = useVideoLesson(link, attempt);
+  const { chart, problem, progress, analyze, cancel, temporary, cooldown } =
+    useChordChart(link.id, link.autoAnalyze !== false);
   const handlePause = useCallback(() => {
     if (recording && "player" in recording.file) {
       recording.file.player.pauseVideo();
     }
   }, [recording]);
-  const [byEar, setByEar] = useState(false);
+  const [byEar, setByEar] = useState(link.autoAnalyze === false);
   const ready = Boolean(recording && !error);
   const analyzing = progress !== null;
   const active = chart && (!byEar || !ready);
@@ -199,19 +204,27 @@ function VideoStage({
           </label>
           {error ? (
             <p role="alert">
-              {active && error === t("videoBlocked") ? t("msgNoEmbed") : error}
+              {analyzing
+                ? t("msgPlayerIndependent")
+                : active && error === t("videoBlocked")
+                  ? t("msgNoEmbed")
+                  : error}
             </p>
           ) : recording ? (
             <h2>{recording.file.name}</h2>
           ) : (
-            <p role="status">{notice || t("videoConnecting")}</p>
+            <p role="status">
+              {analyzing
+                ? t("msgPlayerOptional")
+                : notice || t("videoConnecting")}
+            </p>
           )}
           {active ? (
             <p>{t(showGuide ? "msgGuideIntro" : "msgChartIntro")}</p>
           ) : (
-            ready && <p>{t("videoSetup")}</p>
+            !analyzing && ready && <p>{t("videoSetup")}</p>
           )}
-          {ready && notice === t("videoBlockedPlay") && (
+          {!analyzing && ready && notice === t("videoBlockedPlay") && (
             <p role="status">{notice}</p>
           )}
           {chart && ready && (
@@ -241,61 +254,85 @@ function VideoStage({
             </button>
           </div>
         </div>
-        {!analyzing && (
-          <ChordFinder
-            reference={link}
-            onPause={handlePause}
-            onResult={onResult}
-          />
-        )}
         {!chart && (
-          <details className="linkOnly">
-            <summary>{t("msgLinkOnly")}</summary>
-            <div className="analyzePanel" aria-busy={analyzing}>
-              <div className="analysisCopy">
-                {analyzing ? (
-                  <>
-                    <b role="status">
-                      <AudioLines size={19} />
-                      {t("msgChordLookup")}
-                      {progress > 0 ? " · " + progress + "%" : "…"}
-                    </b>
-                    <progress
-                      max={100}
-                      value={progress || undefined}
-                      aria-label={t("msgChordLookup")}
-                    />
-                    <small>{t("msgWaiting")}</small>
-                  </>
-                ) : (
-                  <>
-                    <b>{t("msgHowChords")}</b>
-                    <small>{t("msgAnalyzeHelp")}</small>
-                  </>
-                )}
-              </div>
-              <div className="analysisActions">
-                <button className="next" onClick={analyzing ? cancel : analyze}>
-                  <Guitar size={16} />
-                  {t(analyzing ? "msgStopWaiting" : "msgOnline")}
-                </button>
-              </div>
-              {problem && (
-                <p role="alert">
-                  {problem}{" "}
-                  {problem === t("msgServer") && (
-                    <a href="http://127.0.0.1:4173/Earwood.html#my-song">
-                      {t("msgLocalLink")}
-                    </a>
-                  )}
-                </p>
+          <div className="analyzePanel" aria-busy={analyzing}>
+            <div className="analysisCopy">
+              {analyzing ? (
+                <>
+                  <b role="status">
+                    <AudioLines size={19} />
+                    {t("msgChordLookup")}
+                    {progress > 0 ? " · " + progress + "%" : "…"}
+                  </b>
+                  <progress
+                    max={100}
+                    value={progress || undefined}
+                    aria-label={t("msgChordLookup")}
+                  />
+                  <small>
+                    {cooldown > 0
+                      ? t("msgCooldown") +
+                        " " +
+                        cooldown +
+                        " " +
+                        t("msgSeconds")
+                      : t("msgWaiting")}
+                  </small>
+                </>
+              ) : (
+                <>
+                  <b>{t("msgHowChords")}</b>
+                  <small>{t("msgAnalyzeHelp")}</small>
+                </>
               )}
             </div>
+            <div className="analysisActions">
+              <button
+                className="next"
+                onClick={
+                  analyzing
+                    ? cancel
+                    : () => {
+                        setByEar(false);
+                        void analyze();
+                      }
+                }
+              >
+                <Guitar size={16} />
+                {t(
+                  analyzing
+                    ? "msgStopWaiting"
+                    : problem
+                      ? "msgRetryLookup"
+                      : "msgOnline",
+                )}
+              </button>
+            </div>
+            {problem && (
+              <p role="alert">
+                {problem}{" "}
+                {problem === t("msgServer") && (
+                  <a href="http://127.0.0.1:4173/GuitarWood.html#my-song">
+                    {t("msgLocalLink")}
+                  </a>
+                )}
+              </p>
+            )}
+          </div>
+        )}
+        {!analyzing && (
+          <details className="linkOnly" open={Boolean(problem)}>
+            <summary>{t("msgOtherSources")}</summary>
+            <ChordFinder
+              reference={link}
+              onPause={handlePause}
+              onResult={onResult}
+            />
           </details>
         )}
         {temporary && <small role="status">{t("temporary")}</small>}
       </div>
-      {track && children(track)}
+      {!analyzing && track && children(track)}
     </>
   );
 }

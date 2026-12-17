@@ -1,5 +1,5 @@
-// Copyright 2026 Earwood
-import React, { useState } from "react";
+// Copyright 2026 GuitarWood
+import React, { useId, useState } from "react";
 import { ArrowRight, Play } from "lucide-react";
 import {
   parseVideoLink,
@@ -11,16 +11,31 @@ interface VideoImportProps {
 }
 export function VideoImport({ onImport }: Readonly<VideoImportProps>) {
   const [invalid, setInvalid] = useState(false);
+  const [automatic, setAutomatic] = useState(true);
+  const help = useId();
+  const error = useId();
+  function openSong(text: string) {
+    const link = parseVideoLink(text);
+    setInvalid(!link);
+    if (link) {
+      onImport({ ...link, autoAnalyze: automatic });
+    }
+  }
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const link = parseVideoLink(
-      String(new FormData(event.currentTarget).get("video") ?? ""),
-    );
-    if (!link) {
-      setInvalid(true);
+    openSong(String(new FormData(event.currentTarget).get("video") ?? ""));
+  }
+  function handlePaste(event: React.ClipboardEvent<HTMLInputElement>) {
+    const value = event.clipboardData.getData("text/plain").trim();
+    if (!value) {
       return;
     }
-    onImport(link);
+    if (parseVideoLink(value)) {
+      event.preventDefault();
+      openSong(value);
+    } else {
+      setInvalid(false);
+    }
   }
   return (
     <form className="videoImport" onSubmit={handleSubmit}>
@@ -36,19 +51,29 @@ export function VideoImport({ onImport }: Readonly<VideoImportProps>) {
           autoComplete="off"
           spellCheck="false"
           aria-invalid={invalid}
-          aria-describedby={invalid ? "videoError" : undefined}
+          aria-describedby={invalid ? error : help}
           onChange={() => setInvalid(false)}
+          onPaste={handlePaste}
         />
         <button type="submit" className="chooseTrack">
-          {t("importVideo")}
+          {t(automatic ? "importVideo" : "msgOpenVideo")}
           <ArrowRight size={16} />
         </button>
       </div>
       {invalid && (
-        <small role="alert" id="videoError">
+        <small role="alert" id={error}>
           {t("videoInvalid")}
         </small>
       )}
+      <label className="autoChordOption" id={help}>
+        <input
+          type="checkbox"
+          checked={automatic}
+          aria-label={t("msgAutoChords")}
+          onChange={(event) => setAutomatic(event.target.checked)}
+        />
+        {t(automatic ? "msgAutoNotice" : "msgManualNotice")}
+      </label>
     </form>
   );
 }

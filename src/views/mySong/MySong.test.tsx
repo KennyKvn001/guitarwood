@@ -12,6 +12,7 @@ import { buildChart } from "@app/views/mySong/youtube/chordChart";
 import { MySong } from "@app/views/mySong/MySong";
 import { play } from "@app/common/audio/audio";
 import { getTranslation as t } from "@app/i18n/songText";
+import { getTranslation as instrumentText } from "@app/i18n";
 import { analysisRate } from "@app/views/mySong/songAnalysis";
 import type { Recording } from "@app/views/mySong/useRecording";
 
@@ -267,6 +268,22 @@ it("runs the real pitch checker on a simulated mic, waits for the correction and
     }
   }
 });
+it("lets the player strum a melody without overwriting the entered note or changing the selected chord", () => {
+  stubMedia();
+  renderWorkshop();
+  click("4 " + t("steps")[3]);
+  click(/String 1, fret 3,/);
+  click(instrumentText("msgStrumString") + " 2");
+  expect(play).toHaveBeenLastCalledWith([[59]], expect.any(Number), true);
+  expect(screen.getByRole("button", { name: "1 G" })).toBeTruthy();
+
+  click("3 " + t("steps")[2]);
+  click(/String 5, fret 3,/);
+  click(instrumentText("msgStrumString") + " 1");
+  expect(
+    screen.getByRole("button", { name: t("keepChord") + " C" }),
+  ).toBeTruthy();
+});
 it("keeps a hand-entered melody through a whole-song draft, then previews the next bar", async () => {
   stubMedia();
   vi.spyOn(window, "confirm").mockReturnValue(true);
@@ -333,4 +350,14 @@ it("auditions the seventh missing from a plain G prediction and persists G7 on t
   renderWorkshop(track);
   expect(screen.getByRole("button", { name: "Bar 1 · G7" })).toBeTruthy();
   expect(screen.getByRole("button", { name: "Bar 2 · G" })).toBeTruthy();
+});
+
+it("explains the five-bar demo and gives it a direct route back to song selection", () => {
+  stubMedia();
+  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  renderWorkshop({ ...recording, isDemo: true });
+  expect(screen.getByText(t("msgDemoListen"))).toBeTruthy();
+  click(t("msgBackSongs"));
+  expect(screen.getByRole("textbox", { name: t("videoInput") })).toBeTruthy();
+  expect(screen.getByRole("button", { name: t("backToSong") })).toBeTruthy();
 });
