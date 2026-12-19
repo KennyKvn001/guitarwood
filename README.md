@@ -1,6 +1,8 @@
 # GuitarWood
 
-Open [GuitarWood](http://127.0.0.1:4173/GuitarWood.html) in a modern browser. Use the local server for Find chords, YouTube and microphone access. If you have the ready-to-run package with the dist and scripts folders, run `node scripts/serve.mjs` with Node 24. Keep the dist/chord-model folder alongside dist/index.html. The built-in lessons, recorded guitar samples and practice tracks also work offline from dist/index.html.
+GuitarWood teaches acoustic guitar by ear. It has lessons in six styles, a workshop for your own songs, chord finding from audio files and YouTube links, and practice with a microphone.
+
+Start the frontend and the backend as described in [Run it](#run-it). Then open [GuitarWood](http://127.0.0.1:4173/GuitarWood.html) in a modern browser. Chord finding and the microphone need the page served from an address, not opened as a file. YouTube analysis also needs the backend. The built-in lessons, recorded guitar samples and practice tracks also work offline from `frontend/dist/index.html`.
 
 ## Start on Home
 
@@ -30,15 +32,15 @@ For your own music, choose **Find chords** in the workshop. **Choose file** anal
 2. **Test one change.** Tap a bar for its first guitar shape. In **Chords**, choose the beat and compare it with the recording. Choose **Try a seventh** to test richer sounds. For example, G7 adds F to G. Choose **Keep chord** if the new shape fits. GuitarWood lists simplified and omitted symbols under **Check these chords**.
 3. **Practise.** Use **Play chart on guitar** to hear the changes and follow them on the fretboard. Move to **Melody** and **Fingerstyle** to add your own notes. A mic or shared-tab session plays back a guitar guide. Listen to the original separately for the tune. Reopen **Find chords → Open saved chart** to resume the last capture in this browser. Charts made from an imported video are available when you import that link again.
 
-[LV-Chordia](https://github.com/openmirlab/lv-chordia) runs in a local browser worker. The server supplies the model, audio processing files and WebAssembly runtime from this installation. No account or internet connection is needed for local chord analysis. Uploaded files stay on this device. Live recordings are discarded after analysis, and no screen images go to the recorder. A chart, timing and lesson edits can be saved in browser storage. A local chart has a separate draft from the original by-ear exercise. Files must be browser-decodable, between one second and 20 minutes long, and fit in memory. A short, clear verse works best.
+[LV-Chordia](https://github.com/openmirlab/lv-chordia) runs in a local browser worker. The page loads the model, audio processing files and WebAssembly runtime from its own address. They are part of the frontend, in `frontend/public/chord-model`. No account or internet connection is needed for local chord analysis. Uploaded files stay on this device. Live recordings are discarded after analysis, and no screen images go to the recorder. A chart, timing and lesson edits can be saved in browser storage. A local chart has a separate draft from the original by-ear exercise. Files must be browser-decodable, between one second and 20 minutes long, and fit in memory. A short, clear verse works best.
 
-The neural model estimates chord changes. GuitarWood estimates key and tempo separately. In the chart, tap **Try … as home** to hear a likely resting chord for up to eight nearby bars. GuitarWood checks the chord family, which chords resolve to each other and common blues changes. The key in the header starts with the opening estimate. Change it in **Key** if another chord sounds more settled. Some chords can be missed or simplified, particularly in dense music. The app maps each change to a beat and uses compact three-note guitar shapes. When the detector reports an inversion (a chord with a different note in the bass), the guitar guide may use its root instead. See [model and runtime credits](public/chord-model/NOTICE.md).
+The neural model estimates chord changes. GuitarWood estimates key and tempo separately. In the chart, tap **Try … as home** to hear a likely resting chord for up to eight nearby bars. GuitarWood checks the chord family, which chords resolve to each other and common blues changes. The key in the header starts with the opening estimate. Change it in **Key** if another chord sounds more settled. Some chords can be missed or simplified, particularly in dense music. The app maps each change to a beat and uses compact three-note guitar shapes. When the detector reports an inversion (a chord with a different note in the bass), the guitar guide may use its root instead. See [model and runtime credits](frontend/public/chord-model/NOTICE.md).
 
 ## Learn from YouTube
 
 Paste one public YouTube video link into [Home](http://127.0.0.1:4173/GuitarWood.html) or [My song](http://127.0.0.1:4173/GuitarWood.html#my-song). Analysis starts on paste. For typed links, press **Analyze song**. The video can stay paused. A timestamp selects the matching bar after analysis. The chart covers the entire recording, up to 20 minutes.
 
-The automatic option sends the canonical public watch URL to [Magic Chords](https://magic-chords.dev/api) for analysis. It removes tracking, playlist and timestamp parameters. Use music you have permission to analyze. The browser requests the [official YouTube player](https://developers.google.com/youtube/iframe_api_reference) separately. If embedding is disabled, an available chart still opens with a locally generated acoustic guitar guide. No microphone or tab sharing is needed. This feature requires the local server and internet access. The service can limit requests or decline a particular video. GuitarWood waits and retries short service delays. For longer waits, try again later or use a local file.
+The automatic option sends the canonical public watch URL to [Magic Chords](https://magic-chords.dev/api) for analysis. It removes tracking, playlist and timestamp parameters. Use music you have permission to analyze. The browser requests the [official YouTube player](https://developers.google.com/youtube/iframe_api_reference) separately. If embedding is disabled, an available chart still opens with a locally generated acoustic guitar guide. No microphone or tab sharing is needed. This feature requires the backend and internet access. The service can limit requests or decline a particular video. GuitarWood waits and retries short service delays. For longer waits, try again later or use a local file.
 
 Tap a bar to try its first shape. Use **Jump to bar** to go anywhere in the song. Check the estimated chords through **Hear beat**, try a variation on the fretboard and use **Keep chord** to save your correction. The chart and your lesson edits stay in this browser. Pasting the same link opens a saved chart first. The guide does not include the original melody. Pick it out by ear, or use a local file for melody hints.
 
@@ -69,9 +71,68 @@ The first tempo is a guess. Key hints compare the distribution of pitches in a s
 4. Play a short loop. **Hide notes** to test your ear. For a single line, **Use microphone** checks the pitches in the selected bar in order after playback stops. Silence the string briefly between repeated notes. For a chord or a pinch, use Practice under My song.
 5. Choose **My own song**. Enter a line on strings 1 and 2, choosing chords for each half of a four-beat bar. Compare it to your own recording. The editor uses an eight-bar grid. Edits and finished lessons stay in this browser. Step position is remembered within the tab.
 
-## Rebuild and test
+## Run it
 
-Use Node 24 and pnpm 10. Install with `pnpm install --frozen-lockfile`. Run `pnpm run check` for formatting, lint, TypeScript, the Vite build with local model assets, Vitest, backing and pitch checks, and actual offline model tests with guitar samples. For development, run `pnpm dev` and open http://localhost:5173. The page reloads when you save a file. To build only, run `pnpm run build`. To serve the build, run `pnpm start` and open [GuitarWood](http://127.0.0.1:4173/GuitarWood.html). TypeScript 6 is pinned to the version range supported by the ESLint parser.
+The project has two parts. Each part has its own folder, packages and checks.
+
+- **frontend** is the React app, built with Vite into a static page. Use Node 24 and pnpm 10. The page includes the lessons, the samples and the local chord model in `frontend/public/chord-model`. Microphone use and local chord finding run in the browser.
+- **backend** is a FastAPI server for YouTube analysis only. Use Python 3.11 or later and [uv](https://docs.astral.sh/uv/). It serves `/api/v1/...` and forwards accepted requests to [Magic Chords](https://magic-chords.dev/api).
+
+The page always calls `/api` on its own address. In development and preview, Vite forwards `/api` to the backend at `127.0.0.1:8787`. In production, the host forwards it. The page and the API then share one origin.
+
+To start both for development, run each command in its own terminal:
+
+1. In `backend`, run `uv sync` and then `uv run uvicorn app.main:app --reload --port 8787`.
+2. In `frontend`, run `pnpm install --frozen-lockfile` and then `pnpm dev`. Open http://localhost:5173. The page reloads when you save a file.
+
+To serve a build, run `pnpm build` and then `pnpm start` in `frontend`. Open [GuitarWood](http://127.0.0.1:4173/GuitarWood.html). Keep the backend running for YouTube analysis.
+
+Check each part before you commit:
+
+- In `frontend`, run `pnpm run check`. It runs formatting, lint, TypeScript, the Vite build, Vitest, backing and pitch checks, and offline model tests with guitar samples. TypeScript 6 is pinned to the version range supported by the ESLint parser.
+- In `backend`, run `uv run ruff format --check . && uv run ruff check . && uv run pytest`.
+
+In IntelliJ or PyCharm, set `backend/.venv/bin/python` as the Python interpreter for the backend. Without it, the editor reports false warnings in the backend code.
+
+### The API
+
+The backend defines three routes in `backend/app/routes.py`. They use the same paths as the Magic Chords API. The frontend calls them through `frontend/src/api/chords.ts`. While the backend runs, FastAPI shows the routes at http://127.0.0.1:8787/docs and the spec at http://127.0.0.1:8787/openapi.json.
+
+- `POST /api/v1/analyze/url` takes `{ "url": "https://www.youtube.com/watch?v=<id>" }`. Other links get 422, and bodies over 512 bytes get 413. A video that is already being analyzed reuses its job. The reply is `{ job_id, status }`.
+- `GET /api/v1/jobs/{job_id}` returns `{ status, progress_percentage }`. It works only for jobs this server started in the last 15 minutes.
+- `GET /api/v1/jobs/{job_id}/result` returns the duration, key, tempo, time signature, chord segments and bars. It returns 409 while the job runs.
+
+Unknown jobs get 404. When Magic Chords refuses a request, the backend passes its status and `Retry-After` on. When Magic Chords cannot be reached or sends an unusable reply, the backend returns 502.
+
+Each request must carry the header `X-GuitarWood: chords`. The header forces a browser preflight that the backend never approves, so other websites cannot call it. The backend also refuses cross-site fetches, and it answers 400 to hosts that are not in its list. It accepts 60 new videos an hour across all visitors and then returns 429 with `Retry-After`.
+
+The backend code is in `backend/app`. Each file has one job:
+
+- `main.py` builds the app, adds the host check, the size limit and the response headers, and starts the server.
+- `routes.py` defines the routes and the request check. Each route makes one service call.
+- `service.py` holds the rules: one job per video, the jobs this server owns and the hourly limit.
+- `provider.py` calls Magic Chords.
+- `mapper.py` copies only the music data from Magic Chords replies.
+- `settings.py` reads the environment variables.
+
+The tests are in `backend/tests`.
+
+Configure the backend with these environment variables:
+
+- `PORT`: the port. The default is `8787`.
+- `HOST`: the address to listen on. The default is `127.0.0.1`. Use `0.0.0.0` on a hosting platform.
+- `ALLOWED_HOSTS`: a comma-separated list of hostnames that the backend accepts in the `Host` header. The default is `localhost,127.0.0.1`. Add the hostname that your host forwards to the backend.
+- `SUBMISSIONS_PER_HOUR`: the hourly limit for new videos. The default is `60`.
+
+`PORT` and `HOST` apply when you start the server with `uv run python -m app.main`.
+
+### Host it
+
+1. **Frontend.** Put it on a static host such as Netlify or Vercel. Set the base folder to `frontend`, the build command to `pnpm build` and the output folder to `dist`.
+2. **Backend.** Put it on a Python host such as Render, Railway or Fly.io. Set the base folder to `backend`, the build command to `pip install uv && uv sync --frozen --no-dev` and the start command to `uv run --no-sync python -m app.main`. Set `HOST=0.0.0.0` and `ALLOWED_HOSTS=<the backend's hostname>`. Run one instance with one worker, because jobs are kept in memory.
+3. **Connect them.** Forward `/api/*` from the frontend host to the backend. On Netlify, add `/api/*  https://<backend-host>/api/:splat  200` to `frontend/public/_redirects`. On Vercel, add a rewrite from `/api/:path*` to `https://<backend-host>/api/:path*` in `frontend/vercel.json`.
+
+You can also run both on one server. Serve `frontend/dist` with a web server such as Caddy and forward `/api` to the backend. In that case, set `ALLOWED_HOSTS` to the public hostname.
 
 ## Music and credits
 
