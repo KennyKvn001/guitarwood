@@ -1,5 +1,11 @@
 // Copyright 2026 Earwood
 import { names, tuning } from "@app/common/music/backing";
+import {
+  chordShapes,
+  selectedShape,
+  type ShapePreferences,
+} from "@app/common/music/chordShapes";
+import { getTranslation as t } from "@app/i18n";
 // First digit is the string number, the remaining digits are the fret.
 export const grips: Record<string, string[]> = {
   D: ["40", "32"],
@@ -52,6 +58,7 @@ export { Piece, songs, type Bar };
 export const layers = [
   "Tune",
   "Bass",
+  "Shapes",
   "Chords",
   "Bass + tune",
   "All parts",
@@ -65,6 +72,7 @@ export const partNames = {
   "Bass + tune": "Bass + melody",
   "All parts": "Full mix",
   Backing: "Backing",
+  Shapes: t("guideShapes"),
 };
 export function partName(piece: number, layer: Layer) {
   if (piece === Piece.Asturias && layer === "Tune") {
@@ -87,7 +95,11 @@ export function partName(piece: number, layer: Layer) {
 export function allowedLayers(bar: Bar) {
   if (bar.bass && !bar.inside) {
     return layers.filter(
-      (layer) => layer === "Tune" || layer === "Bass" || layer === "All parts",
+      (layer) =>
+        layer === "Tune" ||
+        layer === "Bass" ||
+        layer === "All parts" ||
+        layer === "Shapes",
     );
   }
   return layers.filter(
@@ -140,11 +152,29 @@ export function pickingFinger(
 }
 const harmonyIndex = (item: Bar, column: number) =>
   Math.floor((column * item.harmony.length) / item.lead.length);
-export function arrangeBar(item: Bar, layer: Layer) {
+export function arrangeBar(
+  item: Bar,
+  layer: Layer,
+  preferences?: ShapePreferences,
+) {
   return item.lead.map((lead, i) => {
     const symbol = item.harmony[harmonyIndex(item, i)];
-    const [root, ...inside] = grips[symbol];
     const start = i % (item.lead.length / item.harmony.length);
+    if (layer === "Shapes") {
+      // Keep the written melody and independent bass lines intact in the other parts.
+      const shape =
+        (preferences && selectedShape(symbol, preferences)) ??
+        chordShapes(symbol)[0];
+      const places = start === 0 ? shape.places : [];
+      return {
+        symbol,
+        bass: places.slice(0, 1),
+        middle: places.slice(1),
+        top: [],
+        places,
+      };
+    }
+    const [root, ...inside] = grips[symbol];
     const low = item.bass ? item.bass[i] : start === 0 ? root : "";
     const bass =
       low && layer !== "Tune" && !(layer === "Chords" && item.isolateInner)

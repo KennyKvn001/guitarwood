@@ -2,6 +2,7 @@
 import React from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -9,9 +10,12 @@ import {
   within,
 } from "@testing-library/react";
 import App from "@app/App";
+import { play } from "@app/common/audio/audio";
 import { getTranslation as t } from "@app/i18n";
 import { getTranslation as styleText } from "@app/i18n/styleText";
 import { lessons } from "@app/common/music/course";
+import { names } from "@app/common/music/backing";
+import { matchPitches } from "@app/common/music/matchNotes";
 import { teaching } from "@app/views/songTeacher/teaching";
 import { lessonStepKey, styleStepKey } from "@app/common/music/lessonProgress";
 import { lessonOrder } from "@app/views/styles/stylePatterns";
@@ -28,6 +32,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   localStorage.clear();
   sessionStorage.clear();
   history.replaceState(null, "", "#home");
@@ -48,11 +53,170 @@ function lessonMenu() {
   return within(screen.getByRole("navigation", { name: t("menu") }));
 }
 
+function playReference(button: string) {
+  fireEvent.click(screen.getByText(button));
+  const note = vi.mocked(play).mock.lastCall?.[0][0][0];
+  if (note === undefined) {
+    throw new Error("Missing reference note");
+  }
+  return note;
+}
+
+function answerPitch(note: number) {
+  fireEvent.click(
+    screen.getByTitle(`String 1, fret ${note - 64}, ${names[note % 12]}`),
+  );
+}
+
+function matchFiveNotes() {
+  vi.useFakeTimers();
+  const heard: number[] = [];
+  for (let round = 0; round < 5; round++) {
+    expect(screen.queryByText(t("finish"))).toBeNull();
+    const note = playReference(t(round ? "msgMatchNext" : "msgMatchPlayNote"));
+    heard.push(note);
+    act(() => vi.advanceTimersByTime(1_000));
+    answerPitch(note);
+    expect(screen.getByText(t("msgMatchCount")(round + 1, 5))).toBeTruthy();
+  }
+  expect(heard.sort()).toEqual(matchPitches);
+  expect(screen.queryByText(t("msgLessonComplete"))).toBeNull();
+  click(t("finish"));
+  vi.useRealTimers();
+}
+
+it("uses the preferred shape in another course and keeps both the melody and hidden-note challenge intact", () => {
+  openLesson("#match");
+  click(t("guideShapes"));
+  fireEvent.click(screen.getByRole("switch", { name: t("msgPreferBarre") }));
+  click("Play 1");
+  expect(vi.mocked(play).mock.lastCall?.[0]).toEqual([[52, 59, 64, 67, 71]]);
+  click(t("hide"));
+  expect(
+    screen.queryByRole("switch", { name: t("msgPreferBarre") }),
+  ).toBeNull();
+  expect(screen.queryByText(t("msgBarreInstruction")(7, 5, 1))).toBeNull();
+  click(t("show"));
+  click("Melody");
+  click("Play 1");
+  expect(vi.mocked(play).mock.lastCall?.[0]).toEqual([[71]]);
+  click("08 " + styleText("lessons").blues.name);
+  expect(
+    screen.getByRole("switch", { name: t("msgPreferBarre"), checked: true }),
+  ).toBeTruthy();
+  expect(screen.getByText(t("msgBarreInstruction")(5, 6, 1))).toBeTruthy();
+});
+
+it("shows the same high C on the guide guitar and in the sound hole, then browses an accidental root", () => {
+  openLesson("#guide");
+  const library = within(screen.getByRole("group", { name: t("guideShapes") }));
+  fireEvent.click(library.getByRole("button", { name: "C" }));
+  click(t("msgBarreShape") + " 8");
+  click(t("msgStrumString") + " 5");
+  expect(vi.mocked(play).mock.lastCall?.[0]).toEqual([[55]]);
+  fireEvent.change(library.getByRole("combobox", { name: t("msgChordRoot") }), {
+    target: { value: "F♯" },
+  });
+  fireEvent.change(
+    library.getByRole("combobox", { name: t("msgChordQuality") }),
+    { target: { value: "m7♭5" } },
+  );
+  expect(
+    screen.getByRole("group", { name: t("guideShapes") + " · F♯m7♭5" }),
+  ).toBeTruthy();
+  click(t("msgHearChord"));
+  expect(
+    vi
+      .mocked(play)
+      .mock.lastCall?.[0][0].map((note) => note % 12)
+      .sort((left, right) => left - right),
+  ).toEqual([0, 4, 6, 9]);
+});
+
+it("keeps the same song across all five steps and compares the opening B in two positions", () => {
+  vi.useFakeTimers();
+  openLesson("#match");
+  expect(
+    screen.getByRole("heading", { name: t("msgListenStep") }),
+  ).toBeTruthy();
+  expect(playReference(t("msgMatchPlayNote"))).toBe(71);
+  expect(vi.mocked(play).mock.lastCall?.[0]).toEqual([[71]]);
+  click(t("next"));
+  expect(screen.getByRole("heading", { name: t("msgMatchStep") })).toBeTruthy();
+  expect(playReference(t("msgMatchPlayNote"))).toBe(71);
+  act(() => vi.advanceTimersByTime(1_000));
+  click("String 2, fret 12, B");
+  expect(screen.getByText(t("msgMatchString"))).toBeTruthy();
+  answerPitch(71);
+  expect(screen.getByText(t("msgMatchCorrect")("B"))).toBeTruthy();
+  click(t("next"));
+  expect(
+    screen.getByRole("heading", { name: t("msgRecognizeStep") }),
+  ).toBeTruthy();
+  const hidden = playReference(t("msgMatchPlayNote"));
+  expect(
+    document.querySelector(".soundingNote, .shapeDot, .tabSheet"),
+  ).toBeNull();
+  act(() => vi.advanceTimersByTime(1_000));
+  answerPitch(hidden);
+  expect(screen.getByText(t("msgMatchNext"))).toBeTruthy();
+  click(t("next"));
+  expect(
+    screen.getByRole("heading", { name: t("msgExploreStep") }),
+  ).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Spanish Romance" })).toBeTruthy();
+  answerPitch(71);
+  answerPitch(71);
+  expect(screen.getByText(t("msgMatchOther"))).toBeTruthy();
+  click("String 2, fret 12, B");
+  expect(vi.mocked(play).mock.lastCall?.[0]).toEqual([[71]]);
+  expect(screen.getByText(t("msgMatchBoth"))).toBeTruthy();
+  click(t("next"));
+  expect(
+    screen.getByRole("heading", { name: t("msgChallengeStep") }),
+  ).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Spanish Romance" })).toBeTruthy();
+  expect(screen.getByText(t("msgMatchCount")(0, 5))).toBeTruthy();
+});
+
+it("requires listening before each answer and keeps a single match through misses and repeated taps", () => {
+  vi.useFakeTimers();
+  openLesson("#match");
+  click(t("msgChallengeStep"));
+  for (const note of matchPitches) {
+    answerPitch(note);
+  }
+  const first = playReference(t("msgMatchPlayNote"));
+  answerPitch(first);
+  expect(screen.getByText(t("msgMatchCount")(0, 5))).toBeTruthy();
+  expect(screen.queryByText(t("names"))).toBeNull();
+  expect(screen.queryByText("Show answer")).toBeNull();
+  expect(
+    document.querySelector(".soundingNote, .shapeDot, .tabSheet"),
+  ).toBeNull();
+  act(() => vi.advanceTimersByTime(1_000));
+  expect(playReference(t("msgMatchReplay"))).toBe(first);
+  act(() => vi.advanceTimersByTime(1_000));
+  answerPitch(first);
+  answerPitch(first);
+  const second = playReference(t("msgMatchNext"));
+  act(() => vi.advanceTimersByTime(1_000));
+  answerPitch(first);
+  expect(
+    screen.getByText(t(first < second ? "msgMatchHigher" : "msgMatchLower")),
+  ).toBeTruthy();
+  expect(screen.getByText(t("msgMatchCount")(1, 5))).toBeTruthy();
+  expect(screen.queryByText(t("finish"))).toBeNull();
+  expect(localStorage.getItem("earwoodV2")).toBe("[]");
+  answerPitch(second);
+  expect(screen.getByText(t("msgMatchCount")(2, 5))).toBeTruthy();
+});
+
 it("keeps numbered sidebar entries and confirms completion on the current page until the learner continues", () => {
   openLesson("#match");
   expect(screen.queryByText(t("msgLessonComplete"))).toBeNull();
   click(teaching[0].steps.at(-1)?.[0] ?? "");
-  click(t("finish"));
+  matchFiveNotes();
   expect(location.hash).toBe("#match");
   expect(screen.getByText(t("msgLessonComplete"))).toBeTruthy();
   expect(
@@ -81,7 +245,7 @@ it("restarts a saved lesson at step one, retains credit, and never counts a repe
   expect(sessionStorage.getItem(lessonStepKey(1))).toBe("2");
   expect(screen.getByText("2 / " + lessonOrder.length)).toBeTruthy();
   click(teaching[0].steps.at(-1)?.[0] ?? "");
-  click(t("finish"));
+  matchFiveNotes();
   expect(screen.getByText(t("msgLessonComplete"))).toBeTruthy();
   expect(localStorage.getItem("earwoodV2")).toBe("[0,1]");
 });
@@ -109,12 +273,18 @@ it("retries a style lesson without clearing other study positions, grooves or so
   expect(localStorage.getItem("earwoodV2")).toBe("[8]");
 });
 
-it("uses the same completion and restart controls for ear training practice", () => {
+it("requires the same five matches after revealing an answer in free practice", () => {
   openLesson("#match");
   fireEvent.click(
     screen.getByRole("button", { name: t("practice"), pressed: false }),
   );
-  click(t("msgCompleteLesson"));
+  expect(screen.queryByText(t("msgCompleteLesson"))).toBeNull();
+  expect(screen.getByRole("button", { name: "Preview B" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Preview F♯" })).toBeTruthy();
+  click("Show answer");
+  click(t("msgMatchStart"));
+  expect(localStorage.getItem("earwoodV2")).toBe("[]");
+  matchFiveNotes();
   expect(location.hash).toBe("#match");
   click(t("msgTryAgain"));
   expect(

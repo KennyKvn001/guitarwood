@@ -1,5 +1,5 @@
 // Copyright 2026 Earwood
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Guitar,
@@ -18,7 +18,13 @@ import {
   Headphones,
   FileMusic,
 } from "lucide-react";
-import { round, lessons } from "@app/common/music/course";
+import { round, lessons, voiceExercise } from "@app/common/music/course";
+import {
+  matchFrets,
+  matchLesson,
+  MatchStep,
+} from "@app/common/music/matchNotes";
+import { useChordShapes } from "@app/hooks/useChordShapes";
 import { play, stop } from "@app/common/audio/audio";
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/fraunces/index.css";
@@ -31,17 +37,22 @@ import { GuitarGuide } from "@app/views/guide/GuitarGuide";
 import { ExerciseGuitar } from "@app/components/ExerciseGuitar";
 interface ExerciseProps {
   index: number;
-  onComplete: () => void;
+  onContinue: () => void;
 }
-function Exercise({ index, onComplete }: Readonly<ExerciseProps>) {
+function Exercise({ index, onContinue }: Readonly<ExerciseProps>) {
   const [preview, setPreview] = useState(""),
     [turn, setTurn] = useState(0),
-    [task, setTask] = useState(() => round(index, 0)),
+    [question, setTask] = useState(() => round(index, 0)),
     [guess, setGuess] = useState<string[]>([]),
     [show, setShow] = useState(false),
     [playing, setPlaying] = useState(false),
     [slow, setSlow] = useState(false),
     [count, setCount] = useState(0);
+  const controls = useChordShapes();
+  const task = useMemo(
+    () => voiceExercise(question, controls.preferences),
+    [question, controls.preferences],
+  );
   const correct = guess.join() === task.answer.join(),
     wrong = guess.some((item, i) => item !== task.answer[i]),
     finished = show || correct;
@@ -90,7 +101,7 @@ function Exercise({ index, onComplete }: Readonly<ExerciseProps>) {
   function reset(next: boolean) {
     setPreview("");
     if (!next) {
-      setTask({ ...task, sounds: [...task.sounds] });
+      setTask({ ...question, sounds: [...question.sounds] });
     }
     setPlaying(false);
     setShow(false);
@@ -151,13 +162,14 @@ function Exercise({ index, onComplete }: Readonly<ExerciseProps>) {
           <button onClick={() => setSlow(!slow)}>{slow ? "Slow" : "1×"}</button>
         </div>
         <p>
-          {index === 0
-            ? "Press play and listen. Try the thinnest string open, then frets 3 and 5. Tap a speaker to compare, then choose a letter."
+          {index === matchLesson
+            ? t("msgMatchPractice")
             : index === 3
               ? "Play the clip. Tap each speaker to try an ending, then choose a letter."
               : "Press play, hum along, then try it on your guitar."}
         </p>
         <ExerciseGuitar
+          controls={controls}
           index={index}
           task={task}
           speed={speed}
@@ -193,11 +205,11 @@ function Exercise({ index, onComplete }: Readonly<ExerciseProps>) {
                 onClick={() => choose(name, i)}
               >
                 {name}
-                {index === 0 && (
+                {index === matchLesson && (
                   <small>
-                    {index === 0
-                      ? ["Open", "Fret 3", "Fret 5"][i]
-                      : "Fret " + [3, 5, 7, 10, 12][i]}
+                    {matchFrets[i]
+                      ? t("fret") + " " + matchFrets[i]
+                      : t("open")}
                   </small>
                 )}
               </button>
@@ -258,8 +270,9 @@ function Exercise({ index, onComplete }: Readonly<ExerciseProps>) {
             {line}
           </p>
         ))}
-        <button className="next" onClick={onComplete}>
-          {t("msgCompleteLesson")} <ArrowRight size={18} />
+        <button className="next" onClick={onContinue}>
+          {t(index === matchLesson ? "msgMatchStart" : "msgCompleteLesson")}{" "}
+          <ArrowRight size={18} />
         </button>
       </article>
     </>
@@ -292,7 +305,7 @@ function lessonName(id: number) {
   const genre = courseStyles[id];
   return genre ? styleText("lessons")[genre].name : lessons[id][0];
 }
-type Activity = "lesson" | "practice" | "study" | "improv";
+type Activity = "lesson" | "practice" | "study" | "improv" | "challenge";
 const songRoute = "#my-song";
 const homeRoute = "#home";
 const tuneRoute = "#tune";
@@ -427,6 +440,7 @@ function App() {
   };
   const genre = courseStyles[index];
   const extra = activity === "study" || activity === "improv";
+  const inLesson = activity === "lesson" || activity === "challenge";
   const handleBack = useCallback(() => {
     if (history.state?.guitarWood) {
       history.back();
@@ -442,6 +456,11 @@ function App() {
     () => handleActivity("practice"),
     [handleActivity],
   );
+  const handleChallenge = useCallback(() => {
+    stop();
+    setRetrying(true);
+    handleActivity("challenge");
+  }, [handleActivity]);
   const handleStudy = useCallback(
     () => handleActivity("study"),
     [handleActivity],
@@ -600,7 +619,7 @@ function App() {
             {panel === "lesson" && (
               <div className="switcher">
                 <button
-                  aria-pressed={activity === "lesson"}
+                  aria-pressed={inLesson}
                   onClick={() => handleActivity("lesson")}
                 >
                   {genre ? styleText(extra ? "back" : "learn") : t("lesson")}
@@ -687,10 +706,13 @@ function App() {
                 onStudy={index < 10 ? handleStudy : undefined}
                 onLead={index < 10 ? handleLead : undefined}
               />
-            ) : activity === "lesson" || activity === "study" ? (
+            ) : inLesson || activity === "study" ? (
               <SongTeacher
                 key={index + "-" + completed}
-                completed={completed && activity === "lesson"}
+                completed={completed && inLesson}
+                initialStep={
+                  activity === "challenge" ? MatchStep.Challenge : undefined
+                }
                 index={index}
                 onLesson={(target) =>
                   select(target, courseStyles[target] ? "study" : "lesson")
@@ -722,7 +744,9 @@ function App() {
                   <Exercise
                     key={index}
                     index={index}
-                    onComplete={handleComplete}
+                    onContinue={
+                      index === matchLesson ? handleChallenge : handleComplete
+                    }
                   />
                 )}
               </>

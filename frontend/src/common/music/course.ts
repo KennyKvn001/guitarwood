@@ -1,4 +1,11 @@
 // Copyright 2026 Earwood
+import { pitch } from "@app/common/music/arrangements";
+import { matchFrets, matchLesson } from "@app/common/music/matchNotes";
+import { getTranslation as t } from "@app/i18n";
+import {
+  selectedShape,
+  type ShapePreferences,
+} from "@app/common/music/chordShapes";
 export const notes = [
   "E",
   "F",
@@ -23,15 +30,42 @@ export const chords: Record<string, number[]> = {
   E: [40, 47, 52, 56, 59, 64],
   Em: [40, 47, 52, 55, 59, 64],
 };
+
+// Revoice an existing question without drawing a new random answer.
+export function voiceExercise(
+  task: ReturnType<typeof round>,
+  preferences: ShapePreferences,
+) {
+  const voiced = Object.fromEntries(
+    Object.entries(chords).map(([symbol, original]) => [
+      symbol,
+      selectedShape(symbol, preferences)?.places.map(pitch) ?? original,
+    ]),
+  );
+  const names = Object.keys(chords);
+  const sounds = task.sounds.map((group, index) => {
+    const bassOnly = group.length === 1;
+    const strum = bassOnly ? task.sounds[index + 1] : group;
+    const symbol = names.find((name) => chords[name] === strum);
+    if (!symbol) {
+      return group;
+    }
+    return bassOnly ? [voiced[symbol][0]] : voiced[symbol];
+  });
+  const samples = task.choices.map((name, index) =>
+    task.samples[index] === chords[name] ? voiced[name] : task.samples[index],
+  );
+  return { ...task, sounds, samples, chords: voiced };
+}
 import { styles } from "@app/common/music/solos";
 export const lessons = [
   [
     "Match a note",
-    "Train your ear to find a sound on one string, starting with just three notes.",
-    "Which note did you hear?",
-    "Tune first. The thinnest string is high E. Pluck just that string with the tip of your pick or finger. A note is one sound. Pitch means how high or low it sounds.",
-    "Hum the sound. Try E open (no finger), G at fret 3, then A at fret 5. Count metal strips from the end with the tuning pegs. Press just before the strip, on the peg side. Move toward the guitar body for a higher sound.",
-    "Turn away from the screen. Replay, hum, then find the note before looking. Aim for five in a row.",
+    t("msgMatchIntro"),
+    t("msgMatchQuestion"),
+    t("msgMatchListen"),
+    t("msgMatchPlay"),
+    t("msgMatchTry"),
   ],
   [
     "Hear direction",
@@ -105,8 +139,6 @@ export function round(index: number, turn: number) {
   ) => ({ label, sounds, choices, answer, hint, samples });
   const pick = (values: number[]) =>
     values[Math.floor(Math.random() * values.length)];
-  const positions = [0, 3, 5],
-    target = pick(positions);
   const melody = (label: string, values: readonly number[], hint: string) =>
     build(
       label,
@@ -116,17 +148,19 @@ export function round(index: number, turn: number) {
       hint,
     );
   switch (index) {
-    case 0:
+    case matchLesson: {
+      const target = pick(matchFrets);
       return build(
         "Mystery note",
         [fret(target)],
-        ["E", "G", "A"],
+        matchFrets.map((position) => notes[position]),
         [notes[target]],
         "",
-        positions.map(fret),
+        matchFrets.map(fret),
       );
+    }
     case 1: {
-      const end = pick(positions);
+      const end = pick([0, 3, 5]);
       return build(
         "Two notes",
         [fret(3), fret(end)],

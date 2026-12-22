@@ -1,10 +1,16 @@
 // Copyright 2026 Earwood
 import React, { useEffect, useState, useRef } from "react";
 import { Instrument } from "@app/components/Instrument";
-import { chords, round } from "@app/common/music/course";
+import type { voiceExercise } from "@app/common/music/course";
+import { matchFrets, matchLesson } from "@app/common/music/matchNotes";
+import { ChordShapePicker } from "@app/components/ChordShapePicker";
+import { placesForFrets, selectedShape } from "@app/common/music/chordShapes";
+import { chordAt } from "@app/common/music/backing";
+import type { ShapeControls } from "@app/hooks/useChordShapes";
 interface ExerciseGuitarProps {
   index: number;
-  task: ReturnType<typeof round>;
+  task: ReturnType<typeof voiceExercise>;
+  controls: ShapeControls;
   speed: number;
   playing: boolean;
   finished: boolean;
@@ -12,6 +18,7 @@ interface ExerciseGuitarProps {
   onAnswer: (value: string) => void;
 }
 export function ExerciseGuitar({
+  controls,
   index,
   task,
   speed,
@@ -31,6 +38,7 @@ export function ExerciseGuitar({
     displayStrings(notes);
   }
   const harmony = index >= 3 && index <= 5;
+  const { chords } = task;
   useEffect(() => {
     setFrame(0);
     setStrings([]);
@@ -69,9 +77,11 @@ export function ExerciseGuitar({
           : 67
       : (task.samples[choice]?.[0] ?? Number(preview) + 64);
   const positions =
-    index === 0 || index === 1
-      ? ["e0", "e3", "e5"]
-      : task.choices.map((value) => "e" + value);
+    index === matchLesson
+      ? matchFrets.map((fret) => "e" + fret)
+      : index === 1
+        ? ["e0", "e3", "e5"]
+        : task.choices.map((value) => "e" + value);
   const focus = playing
     ? visible
       ? "e" + (current[0] - 64)
@@ -140,8 +150,20 @@ export function ExerciseGuitar({
           </button>
         )}
       </div>
+      {harmony && symbol && (
+        <ChordShapePicker
+          symbol={symbol}
+          original={placesForFrets(chordAt(symbol, 0).frets)}
+          controls={controls}
+        />
+      )}
       <Instrument
         symbol={harmony ? symbol : undefined}
+        voicing={
+          harmony && symbol
+            ? selectedShape(symbol, controls.preferences)
+            : undefined
+        }
         positions={harmony ? [] : positions}
         focus={harmony ? undefined : focus}
         active={playing && visible ? current : []}

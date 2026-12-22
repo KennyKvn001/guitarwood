@@ -37,6 +37,7 @@ export function GuitarGuide() {
         ))}
       </div>
       <h3>{t("guideShapes")}</h3>
+      <p>{t("msgGuideBarre")}</p>
       <ChordLibrary />
       <h3>{t("guideReading")}</h3>
       <ul>

@@ -1,6 +1,16 @@
 // Copyright 2026 Earwood
 import { pitch } from "@app/common/music/arrangements";
-import { tracks, shapes } from "@app/common/music/backing";
+import {
+  tracks,
+  shapes,
+  lastFret,
+  shuffleReach,
+  tuning,
+} from "@app/common/music/backing";
+import {
+  selectedShape,
+  type ShapePreferences,
+} from "@app/common/music/chordShapes";
 import type { Genre } from "@app/i18n/styleText";
 
 export const courseStyles: Partial<Record<number, Genre>> = {
@@ -34,8 +44,10 @@ export type Stroke =
   | "together";
 interface Shape {
   frets: string;
+  places?: string[];
   fifth?: string;
   color?: string;
+  returnNote?: string;
   pair?: string;
   reach?: string;
   upper?: number;
@@ -161,9 +173,9 @@ export const patterns: Record<Genre, Pattern> = {
     unit: 2,
     form: ["Am", "G", "F", "G"],
     chords: {
-      Am: { frets: "5xx555" },
-      G: { frets: "3xx433" },
-      F: { frets: "1xx211" },
+      Am: { frets: "5xx555", upper: 3 },
+      G: { frets: "3xx433", upper: 3 },
+      F: { frets: "1xx211", upper: 3 },
     },
     basic: offbeat,
     touch: offbeat,
@@ -189,10 +201,57 @@ export function lessonRhythm(pattern: Pattern, step: number) {
   return pattern.groove;
 }
 export function shapePlaces(shape: Shape) {
-  return Array.from(shape.frets).flatMap((fret, index) =>
-    fret === "x" ? [] : [String(6 - index) + fret],
+  return (
+    shape.places ??
+    Array.from(shape.frets).flatMap((fret, index) =>
+      fret === "x" ? [] : [String(6 - index) + fret],
+    )
   );
 }
+
+function movePatternShape(shape: Shape, places: string[]): Shape {
+  const moved = { ...shape, places };
+  const root = places[0];
+  const string = Number(root[0]);
+  const fret = Number(root.slice(1));
+  const fifth = String(string - 1) + (fret + 2);
+  if (shape.pair) {
+    moved.pair = fifth;
+    const reach = shuffleReach(tuning.length - string, fret);
+    moved.reach = String(tuning.length - reach.string) + reach.fret;
+  }
+  if (shape.fifth) {
+    moved.fifth = string === 6 ? fifth : String(string + 1) + fret;
+  }
+  if (shape.color) {
+    const ninth = places.find(
+      (place) => (pitch(place) - pitch(root)) % 12 === 2,
+    );
+    // Keep the written single-note ornament if the upper neighbour is off the neck.
+    if (ninth && Number(ninth.slice(1)) < lastFret) {
+      moved.color = ninth[0] + (Number(ninth.slice(1)) + 1);
+      moved.returnNote = ninth;
+    } else {
+      moved.returnNote = shapePlaces(shape).at(-1);
+    }
+  }
+  return moved;
+}
+
+export function applyChordShapes(
+  pattern: Pattern,
+  preferences: ShapePreferences,
+): Pattern {
+  const chords = { ...pattern.chords };
+  for (const [symbol, shape] of Object.entries(chords)) {
+    const selected = selectedShape(symbol, preferences);
+    if (selected) {
+      chords[symbol] = movePatternShape(shape, selected.places);
+    }
+  }
+  return { ...pattern, chords };
+}
+
 export function placesAt(shape: Shape, stroke: Stroke) {
   const all = shapePlaces(shape);
   const bass = all[0];
@@ -209,7 +268,7 @@ export function placesAt(shape: Shape, stroke: Stroke) {
     case "fifth":
       return shape.fifth ? [shape.fifth] : [];
     case "return":
-      return all.slice(-1);
+      return shape.returnNote ? [shape.returnNote] : all.slice(-1);
     case "color":
       return shape.color ? [shape.color] : [];
     case "top":

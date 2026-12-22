@@ -1,6 +1,10 @@
 // Copyright 2026 Earwood
 import { names } from "@app/common/music/backing";
 import {
+  selectedShape,
+  type ShapePreferences,
+} from "@app/common/music/chordShapes";
+import {
   pitch,
   placeLabel,
   type arrangeBar,
@@ -171,8 +175,15 @@ function findPlace(
   }
 }
 const shapes = new Map<string, string[]>();
-export function chordShape(chord: Harmony) {
+export function chordShape(
+  chord: Harmony,
+  preferences?: ShapePreferences,
+): string[] {
   const symbol = label(chord);
+  const selected = preferences && selectedShape(symbol, preferences);
+  if (selected) {
+    return selected.places;
+  }
   const previous = shapes.get(symbol);
   if (previous) {
     return previous;

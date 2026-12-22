@@ -29,7 +29,7 @@ const text = {
   msgDemoListen:
     "Start with Hear bar. Hum the lowest note, then find it on the guitar. Use Find chords to check all five bars.",
   msgDemoChart:
-    "Tap bar 2 and play the open fifth string. Hear how the bass moves from C to A? Try the tune in Melody, then put both parts together in Fingerstyle.",
+    "Tap bar 2 and play its lowest marked string. Hear how the bass moves from C to A? Try another chord shape, then put the tune and bass together in Fingerstyle.",
   msgTabUnsupported:
     "Tab audio isn’t available here. Open GuitarWood in Chrome or Edge, use a file or try the microphone.",
   msgMicUnavailable: "This browser can’t record sound. Choose an audio file.",
@@ -489,7 +489,7 @@ const text = {
   bass: "Bass",
   color: "Try a seventh",
   colorHelp:
-    "If major or minor sounds too plain, try a seventh chord. It adds one extra note for more colour. To keep a finger free for the melody, we leave out a less important note. Try 7 for a bluesy sound, maj7 for a soft, dreamy major or m7 for a softer minor.",
+    "Try 7 for a bluesy sound, maj7 for a soft, dreamy major or m7 for a softer minor. Compact shapes leave out the fifth to keep a finger free for the melody.",
   hearRoot: "Hear root",
   rootHelp:
     "Play the lowest gold dot on its own. If it sounds lower than your hum, move to higher fret numbers. If it sounds higher, move back one fret at a time.",

@@ -160,11 +160,21 @@ import { SongContext } from "@app/views/mySong/MySong";
 import { getTranslation as songText } from "@app/i18n/songText";
 import { Instrument } from "@app/components/Instrument";
 import { Fretboard } from "@app/components/Fretboard";
+import { useChordShapes } from "@app/hooks/useChordShapes";
+import { fretsForPlaces, selectedShape } from "@app/common/music/chordShapes";
 interface ImprovProps {
   styleIndex: number;
 }
 export function Improv({ styleIndex }: Readonly<ImprovProps>) {
   const track = tracks[styleIndex];
+  const controls = useChordShapes();
+  const voicing = React.useCallback(
+    (symbol: string) => {
+      const selected = selectedShape(symbol, controls.preferences);
+      return selected && fretsForPlaces(selected.places);
+    },
+    [controls.preferences],
+  );
   const [playing, setPlaying] = useState(false),
     [slot, setSlot] = useState(0),
     [board, setBoard] = useState(true),
@@ -177,15 +187,22 @@ export function Improv({ styleIndex }: Readonly<ImprovProps>) {
     [personal, setPersonal] = useState(false);
   const beat = Math.floor(slot / track.unit);
   const bar = Math.floor(beat / 4) % track.bars.length;
-  const chord = chordAt(hold || track.bars[bar], shift, styleIndex);
-  const next = chordAt(
-    hold || track.bars[(bar + 1) % track.bars.length],
+  const currentSymbol = hold || track.bars[bar];
+  const nextSymbol = hold || track.bars[(bar + 1) % track.bars.length];
+  const chord = chordAt(
+    currentSymbol,
     shift,
     styleIndex,
+    voicing(currentSymbol),
   );
-  const currentSymbol = hold || track.bars[bar];
+  const next = chordAt(nextSymbol, shift, styleIndex, voicing(nextSymbol));
   const currentSlot = slot % (track.unit * 4);
-  const arrangement = arrange(styleIndex, currentSymbol, shift);
+  const arrangement = arrange(
+    styleIndex,
+    currentSymbol,
+    shift,
+    voicing(currentSymbol),
+  );
   const attack =
     track.rhythm.filter((value) => value <= currentSlot).at(-1) ?? 0;
   const home = (track.home + shift) % 12;
@@ -205,10 +222,12 @@ export function Improv({ styleIndex }: Readonly<ImprovProps>) {
         scheduled = current;
       }
       if (scheduled * 4 * pulse <= elapsed + 0.12) {
+        const symbol = hold || track.bars[scheduled % track.bars.length];
         const { sequence, lengths, accents } = arrange(
           styleIndex,
-          hold || track.bars[scheduled % track.bars.length],
+          symbol,
           shift,
+          voicing(symbol),
         );
         play(
           sequence,
@@ -230,7 +249,7 @@ export function Improv({ styleIndex }: Readonly<ImprovProps>) {
       clearInterval(timer);
       stop();
     };
-  }, [playing, tempo, shift, hold, styleIndex, track]);
+  }, [playing, tempo, shift, hold, styleIndex, track, voicing]);
   function feedback(note: number) {
     const pitch = note % 12;
     const prefix = names[pitch] + " · ";
@@ -371,6 +390,7 @@ export function Improv({ styleIndex }: Readonly<ImprovProps>) {
             </button>
             {board && (
               <Fretboard
+                controls={controls}
                 styleIndex={styleIndex}
                 shift={shift}
                 symbol={currentSymbol}

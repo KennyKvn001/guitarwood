@@ -13,6 +13,9 @@ import {
 import { StyleTransport } from "@app/views/styles/components/StyleTransport";
 import { GrooveEditor } from "@app/views/styles/components/GrooveEditor";
 import { Instrument } from "@app/components/Instrument";
+import { ChordShapePicker } from "@app/components/ChordShapePicker";
+import { useChordShapes } from "@app/hooks/useChordShapes";
+import { matchingShape } from "@app/common/music/chordShapes";
 import { styleStepKey } from "@app/common/music/lessonProgress";
 import { getTranslation as t, type Genre } from "@app/i18n/styleText";
 import { play } from "@app/common/audio/audio";
@@ -23,6 +26,7 @@ import { ChordCheck } from "@app/views/styles/components/ChordCheck";
 import { useGroove } from "@app/views/styles/useGroove";
 import { useStylePlayer } from "@app/views/styles/useStylePlayer";
 import {
+  applyChordShapes,
   chordStep,
   createStep,
   formStep,
@@ -79,10 +83,15 @@ export function StyleView({
   onComplete,
 }: Readonly<StyleViewProps>) {
   const source = patterns[genre];
+  const controls = useChordShapes();
   const { bars: saved, form, updateBar, temporary } = useGroove(genre);
   const pattern = useMemo(
-    () => (practice ? { ...source, form } : source),
-    [source, form, practice],
+    () =>
+      applyChordShapes(
+        practice ? { ...source, form } : source,
+        controls.preferences,
+      ),
+    [source, form, practice, controls.preferences],
   );
   const [layer, setLayer] = useState<Layer>("fullBand");
   const lesson = t("lessons")[genre];
@@ -128,6 +137,16 @@ export function StyleView({
   const symbol = pattern.form[bar];
   const shape = pattern.chords[symbol];
   const chord = useMemo(() => shapePlaces(shape), [shape]);
+  const original = useMemo(
+    () => shapePlaces(source.chords[symbol]),
+    [source, symbol],
+  );
+  const handleShapeChange = useCallback(() => {
+    pause();
+    setSelected(bar);
+    setColumn(tick);
+    setPreview(undefined);
+  }, [pause, bar, tick]);
   const rhythm = bars[bar];
   const stroke = rhythm[tick];
   const current = playing
@@ -429,9 +448,16 @@ export function StyleView({
             </small>
           </div>
         </div>
+        <ChordShapePicker
+          symbol={symbol}
+          original={original}
+          controls={controls}
+          onChange={handleShapeChange}
+        />
         <Instrument
           grip={current}
           chordShape={chord}
+          barre={matchingShape(symbol, chord)?.barre}
           positions={chord.map(marker)}
         />
         <p className="underNeck">
@@ -440,7 +466,7 @@ export function StyleView({
         </p>
         {step === chordStep && (
           <ChordCheck
-            key={symbol}
+            key={symbol + chord.join()}
             places={chord}
             playing={playing}
             onPick={handlePick}

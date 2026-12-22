@@ -1,0 +1,139 @@
+/* Copyright 2026 Earwood */
+.shapePicker {
+  container-type: inline-size;
+  min-width: 0;
+  margin-block: 14px 10px;
+  color: var(--ink);
+}
+.shapeToolbar,
+.shapeChoices,
+.shapeGuide,
+button.barreToggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--control-gap);
+}
+.shapeToolbar {
+  gap: 8px 14px;
+}
+.shapeToolbar > b {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.shapeToolbar > b span,
+.shapeGuide {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.shapeChoices {
+  gap: 4px;
+  border-radius: 12px;
+  padding: 4px;
+  background: var(--pale);
+  border: 1px solid var(--rule);
+}
+.shapeChoices button,
+button.barreToggle {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--chestnut);
+  min-height: 34px;
+  white-space: nowrap;
+}
+.shapeChoices .playShape {
+  padding-inline: 9px;
+  color: var(--copper);
+}
+.shapeChoices button:hover,
+button.barreToggle:hover {
+  background: var(--mint);
+}
+.shapeChoices button[aria-pressed="true"] {
+  background: var(--chestnut);
+  color: var(--white);
+}
+.shapeToolbar .barreToggle {
+  margin-inline-start: auto;
+}
+button.barreToggle span {
+  display: inline-flex;
+  align-items: center;
+  width: 32px;
+  height: 19px;
+  padding: 3px;
+  background: var(--muted);
+  border-radius: 12px;
+}
+.barreToggle span::before {
+  content: "";
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  background: var(--white);
+}
+.barreToggle[aria-checked="true"] span {
+  background: var(--copper);
+  justify-content: flex-end;
+}
+.shapeChoices button:focus-visible,
+button.barreToggle:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
+.shapeGuide {
+  margin-block-start: 7px;
+  gap: 5px 12px;
+}
+.shapeGuide strong {
+  font:
+    650 14px/1.4 ui-monospace,
+    monospace;
+  color: var(--chestnut);
+  white-space: nowrap;
+}
+.wire .barreFinger {
+  display: block;
+  height: auto;
+  border-radius: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  inset: -1px auto;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 17px;
+  background: var(--gold);
+  border-inline: 2px solid var(--white);
+}
+.wire .barreFinger.start {
+  top: 45%;
+  border-radius: 10px 10px 0 0;
+}
+.wire .barreFinger.end {
+  bottom: 45%;
+  border-radius: 0 0 10px 10px;
+}
+@container (max-width: 670px) {
+  .shapeChoices {
+    order: 1;
+    width: 100%;
+  }
+  .shapeChoices button,
+  button.barreToggle {
+    min-height: 42px;
+    padding-inline: 8px;
+  }
+  .shapeChoices button {
+    flex: auto;
+  }
+}

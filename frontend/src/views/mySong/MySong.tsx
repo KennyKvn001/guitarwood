@@ -30,6 +30,12 @@ import {
   MelodyChoices,
 } from "@app/views/mySong/components/SongChoices";
 import { Instrument } from "@app/components/Instrument";
+import {
+  BarreToggle,
+  ChordShapePicker,
+} from "@app/components/ChordShapePicker";
+import { useChordShapes, type ShapeControls } from "@app/hooks/useChordShapes";
+import { selectedShape } from "@app/common/music/chordShapes";
 import { ScoreTab } from "@app/views/songTeacher/components/ScoreTab";
 import { Listener } from "@app/components/Listener";
 import { play } from "@app/common/audio/audio";
@@ -72,6 +78,7 @@ import {
 import { useSongPlayer } from "@app/views/mySong/useSongPlayer";
 import { ChordFinder } from "@app/views/mySong/chords/ChordFinder";
 import { ChordStrip } from "@app/views/mySong/youtube/ChordStrip";
+import { guitarReference } from "@app/views/mySong/youtube/chartRecording";
 import { indexAt } from "@app/views/mySong/youtube/chordChart";
 import { YouTubeLesson } from "@app/views/mySong/youtube/YouTubeLesson";
 import type { VideoLink } from "@app/views/mySong/youtube/videoLink";
@@ -80,6 +87,7 @@ interface MySongProps {
   library: ReturnType<typeof useRecording>;
 }
 export function MySong({ library }: Readonly<MySongProps>) {
+  const shapeControls = useChordShapes();
   const { recording, loading, failed, load, video, importVideo, acceptLocal } =
     library;
   const [choosing, setChoosing] = useState(false);
@@ -152,6 +160,7 @@ export function MySong({ library }: Readonly<MySongProps>) {
         </div>
       ) : video && !choosing ? (
         <YouTubeLesson
+          controls={shapeControls}
           key={video.id}
           link={video}
           onReplace={handleReplace}
@@ -159,6 +168,7 @@ export function MySong({ library }: Readonly<MySongProps>) {
         >
           {(track) => (
             <SongWorkshop
+              shapeControls={shapeControls}
               key={
                 track.storageKey +
                 ("player" in track.file ? ".player" : ".guide")
@@ -170,6 +180,7 @@ export function MySong({ library }: Readonly<MySongProps>) {
         </YouTubeLesson>
       ) : recording && !choosing ? (
         <SongWorkshop
+          shapeControls={shapeControls}
           key={recording.storageKey}
           recording={recording}
           onResult={handleLocal}
@@ -184,6 +195,7 @@ export function MySong({ library }: Readonly<MySongProps>) {
             </button>
           )}
           <SongWelcome
+            controls={shapeControls}
             onResult={handleLocal}
             onImport={handleImport}
             dragging={drag}
@@ -204,16 +216,19 @@ const layerPrompts = {
 } as const;
 const emptySounds: number[][] = [];
 interface WorkshopProps {
+  shapeControls: ShapeControls;
   recording: Recording;
   onResult?: (track: Recording) => void;
   onReplace: () => void;
 }
 function SongWorkshop({
+  shapeControls,
   recording,
   onReplace,
   onResult,
 }: Readonly<WorkshopProps>) {
   const { file, study, chart } = recording;
+  const { preferences } = shapeControls;
   const noSamples = !study.samples.length;
   const videoSource = "player" in file;
   const title = videoSource ? file.name : file.name.replace(/\.[^.]+$/, "");
@@ -252,10 +267,10 @@ function SongWorkshop({
     () =>
       bars.map((item, i) => {
         if (chartStep) {
-          return practiceRow(item, "chords");
+          return practiceRow(item, "chords", preferences);
         }
         if (i === selected && step === 5) {
-          return practiceRow(guided, practicePart);
+          return practiceRow(guided, practicePart, preferences);
         }
         const preview = i === selected && step === 4 && walkOpen;
         return arrangePhrase(preview ? guided : item, playingPart);
@@ -269,10 +284,24 @@ function SongWorkshop({
       practicePart,
       walkOpen,
       chartStep,
+      preferences,
     ],
   );
+  // Only synthetic guides follow the fingering choice. Keep uploaded audio and videos intact.
+  const renderGuide = useMemo(() => {
+    if (
+      !chart ||
+      !noSamples ||
+      videoSource ||
+      (!preferences.preferBarre && !Object.keys(preferences.choices).length)
+    ) {
+      return;
+    }
+    return () => guitarReference(chart, preferences);
+  }, [chart, noSamples, videoSource, preferences]);
   const player = useSongPlayer({
     file,
+    renderGuide,
     duration: study.duration,
     bars,
     rows,
@@ -330,8 +359,8 @@ function SongWorkshop({
         ? soundingChord
         : candidate;
   const shape = useMemo(
-    () => (choosing && displayed ? chordShape(displayed) : []),
-    [choosing, displayed],
+    () => (choosing && displayed ? chordShape(displayed, preferences) : []),
+    [choosing, displayed, preferences],
   );
   const illustration = example && !listening && !choosing;
   const active = illustration ? example : choosing ? shape : cell.places;
@@ -436,21 +465,37 @@ function SongWorkshop({
       const choice = bars[number].changes[beatIndex];
       setColumn(beatIndex * division(bars[number].meter));
       if (choice) {
-        play([chordShape(choice).map(pitch)], 0.9);
+        play([chordShape(choice, preferences).map(pitch)], 0.9);
       }
     },
-    [handleSelect, bars],
+    [handleSelect, bars, preferences],
   );
   const handleHearKey = useCallback(
     (choice: Harmony) => {
       pause();
-      play([chordShape(choice).map(pitch)], 1.1);
+      play([chordShape(choice, preferences).map(pitch)], 1.1);
     },
-    [pause],
+    [pause, preferences],
   );
   const handleChartPlay = useCallback(() => {
     start("all");
   }, [start]);
+  const handleShapeChange = useCallback(() => {
+    if (chartStep && player.mode) {
+      handleSelect(shown);
+      handleColumn(position);
+      return;
+    }
+    pause();
+  }, [
+    chartStep,
+    player.mode,
+    handleSelect,
+    shown,
+    handleColumn,
+    position,
+    pause,
+  ]);
   const handleRemap = useCallback(() => {
     if (
       bars.slice(selected + 1).some(hasMusic) &&
@@ -517,16 +562,19 @@ function SongWorkshop({
       selected: next,
     }));
   }, [bars, selected, handleColumn, player.seek, setProject]);
-  const handleTry = useCallback((choice: Harmony) => {
-    setGuess(choice);
-    setMessage("");
-    play([chordShape(choice).map(pitch)], 0.9);
-  }, []);
+  const handleTry = useCallback(
+    (choice: Harmony) => {
+      setGuess(choice);
+      setMessage("");
+      play([chordShape(choice, preferences).map(pitch)], 0.9);
+    },
+    [preferences],
+  );
   const handleRoot = useCallback(() => {
     if (candidate) {
-      play([[pitch(chordShape(candidate)[0])]], 0.9, true);
+      play([[pitch(chordShape(candidate, preferences)[0])]], 0.9, true);
     }
-  }, [candidate]);
+  }, [candidate, preferences]);
   const handleKeep = useCallback(() => {
     if (!candidate) {
       return;
@@ -641,10 +689,27 @@ function SongWorkshop({
   // With a chart, the guitar and playback sit right under the chord strip so a tapped bar is played where you see it.
   const guitar = (
     <>
+      {choosing &&
+        (displayed ? (
+          <ChordShapePicker
+            symbol={label(displayed)}
+            original={chordShape(displayed)}
+            defaultLabel="msgCompactShape"
+            controls={shapeControls}
+            onChange={handleShapeChange}
+          />
+        ) : (
+          <BarreToggle controls={shapeControls} onChange={handleShapeChange} />
+        ))}
       <Instrument
         key={step}
         grip={active}
         chordShape={shape}
+        barre={
+          choosing && displayed
+            ? selectedShape(label(displayed), preferences)?.barre
+            : undefined
+        }
         previewStrums
         active={active.map(pitch)}
         positions={positions.map(marker)}
@@ -738,7 +803,12 @@ function SongWorkshop({
         </p>
       )}
       {onResult && !chart && (
-        <ChordFinder onPause={pause} source={recording} onResult={onResult} />
+        <ChordFinder
+          controls={step === 0 ? shapeControls : undefined}
+          onPause={pause}
+          source={recording}
+          onResult={onResult}
+        />
       )}
       {recording.local && noSamples && (
         <p className="guideIntro">{t("msgGuideOnly")}</p>
@@ -834,6 +904,7 @@ function SongWorkshop({
         )}
         {step < 5 && (
           <BarWalk
+            preferences={preferences}
             video={noSamples}
             original={bar}
             previous={previousBar}
@@ -858,6 +929,8 @@ function SongWorkshop({
         {step === 5 && (
           <PracticeCoach
             key={selected + barIdentity(guided)}
+            row={rows[selected]}
+            controls={shapeControls}
             bar={guided}
             original={bar}
             index={selected}
@@ -879,6 +952,7 @@ function SongWorkshop({
         {choosing &&
           !(chartStep && (player.mode === "song" || player.mode === "all")) && (
             <HarmonyChoices
+              places={shape}
               keyStep={step === 1}
               guess={candidate}
               currentKey={key}

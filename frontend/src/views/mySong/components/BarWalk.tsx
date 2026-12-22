@@ -16,8 +16,10 @@ import {
 import { pitch, noteName, placeLabel } from "@app/common/music/arrangements";
 import type { Harmony } from "@app/views/mySong/songAnalysis";
 import { play } from "@app/common/audio/audio";
+import type { ShapePreferences } from "@app/common/music/chordShapes";
 
 interface BarWalkProps {
+  preferences: ShapePreferences;
   video: boolean;
   original: Phrase;
   previous?: Phrase;
@@ -52,7 +54,12 @@ function motionText(bar: Phrase, column: number) {
     t(Math.abs(movement) === 1 ? "fret" : "frets"),
   ].join(" ");
 }
-function examples(bar: Phrase, step: number, home: Harmony | null): Example[] {
+function examples(
+  bar: Phrase,
+  step: number,
+  home: Harmony | null,
+  preferences: ShapePreferences,
+): Example[] {
   if (step === 0) {
     return [];
   }
@@ -61,7 +68,7 @@ function examples(bar: Phrase, step: number, home: Harmony | null): Example[] {
       ? [
           {
             column: 0,
-            places: chordShape(home),
+            places: chordShape(home, preferences),
             harmony: home,
             tip: t("hearRoot"),
           },
@@ -73,7 +80,7 @@ function examples(bar: Phrase, step: number, home: Harmony | null): Example[] {
       if (!harmony) {
         return [];
       }
-      const places = chordShape(harmony);
+      const places = chordShape(harmony, preferences);
       return [
         {
           column: beat * division(bar.meter),
@@ -111,6 +118,7 @@ function examples(bar: Phrase, step: number, home: Harmony | null): Example[] {
   );
 }
 export function BarWalk({
+  preferences,
   video,
   original,
   previous,
@@ -131,8 +139,8 @@ export function BarWalk({
     (guided.changes !== original.changes && guided.changes.some(Boolean)) ||
     (guided.melody !== original.melody && guided.melody.some(Boolean));
   const list = useMemo(
-    () => examples(guided, step, home),
-    [guided, home, step],
+    () => examples(guided, step, home, preferences),
+    [guided, home, step, preferences],
   );
   const advice = useMemo(
     () => barAdvice(guided, home, previous),
@@ -141,7 +149,10 @@ export function BarWalk({
   const keyLesson = home
     ? [
         t("localHome"),
-        label(home) + " · " + placeLabel(chordShape(home)[0]) + ".",
+        label(home) +
+          " · " +
+          placeLabel(chordShape(home, preferences)[0]) +
+          ".",
         t("keyCompare"),
       ].join(" ")
     : t(video ? "videoHome" : "noHome");

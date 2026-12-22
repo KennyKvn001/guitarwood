@@ -1,6 +1,7 @@
 // Copyright 2026 Earwood
 import { pitch } from "@app/common/music/arrangements";
 import { names, tuning } from "@app/common/music/backing";
+import type { ShapePreferences } from "@app/common/music/chordShapes";
 import {
   arrangePhrase,
   chordShape,
@@ -19,14 +20,18 @@ export interface Target {
 }
 export const noteLabel = (note: number) =>
   names[note % 12] + (Math.floor(note / 12) - 1);
-export function practiceRow(bar: Phrase, part: PracticePart): Row {
+export function practiceRow(
+  bar: Phrase,
+  part: PracticePart,
+  preferences?: ShapePreferences,
+): Row {
   if (part !== "chords") {
     return arrangePhrase(bar, part);
   }
   return bar.melody.map((_, column) => {
     const beat = column / division(bar.meter);
     const chord = bar.changes[beat];
-    const places = chord ? chordShape(chord) : [];
+    const places = chord ? chordShape(chord, preferences) : [];
     return {
       symbol: chord ? label(chord) : "–",
       places,

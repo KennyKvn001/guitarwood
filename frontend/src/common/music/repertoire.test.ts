@@ -11,6 +11,24 @@ import {
   pickingFinger,
 } from "@app/common/music/arrangements";
 import { teaching } from "@app/views/songTeacher/teaching";
+import {
+  matchLesson,
+  matchPitches,
+  openingPositions,
+} from "@app/common/music/matchNotes";
+
+it("uses the same high B throughout Match a note and tests the pitches of the first three bars", () => {
+  const lesson = teaching[matchLesson];
+  expect(lesson.steps).toHaveLength(5);
+  for (const [, , , , , piece = lesson.song] of lesson.steps) {
+    expect(piece).toBe(Piece.Romance);
+  }
+  const melody = songs[lesson.song].bars
+    .slice(0, 3)
+    .flatMap((bar) => bar.lead.filter(Boolean).map(pitch));
+  expect(openingPositions.map(pitch)).toEqual([melody[0], melody[0]]);
+  expect(matchPitches).toEqual([...new Set(melody)].sort());
+});
 it("maps every part to playable strings with synchronized visual and audio positions", () => {
   for (const song of songs) {
     const cells = song.beats * song.subdivisions;

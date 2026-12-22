@@ -8,6 +8,20 @@ Start the frontend and the backend as described in [Run it](#run-it). Then open 
 
 Home opens the next unfinished lesson, your song workshop and six playing styles. Use the Home icon or sidebar to return. The five-bar demo is a 15-second recording you can learn before trying a full song. Press **Back to My song** to return to your song choices at any step. **Resume this song** picks up the lesson again.
 
+## Match a note
+
+The first lesson uses *Spanish Romance* throughout. Listen to its opening B, match it on one string, practise without markers, then find the same high B on string 1 at fret 7 and string 2 at fret 12. **Explore the song** opens the score, and **Chord shapes** lets you hear the accompaniment.
+
+The **Final challenge** plays the five different pitches from the first three bars in random order. Listen to each note, then tap the fretboard or use the microphone to match the exact pitch. A miss keeps your progress. Once you have matched all five, choose **Finish lesson**. The **Practice** tab offers optional hints and leads to the same challenge.
+
+## Try different chord shapes
+
+Open **My song → Find chords** and turn on **Prefer barre chords** to use barre shapes across songs and lessons. The browser remembers this preference. You can also change it above the guitar after finding a song. Each time you switch the preference, it applies to the whole progression.
+
+Tap a bar, then choose a shape above the guitar. For C major, compare **Open** with **Barre 3** (the A shape at fret 3) and **Barre 8** (the E shape at fret 8). Press the strings along the gold line with one finger, then add the other marked notes. Read the six fret numbers from low E to high e. A zero means open and × means muted. The speaker plays the selected shape.
+
+Choosing a shape for one chord changes every occurrence of that chord in the current session. **Play chart on guitar** and **Practice → Chords** use those fingerings. The original audio and written melody stay intact. In song lessons, choose **Chord shapes** next to **Bass** to practise just the changes. In style lessons, the picker sits above the fretboard. **Guitar guide → Chord shapes** lets you browse by root and chord type.
+
 ## Play by style
 
 Start with [Blues](http://127.0.0.1:4173/GuitarWood.html#blues), [Jazz](http://127.0.0.1:4173/GuitarWood.html#jazz), [Neo-soul](http://127.0.0.1:4173/GuitarWood.html#neo-soul), [Funk](http://127.0.0.1:4173/GuitarWood.html#funk), [Bossa nova](http://127.0.0.1:4173/GuitarWood.html#bossa-nova) or [Reggae](http://127.0.0.1:4173/GuitarWood.html#reggae). Each path explores one approach to the style with an original accompaniment. The listening suggestions point to separate recordings.
@@ -24,7 +38,7 @@ The style exercises draw on [Blues Guitar Institute](https://www.bluesguitarinst
 
 ## Find chords on this device
 
-Open [My song](http://127.0.0.1:4173/GuitarWood.html#my-song). The quickest check is **Try the five-bar demo → Find chords**. Expect five bars of C, Am, F, G and C. Tap bar 2, play the open fifth string for A and compare the guitar shape with what you hear.
+Open [My song](http://127.0.0.1:4173/GuitarWood.html#my-song). The quickest check is **Try the five-bar demo → Find chords**. Expect five bars of C, Am, F, G and C. Tap bar 2, play its lowest marked string for A and compare the guitar shape with what you hear.
 
 For your own music, choose **Find chords** in the workshop. **Choose file** analyzes a local recording and keeps it available for melody hints during this session. **Listen with mic** hears a performance or a speaker. **Share tab audio** is available when the browser supports sharing. Select only the tab playing your song and enable its audio. Play several bars, then press **Stop and find chords**. The browser processes sound after you stop. Use recordings you have permission to analyze.
 
@@ -34,7 +48,7 @@ For your own music, choose **Find chords** in the workshop. **Choose file** anal
 
 [LV-Chordia](https://github.com/openmirlab/lv-chordia) runs in a local browser worker. The page loads the model, audio processing files and WebAssembly runtime from its own address. They are part of the frontend, in `frontend/public/chord-model`. No account or internet connection is needed for local chord analysis. Uploaded files stay on this device. Live recordings are discarded after analysis, and no screen images go to the recorder. A chart, timing and lesson edits can be saved in browser storage. A local chart has a separate draft from the original by-ear exercise. Files must be browser-decodable, between one second and 20 minutes long, and fit in memory. A short, clear verse works best.
 
-The neural model estimates chord changes. GuitarWood estimates key and tempo separately. In the chart, tap **Try … as home** to hear a likely resting chord for up to eight nearby bars. GuitarWood checks the chord family, which chords resolve to each other and common blues changes. The key in the header starts with the opening estimate. Change it in **Key** if another chord sounds more settled. Some chords can be missed or simplified, particularly in dense music. The app maps each change to a beat and uses compact three-note guitar shapes. When the detector reports an inversion (a chord with a different note in the bass), the guitar guide may use its root instead. See [model and runtime credits](frontend/public/chord-model/NOTICE.md).
+The neural model estimates chord changes. GuitarWood estimates key and tempo separately. In the chart, tap **Try … as home** to hear a likely resting chord for up to eight nearby bars. GuitarWood checks the chord family, which chords resolve to each other and common blues changes. The key in the header starts with the opening estimate. Change it in **Key** if another chord sounds more settled. Some chords can be missed or simplified, particularly in dense music. The app maps each change to a beat and defaults to compact three-note guitar shapes. When the detector reports an inversion (a chord with a different note in the bass), the guitar guide may use its root instead. See [model and runtime credits](frontend/public/chord-model/NOTICE.md).
 
 ## Learn from YouTube
 

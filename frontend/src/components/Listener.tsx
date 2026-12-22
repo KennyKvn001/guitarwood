@@ -12,6 +12,7 @@ interface ListenerProps {
   sounds: number[][];
   playing: boolean;
   finished: boolean;
+  idleMessage?: string;
   onMatch: () => void;
 }
 export function Listener(props: Readonly<ListenerProps>) {
@@ -66,6 +67,7 @@ export function Listener(props: Readonly<ListenerProps>) {
           const current = latest.current;
           if (
             sounds !== current.sounds ||
+            current.idleMessage ||
             current.playing ||
             current.finished ||
             ((!current.comment || current.capture) && playbackActive())
@@ -75,11 +77,12 @@ export function Listener(props: Readonly<ListenerProps>) {
             stable = 0;
             sounds = current.sounds;
             setMessage(
-              current.finished
-                ? "See your result below."
-                : current.playing || playbackActive()
-                  ? "Waiting for playback to finish…"
-                  : "Listening… Play one note.",
+              current.idleMessage ??
+                (current.finished
+                  ? "See your result below."
+                  : current.playing || playbackActive()
+                    ? "Waiting for playback to finish…"
+                    : "Listening… Play one note."),
             );
             return;
           }

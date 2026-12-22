@@ -20,12 +20,17 @@ import {
 } from "lucide-react";
 import { getTranslation as t } from "@app/i18n/songText";
 import { Instrument } from "@app/components/Instrument";
+import { ChordShapePicker } from "@app/components/ChordShapePicker";
+import type { ShapeControls } from "@app/hooks/useChordShapes";
+import { placesForFrets, selectedShape } from "@app/common/music/chordShapes";
+import { pitch } from "@app/common/music/arrangements";
 import { chordAt } from "@app/common/music/backing";
 import { play } from "@app/common/audio/audio";
 
 const chords = ["C", "G", "Am", "Em", "D"];
 const symbols = [Headphones, KeyRound, Guitar, Music2, Hand, Mic];
 interface SongWelcomeProps {
+  controls: ShapeControls;
   dragging: boolean;
   onChoose: () => void;
   onDemo: () => void;
@@ -33,6 +38,7 @@ interface SongWelcomeProps {
   onResult: (track: Recording) => void;
 }
 export function SongWelcome({
+  controls,
   dragging,
   onChoose,
   onDemo,
@@ -41,13 +47,16 @@ export function SongWelcome({
 }: Readonly<SongWelcomeProps>) {
   const [finding, setFinding] = useState(false);
   const [shape, setShape] = useState(chords[0]);
-  const grip = chordAt(shape, 0).strings.map(
-    (position) => String(6 - position.string) + position.fret,
-  );
+  const original = placesForFrets(chordAt(shape, 0).frets);
+  const selected = selectedShape(shape, controls.preferences);
+  const grip = selected?.places ?? original;
   function sound(symbol: string) {
     setShape(symbol);
     play(
-      [chordAt(symbol, 0).pitches],
+      [
+        selectedShape(symbol, controls.preferences)?.places.map(pitch) ??
+          chordAt(symbol, 0).pitches,
+      ],
       1.1,
       false,
       undefined,
@@ -94,7 +103,7 @@ export function SongWelcome({
         </div>
       </div>
       <div id="welcome-chords" hidden={!finding}>
-        {finding && <ChordFinder onResult={onResult} />}
+        {finding && <ChordFinder controls={controls} onResult={onResult} />}
       </div>
       <ol className="lessonSequence" aria-label={t("songPath")}>
         {symbols.map((Icon, index) => (
@@ -130,7 +139,13 @@ export function SongWelcome({
             </button>
           </div>
         </div>
-        <Instrument grip={grip} chordShape={grip} />
+        <ChordShapePicker
+          symbol={shape}
+          original={original}
+          controls={controls}
+          showPreference={!finding}
+        />
+        <Instrument grip={grip} chordShape={grip} barre={selected?.barre} />
       </div>
       <div className="privacyLine">
         <LockKeyhole size={13} />

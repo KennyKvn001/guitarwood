@@ -81,6 +81,7 @@ export const tracks = [
   },
 ];
 export const tuning = [40, 45, 50, 55, 59, 64];
+export const lastFret = 12;
 export const shapes: Record<string, string> = {
   G: "320003",
   Em: "022000",
@@ -101,32 +102,71 @@ export const shapes: Record<string, string> = {
   Em7: "0x0000",
 };
 const soulShapes: Record<string, string> = { G7: "3x343x", Cmaj7: "x3545x" };
-export function chordAt(symbol: string, shift: number, style = 2) {
-  const shape =
+
+export function shuffleReach(string: number, fret: number) {
+  // At the top of the neck the shuffle's sixth fits on the next string.
+  return fret + 4 <= lastFret
+    ? { string: string + 1, fret: fret + 4 }
+    : { string: string + 2, fret: fret - 1 };
+}
+
+export function chordAt(
+  symbol: string,
+  shift: number,
+  style = 2,
+  voicing?: number[],
+) {
+  const original =
     (style === 3 ? soulShapes[symbol] : undefined) ?? shapes[symbol];
-  const frets = Array.from(shape, (value) =>
-    value === "x" ? -1 : Number(value),
-  );
+  const frets =
+    voicing ??
+    Array.from(original, (value) => (value === "x" ? -1 : Number(value)));
+  const shape = voicing
+    ? frets.map((fret) => (fret < 0 ? "x" : fret)).join(" ")
+    : original;
   const strings = frets.flatMap((fret, string) =>
     fret < 0 ? [] : [{ string, fret, note: tuning[string] + fret + shift }],
   );
   const pitches = strings.map((item) => item.note);
+  const ninth =
+    style === 3 && symbol.endsWith("m9")
+      ? strings.find((item) => (item.note - pitches[0]) % 12 === 2)
+      : undefined;
+  // Keep the moving note on the neck when a high Dm9 puts E on fret twelve.
+  const ornament =
+    ninth?.fret === lastFret
+      ? { ...ninth, fret: 0, note: ninth.note - lastFret }
+      : ninth;
+  const movement =
+    style === 1
+      ? shuffleReach(strings[0].string, strings[0].fret)
+      : ornament && { string: ornament.string, fret: ornament.fret + 1 };
   const tones = [...new Set(pitches.map((note) => note % 12))];
   if (style === 2 && ["Dm7", "G7", "Cmaj7"].includes(symbol)) {
-    tones.push((pitches[0] + 7) % 12);
+    const fifth = (pitches[0] + 7) % 12;
+    if (!tones.includes(fifth)) {
+      tones.push(fifth);
+    }
   }
   return {
     shape,
     strings,
+    movement,
+    ornament,
     frets,
-    name: names[pitches[0] % 12] + symbol.slice(1),
+    name: names[pitches[0] % 12] + symbol.replace(/^[A-G][♯♭]?/, ""),
     pitches,
     tones,
   };
 }
-export function arrange(style: number, symbol: string, shift: number) {
+export function arrange(
+  style: number,
+  symbol: string,
+  shift: number,
+  voicing?: number[],
+) {
   const { rhythm, unit } = tracks[style];
-  const chord = chordAt(symbol, shift, style);
+  const chord = chordAt(symbol, shift, style, voicing);
   const [bass, ...top] = chord.pitches;
   const highest = top[top.length - 1];
   const pair = [bass, bass + 7],
@@ -156,12 +196,12 @@ export function arrange(style: number, symbol: string, shift: number) {
     sustain = [2.7, 1.65, 1, 1.7, 1, 1.15, 0.72];
     strength = [0.85, 0.82, 0, 1, 0, 0.78, 0.54];
   } else {
-    const decorate = symbol === "Am9" || symbol === "Dm9";
+    const { ornament } = chord;
     strokes = [
       [bass],
       top,
-      decorate ? [highest + 1] : [],
-      decorate ? [highest] : [highest, top[top.length - 2]],
+      ornament ? [ornament.note + 1] : [],
+      ornament ? [ornament.note] : [highest, top[top.length - 2]],
       [bass],
       top,
       top,

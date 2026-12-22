@@ -17,6 +17,7 @@ interface Run {
 }
 interface Options {
   file: File | VideoTrack;
+  renderGuide?: () => File;
   duration: number;
   bars: Phrase[];
   rows: Row[];
@@ -24,6 +25,7 @@ interface Options {
 }
 export function useSongPlayer({
   file,
+  renderGuide,
   duration,
   bars,
   rows,
@@ -46,15 +48,18 @@ export function useSongPlayer({
     if (!element || "player" in file) {
       return;
     }
-    const url = URL.createObjectURL(file);
-    element.src = url;
-    element.preload = "auto";
+    if (!renderGuide) {
+      element.src = URL.createObjectURL(file);
+      element.preload = "auto";
+    }
     return () => {
       element.pause();
+      if (element.src) {
+        URL.revokeObjectURL(element.src);
+      }
       element.removeAttribute("src");
-      URL.revokeObjectURL(url);
     };
-  }, [file]);
+  }, [file, renderGuide]);
   const pause = useCallback(() => {
     request.current++;
     (media ?? audio.current)?.pause();
@@ -131,6 +136,10 @@ export function useSongPlayer({
       if (mode === "guitar" || mode === "all") {
         return;
       }
+      // A long guide can take seconds to mix. Render once on demand, never while browsing shapes.
+      if (renderGuide && audio.current && !audio.current.src) {
+        audio.current.src = URL.createObjectURL(renderGuide());
+      }
       const id = request.current;
       element.currentTime = begin;
       element.playbackRate = speed;
@@ -143,7 +152,18 @@ export function useSongPlayer({
         }
       });
     },
-    [bars, selected, speed, run, time, pause, duration, media, videoPlaying],
+    [
+      bars,
+      selected,
+      speed,
+      run,
+      time,
+      pause,
+      duration,
+      media,
+      videoPlaying,
+      renderGuide,
+    ],
   );
   const isGuitar = run?.mode === "guitar" || run?.mode === "all";
   useEffect(() => {
