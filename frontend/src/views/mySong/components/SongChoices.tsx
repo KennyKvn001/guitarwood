@@ -5,7 +5,6 @@ import { names } from "@app/common/music/backing";
 import { getTranslation as t } from "@app/i18n/songText";
 import {
   family,
-  guitarTones,
   chordTones,
   chordAtBeat,
   label,
@@ -31,6 +30,7 @@ const chordColors = [
   { quality: "minor", seventh: "minor" },
 ] as const;
 interface HarmonyChoicesProps {
+  places: string[];
   keyStep: boolean;
   guess?: Harmony | null;
   currentKey: Harmony | null;
@@ -44,6 +44,7 @@ interface HarmonyChoicesProps {
   onListen: () => void;
 }
 export function HarmonyChoices({
+  places,
   keyStep,
   guess,
   currentKey,
@@ -142,11 +143,7 @@ export function HarmonyChoices({
           }}
         >
           <Volume2 size={16} />
-          {guess
-            ? guitarTones(guess)
-                .map((note) => names[note])
-                .join(" · ")
-            : "—"}
+          {guess ? [...new Set(places.map(noteName))].join(" · ") : "—"}
         </button>
         <button className="next" disabled={!guess} onClick={onKeep}>
           <Check size={15} />

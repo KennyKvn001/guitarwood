@@ -105,6 +105,14 @@ export const styles = [
     ],
   },
 ];
+
+const firstSoloLesson = 6;
+
+export function soloStyleIndex(lesson: number) {
+  const index = lesson - firstSoloLesson;
+  return styles[index] ? index : undefined;
+}
+
 export function parseLine(pattern: string) {
   return pattern.split(" ").map((token) => {
     const [place, length] = token.split(":");

@@ -10,6 +10,9 @@ import {
   Headphones,
 } from "lucide-react";
 import { Instrument } from "@app/components/Instrument";
+import { ChordShapePicker } from "@app/components/ChordShapePicker";
+import type { ShapeControls } from "@app/hooks/useChordShapes";
+import { selectedShape } from "@app/common/music/chordShapes";
 import { ScoreTab } from "@app/views/songTeacher/components/ScoreTab";
 import { play } from "@app/common/audio/audio";
 import { getTranslation as t } from "@app/i18n/songText";
@@ -17,6 +20,11 @@ import {
   marker,
   counts,
   positionsText,
+  chordAtBeat,
+  chordShape,
+  label,
+  division,
+  type Row,
   type Phrase,
 } from "@app/views/mySong/songDraft";
 import { pitch, placeLabel, Piece } from "@app/common/music/arrangements";
@@ -25,7 +33,6 @@ import {
   needsSeparateCheck,
   comparePluck,
   noteLabel,
-  practiceRow,
   type Correction,
   type PracticePart,
 } from "@app/views/mySong/practice";
@@ -40,6 +47,8 @@ const partText = {
   full: "coachFull",
 } as const;
 interface PracticeCoachProps {
+  controls: ShapeControls;
+  row: Row;
   bar: Phrase;
   original: Phrase;
   index: number;
@@ -123,7 +132,11 @@ export function PracticeCoach(props: Readonly<PracticeCoachProps>) {
         {t(draft ? "practiceGuess" : "practiceSaved")}
       </p>
       <PlayThrough
-        key={part + separate}
+        key={
+          part +
+          separate +
+          props.row.map((cell) => cell.places.join()).join("|")
+        }
         {...props}
         split={!chords || separate}
       />
@@ -134,6 +147,8 @@ interface PlayThroughProps extends PracticeCoachProps {
   split: boolean;
 }
 function PlayThrough({
+  controls,
+  row,
   bar,
   index,
   player,
@@ -141,7 +156,6 @@ function PlayThrough({
   split,
   onNext,
 }: Readonly<PlayThroughProps>) {
-  const row = useMemo(() => practiceRow(bar, part), [bar, part]);
   const all = useMemo(() => buildTargets(row, split), [row, split]);
   const [review, setReview] = useState<number[]>();
   const targets = useMemo(
@@ -239,6 +253,10 @@ function PlayThrough({
     player.mode === "bar" ||
     player.mode === "compare";
   const column = preview ? player.frame.column : (target?.column ?? 0);
+  const chord =
+    part === "chords"
+      ? chordAtBeat(bar, Math.floor(column / division(bar.meter)))
+      : null;
   const active = preview
     ? (row[column]?.places ?? [])
     : (target?.places.filter((place) => !tapped.includes(pitch(place))) ?? []);
@@ -401,9 +419,24 @@ function PlayThrough({
           </div>
         )}
       </div>
+      {chord && (
+        <ChordShapePicker
+          symbol={label(chord)}
+          original={chordShape(chord)}
+          defaultLabel="msgCompactShape"
+          controls={controls}
+          onChange={player.pause}
+        />
+      )}
       <Instrument
         assessment
         grip={active}
+        chordShape={chord ? chordShape(chord, controls.preferences) : undefined}
+        barre={
+          chord
+            ? selectedShape(label(chord), controls.preferences)?.barre
+            : undefined
+        }
         active={active.map(pitch)}
         correction={correction ? marker(correction) : undefined}
         positions={row.flatMap((cell) => cell.places).map(marker)}

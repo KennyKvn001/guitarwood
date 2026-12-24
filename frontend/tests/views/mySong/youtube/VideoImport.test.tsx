@@ -23,6 +23,8 @@ import {
 import { MySong } from "@app/views/mySong/MySong";
 import { useRecording } from "@app/views/mySong/useRecording";
 import { getTranslation as t } from "@app/i18n/songText";
+import { getTranslation as instrumentText } from "@app/i18n";
+import { play } from "@app/common/audio/audio";
 vi.mock("@app/api/chords", () => ({
   requestChords: vi.fn(),
   getChordProgress: vi.fn(),
@@ -289,6 +291,16 @@ it("starts a whole-song chart on paste, without playing a blocked video, then re
   ).toBe("true");
   expect(screen.getByRole("button", { name: "Bar 1 · G" })).toBeTruthy();
   expect(screen.getByRole("button", { name: "Bar 3 · D7" })).toBeTruthy();
+  click(instrumentText("msgBarreShape") + " 7");
+  expect(vi.mocked(play).mock.lastCall?.[0]).toEqual([[52, 59, 64, 67, 71]]);
+  expect(URL.createObjectURL).toHaveBeenCalledOnce();
+  const playGuide = vi
+    .spyOn(HTMLMediaElement.prototype, "play")
+    .mockResolvedValue();
+  click(t("msgGuideTrack"));
+  expect(playGuide).toHaveBeenCalledOnce();
+  expect(URL.createObjectURL).toHaveBeenCalledTimes(2);
+  expect(player.playVideo).not.toHaveBeenCalled();
   click(t("swap"));
   pasteLink("youtu.be/" + id);
   await screen.findByRole("region", { name: t("msgChart") });

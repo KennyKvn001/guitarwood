@@ -1,0 +1,102 @@
+/* Copyright 2026 Earwood */
+.noteTrainer .noteTransport,
+.noteTools,
+.noteProgress > div {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+}
+.noteTrainer .noteTransport {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-block: 16px;
+}
+.noteTransport .next {
+  min-height: 44px;
+  min-width: 142px;
+}
+.noteTransport .next:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+.noteTransport b {
+  flex: 1 1 200px;
+  font-size: 15px;
+  color: var(--chestnut);
+}
+.noteProgress {
+  margin-left: auto;
+  min-width: 146px;
+}
+.noteProgress small {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  text-align: right;
+  color: var(--chestnut);
+  font-variant-numeric: tabular-nums;
+}
+.noteProgress > div {
+  gap: 4px;
+}
+.noteProgress span {
+  height: 7px;
+  flex: 1;
+  border-radius: 6px;
+  background: var(--rule);
+}
+.noteProgress span.earned {
+  background: var(--copper);
+}
+.noteTrainer .microphone {
+  margin-bottom: 0;
+}
+.noteTools {
+  flex-wrap: wrap;
+}
+.noteTools button {
+  color: var(--chestnut);
+  border: 1px solid var(--rule);
+  background: var(--white);
+}
+.noteTools button:hover {
+  background: var(--mint);
+}
+@media (max-width: 640px) {
+  /* Keep the open string and all five practice notes together on small screens. */
+  .noteTrainer .wood {
+    min-width: min(500px, 150%);
+    padding-inline-end: var(--control-gap);
+  }
+  .noteTrainer .wire {
+    grid-template-columns: 29px 37px repeat(12, 1fr);
+  }
+  .noteTrainer .scrollNeck {
+    scroll-snap-type: none;
+  }
+  .noteTrainer .wire.numbers span:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--pine);
+  }
+  .noteTrainer .noteTransport {
+    gap: 12px 8px;
+  }
+  .noteTransport .next {
+    min-width: 0;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+  .noteTransport b {
+    order: 1;
+    flex-basis: 100%;
+    font-size: 14px;
+  }
+  .noteProgress {
+    min-width: 108px;
+  }
+  .noteProgress small {
+    font-size: 12px;
+  }
+}

@@ -6,6 +6,83 @@ const english = {
   msgTryAgain: "Try again",
   msgNextLesson: "Next lesson",
   msgCompleteLesson: "Complete lesson",
+  msgEarTraining: "EAR TRAINING",
+  msgPracticeScore: (count: number) => `${count} correct`,
+  msgSlow: "Slow",
+  msgNormalSpeed: "1×",
+  msgKeyPractice:
+    "Play the clip. Tap each speaker to try an ending, then choose a letter.",
+  msgGuitarPractice: "Press play, hum along, then try it on your guitar.",
+  msgPreviewChoice: (name: string) => `Preview ${name}`,
+  msgPracticeCorrect: "You got it!",
+  msgPracticeAnswer: "Answer ·",
+  msgGoHigher: "Go higher.",
+  msgGoLower: "Go lower.",
+  msgPracticeReplay: "Replay and try again from the start.",
+  msgPracticeRetry: "Retry",
+  msgNextRound: "Next round",
+  msgShowAnswer: "Show answer",
+  msgOnYourGuitar: "ON YOUR GUITAR",
+  msgGuitarSteps: ["Listen.", "Play.", "Try this."],
+  msgMatchIntro:
+    "Hear the opening notes of Spanish Romance and find five pitches by ear.",
+  msgMatchQuestion: "Which note did you hear?",
+  msgMatchListen:
+    "Tune first. Pluck the thinnest string, high E. Pitch means how high or low a note sounds.",
+  msgMatchPlay:
+    "Compare the open string with frets 2, 3, 5 and 7. Move toward the guitar body to play a higher note.",
+  msgMatchTry:
+    "Switch to ear only and hum the sound before you play. When you’re ready, take the five-note challenge.",
+  msgMatchPractice:
+    "Listen to the note. Tap a speaker to compare pitches, then choose a letter or tap the fretboard. The final challenge has its own score.",
+  msgMatchStart: "Start final challenge",
+  msgListenStep: "Listen",
+  msgListenPrompt:
+    "Play the opening B of Spanish Romance. Let the sound fade, then hum it for three slow beats.",
+  msgListenGoal: "Replay the note. Does your hum stay at the same pitch?",
+  msgMatchStep: "Match on one string",
+  msgMatchPrompt:
+    "Listen to B again. Try the marked frets on string 1, the thinnest string. Move toward the guitar body to go higher.",
+  msgMatchGoal: "Find B at fret 7, then return to it from a lower fret.",
+  msgRecognizeStep: "Recognize by ear",
+  msgRecognizePrompt:
+    "Listen, hum the note, then find it on the thinnest string without the coloured dots. Replay it as often as you like.",
+  msgRecognizeGoal:
+    "The first three bars use the open string and frets 2, 3, 5 and 7. Try a few mystery notes before moving on.",
+  msgExploreStep: "Explore two positions",
+  msgExplorePrompt:
+    "The opening B has the same pitch on string 1 at fret 7 and string 2 at fret 12. Tap both positions and listen for the match.",
+  msgExploreGoal:
+    "Try both on a real guitar. The strings can sound different even when the pitch is identical.",
+  msgChallengeStep: "Final challenge",
+  msgChallengePrompt:
+    "Match five mystery notes from Spanish Romance. Listen to each one, then tap the fretboard or play it into the microphone. You can replay any note.",
+  msgMatchCount: (count: number, total: number) =>
+    `${count} of ${total} matched`,
+  msgMatchPlayNote: "Play note",
+  msgMatchPlaying: "Listen…",
+  msgMatchReplay: "Replay note",
+  msgMatchNext: "Play next note",
+  msgMatchReady: "Play the note first, then match it by ear.",
+  msgMatchHum: "Hold the note in your head as the sound fades.",
+  msgMatchFind: "Your turn. Find the same pitch.",
+  msgMatchHigher: "Try a higher note.",
+  msgMatchLower: "Try a lower note.",
+  msgMatchString: "Try the thinnest string, string 1.",
+  msgMatchLayout:
+    "The thinnest string is on top. Tap a fret or play the open string at 0.",
+  msgMatchPositions: "Practice notes",
+  msgMatchOther: "You found one B. Tap the other gold note.",
+  msgMatchBoth: "Both positions play the same B.",
+  msgMatchTryBoth: "Tap either marked B to start.",
+  msgMatchCorrect: (note: string) => `Matched ${note}.`,
+  msgMatchPassed: "You matched all five notes by ear.",
+  msgMatchReview:
+    "Review the earlier steps or choose Try again for a fresh set of notes.",
+  msgMatchMicReady: "Play the reference note first.",
+  msgMatchMicWait: "Ready for the next note.",
+  msgMatchSong: "Explore the song",
+  msgMatchReturn: "Back to this step",
   msgWelcome: "Play what you",
   msgHear: "hear.",
   msgFindSong:
@@ -164,6 +241,29 @@ const english = {
   names: "Note names",
   msgStrumString: "Strum string",
   msgMutedString: "× means this string stays silent in this chord.",
+  msgPreferBarre: "Prefer barre chords",
+  msgPreferBarreHelp:
+    "Use barre shapes across songs and lessons. You can still choose a different shape for each chord.",
+  msgShape: "shapes",
+  msgChordRoot: "Chord root",
+  msgChordQuality: "Chord type",
+  msgMajor: "Major",
+  msgMinor: "Minor",
+  msgCompactShape: "Compact",
+  msgOpenShape: "Open",
+  msgClosedShape: "Closed",
+  msgBarreShape: "Barre",
+  msgBarreForm: (form: string) => `${form} shape`,
+  msgLessonShape: "Lesson",
+  msgFrets: "Frets from low E to high e",
+  msgPreviewShape: "Play chord shape",
+  msgBarreInstruction: (fret: number, from: number, to: number) =>
+    `Press strings ${from}–${to} together at fret ${fret} with one finger.`,
+  msgShapeKey: "Low to high · × mute · 0 open",
+  msgStrumShape: "Strum the marked strings from low to high.",
+  msgHearChord: "Hear chord",
+  msgBlueShape:
+    "Blue dots show the chord. Drag across the sound hole to strum. Skip × strings.",
   fretboard: "Fretboard",
   rhythm: "Tab",
   view: "View song",
@@ -191,6 +291,8 @@ const english = {
   guideFretsBody:
     "Each fret makes the sound one small step higher. ♯ (sharp) means one step higher than the letter. At fret 12 you reach E again, just higher.",
   guideShapes: "Chord shapes",
+  msgGuideBarre:
+    "A barre uses one finger to hold several strings at the same fret. Try C open, then select Barre 3 or Barre 8. The gold line shows where to lay your finger. Press the other marked notes with your free fingers and skip strings marked ×.",
   guideReading: "Reading the guitar on screen",
   guideReadingPoints: [
     "The thinnest string is at the top and the thickest at the bottom, as if you look down at the guitar on your lap.",

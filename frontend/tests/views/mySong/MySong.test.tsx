@@ -67,10 +67,59 @@ function stubMedia() {
 }
 afterEach(() => {
   cleanup();
-  localStorage.removeItem(recording.storageKey);
+  localStorage.clear();
   vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+});
+
+it("applies a barre preference to the chart and carries a different C fingering into chord practice", () => {
+  stubMedia();
+  const chart = buildChart({
+    duration,
+    tempo: 80,
+    key: "C",
+    segments: [
+      { start: 0, end: 1.5, label: "C" },
+      { start: 1.5, end: 3, label: "Am" },
+      { start: 3, end: duration, label: "C" },
+    ],
+  });
+  if (!chart) {
+    throw new Error("Invalid fixture");
+  }
+  renderWorkshop({ ...recording, chart, local: true });
+  const preference = screen.getByRole("switch", {
+    name: instrumentText("msgPreferBarre"),
+  });
+  expect(preference.getAttribute("aria-checked")).toBe("false");
+  fireEvent.click(preference);
+  expect(
+    screen.getByText(instrumentText("msgBarreInstruction")(3, 5, 1)),
+  ).toBeTruthy();
+  click(instrumentText("msgBarreShape") + " 8");
+  expect(screen.getByText(instrumentText("msgBarreForm")("E"))).toBeTruthy();
+  const highC = [[48, 55, 60, 64, 67, 72]];
+  expect(vi.mocked(play).mock.lastCall?.[0]).toEqual(highC);
+  click(/Beat 3 Am/);
+  click(t("listenShape"));
+  expect(vi.mocked(play).mock.lastCall?.[0]).toEqual([
+    [45, 52, 57, 60, 64, 69],
+  ]);
+  click("Bar 2 · C");
+  expect(vi.mocked(play).mock.lastCall?.[0]).toEqual(highC);
+  click(instrumentText("msgStrumString") + " 1");
+  expect(vi.mocked(play).mock.lastCall?.[0]).toEqual([[72]]);
+  click("6 " + t("steps")[5]);
+  click("Play 1");
+  expect(vi.mocked(play).mock.lastCall?.[0]).toEqual(highC);
+  click(instrumentText("msgCompactShape"));
+  click("Play 1");
+  expect(vi.mocked(play).mock.lastCall?.[0][0]).toHaveLength(3);
+  click("3 " + t("steps")[2]);
+  expect(
+    screen.getByRole("button", { name: "Bar 2 · C", pressed: true }),
+  ).toBeTruthy();
 });
 
 it("turns a key, chord and fret picks into a saved fingerstyle bar and only compares entered melody notes", () => {

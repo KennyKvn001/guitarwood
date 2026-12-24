@@ -1,5 +1,6 @@
 // Copyright 2026 Earwood
 import { Piece, type Layer } from "@app/common/music/arrangements";
+import { getTranslation as t } from "@app/i18n";
 
 type Step = [
   title: string,
@@ -19,32 +20,20 @@ export const teaching: Lesson[] = [
   {
     song: Piece.Romance,
     steps: [
+      [t("msgListenStep"), "Tune", t("msgListenPrompt"), t("msgListenGoal")],
+      [t("msgMatchStep"), "Tune", t("msgMatchPrompt"), t("msgMatchGoal")],
       [
-        "Catch the top note",
+        t("msgRecognizeStep"),
         "Tune",
-        "A bar is a group of beats. Play this one once. Stop and hum its highest sound. Tap string 1, the thinnest string, at fret 7. It’s B. Keep humming as you hear it again.",
-        "Can you hold B through three silent taps?",
+        t("msgRecognizePrompt"),
+        t("msgRecognizeGoal"),
       ],
+      [t("msgExploreStep"), "Tune", t("msgExplorePrompt"), t("msgExploreGoal")],
       [
-        "Find it by ear",
+        t("msgChallengeStep"),
         "Tune",
-        "Compare frets 5 and 7. If your note sounds lower than your hum, slide toward the guitar body. Press just behind the metal strip. Higher or lower is called pitch.",
-        "Hide the notes. Find B three times from different starting frets.",
-      ],
-      [
-        "Separate the voices",
-        "All parts",
-        "Keep singing B while the thumb adds low E. Ignore the two softer notes after each B. This bar lasts three steady taps.",
-        "Pick B only when your sung note returns. Repeat on bar 2.",
-        0,
-      ],
-      [
-        "Find a second B",
-        "All parts",
-        "Tap the third column. String 4 at fret 9 gives the same pitch as open string 2 in column four. Open means no finger pressing. Play both positions on your guitar.",
-        "The app uses one sample per pitch. On your guitar, listen for how the thicker string sounds different.",
-        0,
-        Piece.Asturias,
+        t("msgChallengePrompt"),
+        t("msgMatchReady"),
       ],
     ],
   },

@@ -21,6 +21,8 @@ import {
   type VideoPlayer,
 } from "@app/views/mySong/youtube/player";
 import { ChordFinder } from "@app/views/mySong/chords/ChordFinder";
+import { BarreToggle } from "@app/components/ChordShapePicker";
+import type { ShapeControls } from "@app/hooks/useChordShapes";
 import { useChordChart } from "@app/views/mySong/youtube/useChordChart";
 import { chartRecording } from "@app/views/mySong/youtube/chartRecording";
 import { watchAt, type VideoLink } from "@app/views/mySong/youtube/videoLink";
@@ -138,12 +140,14 @@ function useVideoLesson(link: VideoLink, attempt: number) {
   return { recording, error, notice, container };
 }
 interface YouTubeLessonProps {
+  controls: ShapeControls;
   link: VideoLink;
   onReplace: () => void;
   onResult: (track: Recording) => void;
   children: (recording: Recording) => React.ReactNode;
 }
 export function YouTubeLesson({
+  controls,
   link,
   onResult,
   onReplace,
@@ -152,6 +156,7 @@ export function YouTubeLesson({
   const [attempt, setAttempt] = useState(0);
   return (
     <VideoStage
+      controls={controls}
       attempt={attempt}
       link={link}
       onResult={onResult}
@@ -167,6 +172,7 @@ interface VideoStageProps extends YouTubeLessonProps {
   onRetry: () => void;
 }
 function VideoStage({
+  controls,
   link,
   onResult,
   onReplace,
@@ -286,6 +292,7 @@ function VideoStage({
                 </>
               )}
             </div>
+            {!track && <BarreToggle controls={controls} />}
             <div className="analysisActions">
               <button
                 className="next"

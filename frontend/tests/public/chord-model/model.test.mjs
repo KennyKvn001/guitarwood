@@ -3,17 +3,17 @@ import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createServer } from "vite";
-import {
-  createLVChordia,
-  ARTIFACTS,
-} from "../public/chord-model/engine/index.js";
-import * as ort from "../public/chord-model/runtime/ort.wasm.min.mjs";
-import { predict } from "../public/chord-model/analyze.mjs";
+
+const root = new URL("../../../public/chord-model/", import.meta.url);
+const { createLVChordia, ARTIFACTS } = await import(
+  new URL("engine/index.js", root)
+);
+const ort = await import(new URL("runtime/ort.wasm.min.mjs", root));
+const { predict } = await import(new URL("analyze.mjs", root));
 
 // The resampler uses CommonJS globals only in Node. Keep this shim in the isolated test process.
 globalThis.require = createRequire(import.meta.url);
 globalThis.__dirname = import.meta.dirname;
-const root = new URL("../public/chord-model/", import.meta.url);
 const local = "http://localhost/";
 const localUrl = (file) => new URL(file, local).href;
 const createOfflineAnalyzer = () =>
@@ -38,7 +38,7 @@ const createOfflineAnalyzer = () =>
     },
   });
 const modules = await createServer({
-  server: { middlewareMode: true, hmr: false, watch: null },
+  server: { middlewareMode: true, ws: false, watch: null },
   optimizeDeps: { noDiscovery: true },
   appType: "custom",
 });

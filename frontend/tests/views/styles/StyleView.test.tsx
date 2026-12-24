@@ -12,6 +12,7 @@ import { getTranslation as t, type Genre } from "@app/i18n/styleText";
 import { StyleView } from "@app/views/styles/StyleView";
 import { play } from "@app/common/audio/audio";
 import { pitch } from "@app/common/music/arrangements";
+import { chordShapes } from "@app/common/music/chordShapes";
 import {
   lessonRhythm,
   patternBar,
@@ -19,6 +20,8 @@ import {
   shapePlaces,
   layerRhythm,
   layerPlaces,
+  applyChordShapes,
+  placesAt,
 } from "@app/views/styles/stylePatterns";
 
 vi.mock("@app/common/audio/audio", () => ({
@@ -45,6 +48,42 @@ const openStyle = (genre: Genre, practice = false) =>
 const click = (name: string | RegExp) =>
   fireEvent.click(screen.getByRole("button", { name }));
 for (const [id, pattern] of Object.entries(patterns)) {
+  it(
+    id + " keeps every stroke on the fretboard when the chord shape changes",
+    () => {
+      for (const symbol of Object.keys(pattern.chords)) {
+        for (const choice of chordShapes(symbol)) {
+          const moved = applyChordShapes(pattern, {
+            preferBarre: false,
+            choices: { [symbol]: choice },
+          });
+          const shape = moved.chords[symbol];
+          expect(placesAt(shape, "chord")).toEqual(choice.places);
+          for (const stroke of pattern.options) {
+            for (const place of placesAt(shape, stroke)) {
+              expect(place, symbol + " " + stroke).toMatch(
+                /^[1-6](?:[0-9]|1[012])$/,
+              );
+            }
+          }
+          if (shape.pair && shape.reach) {
+            expect(pitch(shape.pair) - pitch(choice.places[0])).toBe(7);
+            expect(pitch(shape.reach) - pitch(choice.places[0])).toBe(9);
+          }
+          if (shape.color) {
+            expect(
+              pitch(shape.color) - pitch(placesAt(shape, "return")[0]),
+            ).toBe(1);
+          }
+          if (shape.fifth) {
+            expect(
+              (pitch(shape.fifth) - pitch(choice.places[0]) + 12) % 12,
+            ).toBe(7);
+          }
+        }
+      }
+    },
+  );
   it(
     id +
       " uses playable, synchronized string positions in every teaching step and splits the backing into two parts",

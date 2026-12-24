@@ -1,7 +1,15 @@
 // Copyright 2026 Earwood
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Play, Square } from "lucide-react";
 import { Instrument } from "@app/components/Instrument";
+import { ChordShapePicker } from "@app/components/ChordShapePicker";
+import { useChordShapes } from "@app/hooks/useChordShapes";
+import {
+  fretsForPlaces,
+  placesForFrets,
+  selectedShape,
+  type ShapePreferences,
+} from "@app/common/music/chordShapes";
 import { Listener } from "@app/components/Listener";
 import { chordAt, names, tuning } from "@app/common/music/backing";
 import { audioTime, play, stop } from "@app/common/audio/audio";
@@ -27,10 +35,17 @@ const patterns = [
     tip: "Sing the top part by itself. Notice how one high note lands between beats 2 and 3. Hold it across the next thumb stroke. Keep the low notes softer than the tune.",
   },
 ];
-function makeBar(symbol: string, pattern: number, layer: number) {
-  const chord = chordAt(symbol, 0);
+function makeBar(
+  symbol: string,
+  pattern: number,
+  layer: number,
+  preferences: ShapePreferences,
+) {
+  const shape = selectedShape(symbol, preferences);
+  const chord = chordAt(symbol, 0, -1, shape && fretsForPlaces(shape.places));
   return counts.map((count, i) => {
-    const bass = i % 4 === 0 ? 6 - chord.strings[0].string : 4;
+    const lowest = 6 - chord.strings[0].string;
+    const bass = i % 4 === 0 ? lowest : Math.min(4, lowest - 1);
     const treble = patterns[pattern].notes[i];
     const strings = [
       i % 2 === 0 && layer !== 1 ? bass : 0,
@@ -46,6 +61,7 @@ interface FingerstyleProps {
   onComplete: () => void;
 }
 export function Fingerstyle({ onComplete }: Readonly<FingerstyleProps>) {
+  const controls = useChordShapes();
   const [pattern, setPattern] = useState(0),
     [layer, setLayer] = useState(2),
     [tempo, setTempo] = useState(60),
@@ -58,15 +74,20 @@ export function Fingerstyle({ onComplete }: Readonly<FingerstyleProps>) {
   const line = useMemo(
     () =>
       (chord ? [chord] : progression).flatMap((symbol) =>
-        makeBar(symbol, pattern, layer),
+        makeBar(symbol, pattern, layer, controls.preferences),
       ),
-    [chord, pattern, layer],
+    [chord, pattern, layer, controls.preferences],
   );
   const sounds = useMemo(
     () => line.map((step) => step.notes).filter((notes) => notes.length),
     [line],
   );
   const current = line[cursor] ?? line[0];
+  const handleShapeChange = useCallback(() => {
+    setPlaying(false);
+    setMatched(false);
+    setMessage("");
+  }, []);
   const barStart = cursor < line.length ? Math.floor(cursor / 8) * 8 : 0;
   function reset() {
     setCursor(0);
@@ -227,8 +248,15 @@ export function Fingerstyle({ onComplete }: Readonly<FingerstyleProps>) {
             )
             .join(" + ") || "Let the notes ring"}
         </div>
+        <ChordShapePicker
+          symbol={current.symbol}
+          original={placesForFrets(chordAt(current.symbol, 0).frets)}
+          controls={controls}
+          onChange={handleShapeChange}
+        />
         <Instrument
           symbol={current.symbol}
+          voicing={selectedShape(current.symbol, controls.preferences)}
           active={current.notes}
           onPick={(note) =>
             setMessage(

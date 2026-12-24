@@ -20,9 +20,14 @@ import {
   Check,
   ListMusic,
   AudioLines,
+  Guitar,
 } from "lucide-react";
 import { Instrument } from "@app/components/Instrument";
+import { ChordShapePicker } from "@app/components/ChordShapePicker";
+import { useChordShapes } from "@app/hooks/useChordShapes";
+import { chordShapes, selectedShape } from "@app/common/music/chordShapes";
 import { lessonStepKey } from "@app/common/music/lessonProgress";
+import { matchLesson, MatchStep } from "@app/common/music/matchNotes";
 import { Listener } from "@app/components/Listener";
 import { Song } from "@app/components/Improv";
 import { teaching, guideForPiece } from "@app/views/songTeacher/teaching";
@@ -37,6 +42,7 @@ import {
   countAt,
   pickingFinger,
   partName,
+  marker,
   pitch,
   placeLabel,
   type Bar,
@@ -49,10 +55,12 @@ import {
   parts,
 } from "@app/views/songTeacher/useScorePlayback";
 import { ScoreTab } from "@app/views/songTeacher/components/ScoreTab";
+import { NoteTrainer } from "@app/views/songTeacher/components/NoteTrainer";
 import { getTranslation as t } from "@app/i18n";
 
 interface SongTeacherProps {
   index: number;
+  initialStep?: number;
   completed?: boolean;
   onPractice: () => void;
   onLesson: (lesson: number) => void;
@@ -73,6 +81,7 @@ function loadEdits(): Edits {
 }
 export function SongTeacher({
   index,
+  initialStep,
   completed,
   onPractice,
   onLesson,
@@ -81,6 +90,9 @@ export function SongTeacher({
   const lesson = teaching[index];
   const progressKey = lessonStepKey(index);
   const [step, setStep] = useState(() => {
+    if (initialStep !== undefined) {
+      return initialStep;
+    }
     try {
       const number = Number(sessionStorage.getItem(progressKey));
       return lesson.steps[number] ? number : 0;
@@ -117,16 +129,26 @@ export function SongTeacher({
   const [title, , instruction, goal, , assigned = lesson.song] =
     lesson.steps[step];
   const custom = song !== assigned;
+  const [exploringSong, setExploringSong] = useState(false);
+  const noteLesson = index === matchLesson && !custom;
+  const noteTrainer = noteLesson && !exploringSong;
+  const challenge = noteLesson && step === MatchStep.Challenge;
   const notebook = song === Piece.Notebook;
   const source = songs[song];
   const saved = drafts[song];
   const bars = original || !saved ? source.bars : saved;
+  const controls = useChordShapes();
   const score = useMemo(
-    () => bars.map((item) => arrangeBar(item, layer)),
-    [bars, layer],
+    () => bars.map((item) => arrangeBar(item, layer, controls.preferences)),
+    [bars, layer, controls.preferences],
   );
   const row = score[bar];
   const current = row[column];
+  const originalShape =
+    layer === "Shapes" && !hidden ? chordShapes(current.symbol)[0] : undefined;
+  const shape =
+    originalShape &&
+    (selectedShape(current.symbol, controls.preferences) ?? originalShape);
   const sounds = useMemo(
     () =>
       row
@@ -160,17 +182,18 @@ export function SongTeacher({
     setHidden(false);
     setFeedback(t("coach"));
   }
-  function pause() {
+  const pause = useCallback(() => {
     setPicked([]);
     setTraining(false);
     setPlaying(false);
     setMatched(false);
     setFeedback("");
-  }
+  }, []);
   function selectStep(number: number) {
     const [, voice, , , targetBar = 0, piece = lesson.song] =
       lesson.steps[number];
     pause();
+    setExploringSong(false);
     setStep(number);
     try {
       sessionStorage.setItem(progressKey, String(number));
@@ -203,6 +226,11 @@ export function SongTeacher({
     setRange(1);
     setLoop(false);
   }
+  function exploreSong(voice: Layer) {
+    pause();
+    setLayer(voice);
+    setExploringSong(true);
+  }
   function handleBar(number: number) {
     pause();
     setBar(number);
@@ -218,7 +246,7 @@ export function SongTeacher({
         play([notes], 0.85, true, undefined, 0, 1, false, undefined, 0);
       }
     },
-    [row],
+    [row, pause],
   );
   function change(item: Bar) {
     pause();
@@ -315,14 +343,10 @@ export function SongTeacher({
     .filter(Boolean);
   const positions = useMemo(
     () =>
-      row.flatMap((item) =>
-        item.places.map(
-          (place) =>
-            ["", "e", "B", "G", "D", "A", "E"][Number(place[0])] +
-            place.slice(1),
-        ),
-      ),
-    [row],
+      shape
+        ? shape.places.map(marker)
+        : row.flatMap((item) => item.places.map(marker)),
+    [row, shape],
   );
   const handlePlay = () => {
     pause();
@@ -362,7 +386,10 @@ export function SongTeacher({
       return;
     }
     if (last) {
-      onComplete();
+      // Only the five-note challenge can award credit for Match a note.
+      if (index !== matchLesson) {
+        onComplete();
+      }
       return;
     }
     selectStep(step + 1);
@@ -406,20 +433,24 @@ export function SongTeacher({
           <div className="songTitle">
             <div className="selectTitle">
               <h1>{source.title}</h1>
-              <ChevronDown size={20} />
-              <select
-                className="songSelect"
-                aria-label={t("song")}
-                title={t("browse")}
-                value={song}
-                onChange={(event) => selectSong(Number(event.target.value))}
-              >
-                {songs.map(({ title: pieceTitle }, i) => (
-                  <option key={pieceTitle} value={i}>
-                    {pieceTitle}
-                  </option>
-                ))}
-              </select>
+              {!challenge && (
+                <>
+                  <ChevronDown size={20} />
+                  <select
+                    className="songSelect"
+                    aria-label={t("song")}
+                    title={t("browse")}
+                    value={song}
+                    onChange={(event) => selectSong(Number(event.target.value))}
+                  >
+                    {songs.map(({ title: pieceTitle }, i) => (
+                      <option key={pieceTitle} value={i}>
+                        {pieceTitle}
+                      </option>
+                    ))}
+                  </select>
+                </>
+              )}
             </div>
             <small>
               {source.artist} <em>·</em> {source.meter} <em>·</em>{" "}
@@ -448,7 +479,13 @@ export function SongTeacher({
         </div>
         <div className="instruction">
           <div className="between">
-            <h2>{hidden ? t("earTitle") : custom ? source.skill : title}</h2>
+            <h2>
+              {hidden
+                ? t("earTitle")
+                : custom || exploringSong
+                  ? source.skill
+                  : title}
+            </h2>
             <div className="stepActions">
               {!custom && step > 0 && (
                 <button
@@ -459,24 +496,33 @@ export function SongTeacher({
                   <ArrowLeft size={17} />
                 </button>
               )}
-              {(custom || !completed || !last) && (
-                <button className="next" onClick={handleNext}>
-                  {t(custom ? "return" : last ? "finish" : "next")}{" "}
-                  {last && !custom ? (
-                    <Check size={16} />
-                  ) : (
-                    <ArrowRight size={16} />
-                  )}
+              {exploringSong && !custom ? (
+                <button className="next" onClick={() => selectStep(step)}>
+                  {t("msgMatchReturn")} <ArrowLeft size={16} />
                 </button>
+              ) : (
+                !challenge &&
+                (custom || !completed || !last) && (
+                  <button className="next" onClick={handleNext}>
+                    {t(custom ? "return" : last ? "finish" : "next")}{" "}
+                    {last && !custom ? (
+                      <Check size={16} />
+                    ) : (
+                      <ArrowRight size={16} />
+                    )}
+                  </button>
+                )
               )}
             </div>
           </div>
           <p>
             {hidden
               ? t("earPrompt")
-              : custom
+              : custom || exploringSong
                 ? source.description
-                : instruction}
+                : challenge && completed
+                  ? t("msgMatchReview")
+                  : instruction}
           </p>
           {custom && !notebook && !hidden && (
             <button className="studyPiece" onClick={handleStudy}>
@@ -485,278 +531,324 @@ export function SongTeacher({
             </button>
           )}
         </div>
-        <div className="desk">
-          <div className="transport">
-            <button
-              className="play"
-              aria-label={t(playing ? "stop" : "play")}
-              onClick={handlePlay}
-            >
-              {playing ? (
-                <Square size={17} fill="currentColor" />
-              ) : (
-                <Play size={18} fill="currentColor" />
-              )}
-            </button>
-            <div className="barControl">
+        {noteTrainer ? (
+          <>
+            {!(challenge && completed) && (
+              <NoteTrainer key={step} step={step} onComplete={onComplete} />
+            )}
+            {!challenge && step !== MatchStep.Recognize && (
+              <div className="noteTools">
+                <button onClick={() => exploreSong("Tune")}>
+                  <Music2 size={16} /> {t("msgMatchSong")}
+                </button>
+                <button onClick={() => exploreSong("Shapes")}>
+                  <Guitar size={16} /> {t("guideShapes")}
+                </button>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="desk">
+            <div className="transport">
               <button
-                aria-label={t("prevBar")}
-                disabled={!bar}
-                onClick={() => handleBar(bar - 1)}
+                className="play"
+                aria-label={t(playing ? "stop" : "play")}
+                onClick={handlePlay}
               >
-                <ChevronLeft size={18} />
+                {playing ? (
+                  <Square size={17} fill="currentColor" />
+                ) : (
+                  <Play size={18} fill="currentColor" />
+                )}
               </button>
-              <b>
-                {t("bar")} {bar + 1} / {score.length}
-              </b>
-              <button
-                aria-label={t("nextBar")}
-                disabled={bar === score.length - 1}
-                onClick={() => handleBar(bar + 1)}
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-            <select
-              aria-label={t("length")}
-              title={t("barTip")}
-              value={range || "all"}
-              onChange={(event) => {
-                pause();
-                setRange(
-                  event.target.value === "all" ? 0 : Number(event.target.value),
-                );
-              }}
-            >
-              <option value={1}>{t("one")}</option>
-              {[2, 3, 4]
-                .filter((count) => count <= score.length)
-                .map((count) => (
-                  <option key={count} value={count}>
-                    {count} {t("bars")}
-                  </option>
-                ))}
-              <option value="all">{t(notebook ? "mySong" : "whole")}</option>
-            </select>
-            <button
-              className="loop"
-              aria-label={t("loop")}
-              aria-pressed={loop}
-              onClick={() => setLoop(!loop)}
-            >
-              <Repeat2 size={17} />
-              <span>{t("loop")}</span>
-            </button>
-            <div className="tempo">
-              <input
-                aria-label={t("tempo")}
-                type="range"
-                min={32}
-                max={144}
-                step={1}
-                value={tempo}
-                onChange={(event) => setTempo(Number(event.target.value))}
-              />
-              <b title={t("bpmHelp")}>
-                {tempo} {t("bpm")}
-              </b>
-            </div>
-          </div>
-          <div className="library layers">
-            {allowedLayers(bars[bar]).map((name) => (
-              <button
-                key={name}
-                aria-pressed={name === layer}
-                onClick={() => {
+              <div className="barControl">
+                <button
+                  aria-label={t("prevBar")}
+                  disabled={!bar}
+                  onClick={() => handleBar(bar - 1)}
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <b>
+                  {t("bar")} {bar + 1} / {score.length}
+                </b>
+                <button
+                  aria-label={t("nextBar")}
+                  disabled={bar === score.length - 1}
+                  onClick={() => handleBar(bar + 1)}
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+              <select
+                aria-label={t("length")}
+                title={t("barTip")}
+                value={range || "all"}
+                onChange={(event) => {
                   pause();
-                  setLayer(name);
-                  setColumn(0);
-                  setEditing(false);
+                  setRange(
+                    event.target.value === "all"
+                      ? 0
+                      : Number(event.target.value),
+                  );
                 }}
               >
-                {name === "All parts" && <AudioLines size={16} />}
-                {partName(song, name)}
+                <option value={1}>{t("one")}</option>
+                {[2, 3, 4]
+                  .filter((count) => count <= score.length)
+                  .map((count) => (
+                    <option key={count} value={count}>
+                      {count} {t("bars")}
+                    </option>
+                  ))}
+                <option value="all">{t(notebook ? "mySong" : "whole")}</option>
+              </select>
+              <button
+                className="loop"
+                aria-label={t("loop")}
+                aria-pressed={loop}
+                onClick={() => setLoop(!loop)}
+              >
+                <Repeat2 size={17} />
+                <span>{t("loop")}</span>
               </button>
-            ))}
-            <button className="hide" aria-pressed={hidden} onClick={handleHide}>
-              {hidden ? <Eye size={16} /> : <EyeOff size={16} />}
-              {t(hidden ? "show" : "hide")}
-            </button>
-          </div>
-          {editing && (
-            <div className="editPanel">
-              <p>{t(bars[bar].bass ? "writeScore" : "write")}</p>
-              <div className="library">
-                {!bars[bar].bass && (
-                  <select
-                    aria-label={t("changeChord")}
-                    value={current.symbol}
-                    onChange={(event) =>
+              <div className="tempo">
+                <input
+                  aria-label={t("tempo")}
+                  type="range"
+                  min={32}
+                  max={144}
+                  step={1}
+                  value={tempo}
+                  onChange={(event) => setTempo(Number(event.target.value))}
+                />
+                <b title={t("bpmHelp")}>
+                  {tempo} {t("bpm")}
+                </b>
+              </div>
+            </div>
+            <div className="library layers">
+              {allowedLayers(bars[bar]).map((name) => (
+                <button
+                  key={name}
+                  aria-pressed={name === layer}
+                  onClick={() => {
+                    pause();
+                    setLayer(name);
+                    setColumn(0);
+                    setEditing(false);
+                  }}
+                >
+                  {name === "All parts" && <AudioLines size={16} />}
+                  {partName(song, name)}
+                </button>
+              ))}
+              <button
+                className="hide"
+                aria-pressed={hidden}
+                onClick={handleHide}
+              >
+                {hidden ? <Eye size={16} /> : <EyeOff size={16} />}
+                {t(hidden ? "show" : "hide")}
+              </button>
+            </div>
+            {editing && (
+              <div className="editPanel">
+                <p>{t(bars[bar].bass ? "writeScore" : "write")}</p>
+                <div className="library">
+                  {!bars[bar].bass && (
+                    <select
+                      aria-label={t("changeChord")}
+                      value={current.symbol}
+                      onChange={(event) =>
+                        change({
+                          ...bars[bar],
+                          harmony: bars[bar].harmony.map((name, i) =>
+                            i === Math.floor(column / 4)
+                              ? event.target.value
+                              : name,
+                          ),
+                        })
+                      }
+                    >
+                      {Object.keys(grips)
+                        .filter((symbol) =>
+                          grips[symbol].every((place) => Number(place[0]) >= 3),
+                        )
+                        .map((name) => (
+                          <option key={name}>{name}</option>
+                        ))}
+                    </select>
+                  )}
+                  <button
+                    onClick={() =>
                       change({
                         ...bars[bar],
-                        harmony: bars[bar].harmony.map((name, i) =>
-                          i === Math.floor(column / 4)
-                            ? event.target.value
-                            : name,
+                        lead: bars[bar].lead.map((value, i) =>
+                          i === column ? "" : value,
                         ),
                       })
                     }
                   >
-                    {Object.keys(grips)
-                      .filter((symbol) =>
-                        grips[symbol].every((place) => Number(place[0]) >= 3),
-                      )
-                      .map((name) => (
-                        <option key={name}>{name}</option>
-                      ))}
-                  </select>
-                )}
-                <button
-                  onClick={() =>
-                    change({
-                      ...bars[bar],
-                      lead: bars[bar].lead.map((value, i) =>
-                        i === column ? "" : value,
-                      ),
-                    })
-                  }
-                >
-                  {t("clear")}
-                </button>
-                <button
-                  onClick={() => {
-                    if (window.confirm(t("confirm"))) {
-                      change(source.bars[bar]);
-                    }
-                  }}
-                >
-                  {t("restore")}
-                </button>
+                    {t("clear")}
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (window.confirm(t("confirm"))) {
+                        change(source.bars[bar]);
+                      }
+                    }}
+                  >
+                    {t("restore")}
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
-          <Instrument
-            key={String(hidden) + song}
-            positions={hidden ? [] : positions}
-            active={hidden ? [] : current.places.map(pitch)}
-            onPick={handlePick}
-            previewStrums={editing}
-            grip={
-              hidden
-                ? undefined
-                : current.places.filter((place) => !picked.includes(place))
-            }
-          />
-          <div className="pickInfo">
-            {hidden ? (
-              <small>{t("listenBlind")}</small>
-            ) : (
-              <>
-                <b>
-                  {!twoLines && current.symbol + " · "}
-                  {t("count")} {time}
-                </b>
-                {current.places.length ? (
-                  parts.flatMap((part) =>
-                    current[part].map((place) => (
-                      <small key={place}>
-                        {pickingFinger(
-                          song,
-                          place,
-                          part,
-                          column,
-                          current.middle,
-                        )}{" "}
-                        · {placeLabel(place)}
-                      </small>
-                    )),
-                  )
-                ) : (
-                  <small>{t(column ? "ring" : "rest")}</small>
-                )}
-              </>
             )}
-          </div>
-          <ScoreTab
-            piece={song}
-            row={row}
-            column={column}
-            hidden={hidden}
-            onPreview={preview}
-          />
-          <p className="counting">{source.count}</p>
-          <div className="library toolbox">
-            {!editing && (
-              <button
-                className="coach"
-                aria-pressed={training}
-                onClick={training ? pause : startPractice}
-              >
-                <MousePointerClick size={17} />
-                {t(training ? "stopGuide" : "guide")}
-              </button>
-            )}
-            <button aria-pressed={editing} onClick={handleEdit}>
-              <PencilLine size={16} />
-              {t(editing ? "finishEdit" : "edit")}
-            </button>
-            {saved && (
-              <button
-                onClick={() => {
-                  pause();
-                  setEditing(false);
-                  setOriginal(!original);
-                }}
-              >
-                {t(original ? "version" : "original")}
-              </button>
-            )}
-            {ready && !editing && (
-              <Listener
-                solo
-                sounds={sounds}
-                playing={playing}
-                finished={matched}
-                onMatch={handleMatch}
+            {originalShape && (
+              <ChordShapePicker
+                symbol={current.symbol}
+                original={originalShape.places}
+                controls={controls}
+                onChange={pause}
               />
             )}
-          </div>
-          <b className="teacherMessage" role="status">
-            {matched ? t("done") : feedback}
-          </b>
-          {!hidden && current.top.length > 0 && (
-            <p className="connection">{connection}</p>
-          )}
-          {Math.max(...frets) - Math.min(...frets) > 3 && <p>{t("wide")}</p>}
-          <details>
-            <summary>
-              <ListMusic size={18} />
-              {t("more")}
-              <ChevronDown size={16} />
-            </summary>
-            <p>
-              {t("direction")} {t("pick")}
-            </p>
-            <p>
-              {t("terms")} {t("order")}
-            </p>
-            <p>{t("chords")}</p>
-            {source.source && (
-              <a href={source.source} target="_blank" rel="noreferrer">
-                {t("source")} · {source.title} ↗
-              </a>
+            <Instrument
+              key={String(hidden) + song}
+              chordShape={shape?.places}
+              barre={shape?.barre}
+              positions={hidden ? [] : positions}
+              active={hidden ? [] : current.places.map(pitch)}
+              onPick={handlePick}
+              previewStrums={editing}
+              grip={
+                hidden
+                  ? undefined
+                  : current.places.filter((place) => !picked.includes(place))
+              }
+            />
+            <div className="pickInfo">
+              {hidden ? (
+                <small>{t("listenBlind")}</small>
+              ) : (
+                <>
+                  <b>
+                    {(!twoLines || shape) && current.symbol + " · "}
+                    {t("count")} {time}
+                  </b>
+                  {shape ? (
+                    <small>
+                      {t(current.places.length ? "msgStrumShape" : "ring")}
+                    </small>
+                  ) : current.places.length ? (
+                    parts.flatMap((part) =>
+                      current[part].map((place) => (
+                        <small key={place}>
+                          {pickingFinger(
+                            song,
+                            place,
+                            part,
+                            column,
+                            current.middle,
+                          )}{" "}
+                          · {placeLabel(place)}
+                        </small>
+                      )),
+                    )
+                  ) : (
+                    <small>{t(column ? "ring" : "rest")}</small>
+                  )}
+                </>
+              )}
+            </div>
+            <ScoreTab
+              piece={song}
+              row={row}
+              column={column}
+              hidden={hidden}
+              onPreview={preview}
+            />
+            <p className="counting">{source.count}</p>
+            <div className="library toolbox">
+              {!editing && (
+                <button
+                  className="coach"
+                  aria-pressed={training}
+                  onClick={training ? pause : startPractice}
+                >
+                  <MousePointerClick size={17} />
+                  {t(training ? "stopGuide" : "guide")}
+                </button>
+              )}
+              <button aria-pressed={editing} onClick={handleEdit}>
+                <PencilLine size={16} />
+                {t(editing ? "finishEdit" : "edit")}
+              </button>
+              {saved && (
+                <button
+                  onClick={() => {
+                    pause();
+                    setEditing(false);
+                    setOriginal(!original);
+                  }}
+                >
+                  {t(original ? "version" : "original")}
+                </button>
+              )}
+              {ready && !editing && (
+                <Listener
+                  solo
+                  sounds={sounds}
+                  playing={playing}
+                  finished={matched}
+                  onMatch={handleMatch}
+                />
+              )}
+            </div>
+            <b className="teacherMessage" role="status">
+              {matched ? t("done") : feedback}
+            </b>
+            {!hidden && current.top.length > 0 && (
+              <p className="connection">{connection}</p>
             )}
-          </details>
-        </div>
-        <div className="assignment">
-          <div>
-            <label>{t("self")}</label>
-            <p>{hidden ? t("blindGoal") : custom ? t("custom") : goal}</p>
+            {Math.max(...frets) - Math.min(...frets) > 3 && <p>{t("wide")}</p>}
+            <details>
+              <summary>
+                <ListMusic size={18} />
+                {t("more")}
+                <ChevronDown size={16} />
+              </summary>
+              <p>
+                {t("direction")} {t("pick")}
+              </p>
+              <p>
+                {t("terms")} {t("order")}
+              </p>
+              <p>{t("chords")}</p>
+              {source.source && (
+                <a href={source.source} target="_blank" rel="noreferrer">
+                  {t("source")} · {source.title} ↗
+                </a>
+              )}
+            </details>
           </div>
-          <button onClick={onPractice}>
-            {t("practice")} <ArrowRight size={16} />
-          </button>
-        </div>
+        )}
+        {!challenge && (
+          <div className="assignment">
+            <div>
+              <label>{t("self")}</label>
+              <p>
+                {hidden
+                  ? t("blindGoal")
+                  : custom || exploringSong
+                    ? t("custom")
+                    : goal}
+              </p>
+            </div>
+            <button onClick={onPractice}>
+              {t("practice")} <ArrowRight size={16} />
+            </button>
+          </div>
+        )}
         {lesson.listen && !custom && !hidden && (
           <div className="listening">
             <label>
@@ -771,14 +863,16 @@ export function SongTeacher({
           </div>
         )}
       </article>
-      <details className="recording" open={notebook}>
-        <summary>
-          <Music2 size={17} />
-          {t("recording")}
-          <ChevronDown size={16} />
-        </summary>
-        <Song />
-      </details>
+      {!noteTrainer && (
+        <details className="recording" open={notebook}>
+          <summary>
+            <Music2 size={17} />
+            {t("recording")}
+            <ChevronDown size={16} />
+          </summary>
+          <Song />
+        </details>
+      )}
     </>
   );
 }

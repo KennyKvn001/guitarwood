@@ -9,6 +9,8 @@ import {
   Square,
 } from "lucide-react";
 import { getTranslation as t } from "@app/i18n/songText";
+import { BarreToggle } from "@app/components/ChordShapePicker";
+import type { ShapeControls } from "@app/hooks/useChordShapes";
 import { readLocalGuide } from "@app/views/mySong/chords/localChords";
 import {
   useLocalAnalysis,
@@ -16,6 +18,7 @@ import {
 } from "@app/views/mySong/chords/useLocalAnalysis";
 
 interface ChordFinderProps extends LocalOptions {
+  controls?: ShapeControls;
   onPause?: () => void;
 }
 function ListeningTime() {
@@ -112,6 +115,9 @@ export function ChordFinder(props: Readonly<ChordFinderProps>) {
           </>
         )}
       </div>
+      {props.controls && (
+        <BarreToggle controls={props.controls} onChange={onPause} />
+      )}
       <div className="analysisActions">
         {busy ? (
           <>

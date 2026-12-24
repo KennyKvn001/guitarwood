@@ -15,6 +15,7 @@ import { StyleCover } from "@app/views/styles/components/StyleCover";
 import { VideoImport } from "@app/views/mySong/youtube/VideoImport";
 import type { VideoLink } from "@app/views/mySong/youtube/videoLink";
 import { lessons } from "@app/common/music/course";
+import { lessonName, lessonNumber } from "@app/common/navigation/lessons";
 
 interface HomeViewProps {
   done: number[];
@@ -41,7 +42,6 @@ export function HomeView({
     [done],
   );
   const genre = courseStyles[next];
-  const title = genre ? styleText("lessons")[genre].name : lessons[next][0];
   const goal = genre ? t("msgStylesFocus")[genre] : lessons[next][1];
   const courseLabel =
     done.length === 0
@@ -72,11 +72,9 @@ export function HomeView({
         <button onClick={() => onLesson(next)}>
           <span className="routeLabel">
             <Headphones size={17} />
-            {t(courseLabel)} ·{" "}
-            {String(lessonOrder.indexOf(next) + 1).padStart(2, "0")} /{" "}
-            {lessonOrder.length}
+            {t(courseLabel)} · {lessonNumber(next)} / {lessonOrder.length}
           </span>
-          <strong>{title}</strong>
+          <strong>{lessonName(next)}</strong>
           <small>{goal}</small>
           <progress
             aria-label={t("progress")}
