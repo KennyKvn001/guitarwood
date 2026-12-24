@@ -1,0 +1,8 @@
+# Copyright 2026 Earwood
+[build]
+  base = ""
+  command = "pnpm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
