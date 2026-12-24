@@ -13,24 +13,21 @@ export default defineConfig(({ mode }) => {
     (mode === "production" && BACKEND_URL_PROD?.trim()) ||
     BACKEND_URL_DEV?.trim();
 
-  return {
-    plugins: [viteSingleFile()],
-    server: {
-      proxy: target ? { "/api": { target, changeOrigin: true } } : undefined,
+export default defineConfig({
+  plugins: [viteSingleFile()],
+  server: { proxy: { "/api": backend } },
+  preview: {
+    host: "127.0.0.1",
+    port: 4173,
+    strictPort: true,
+    headers: {
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
     },
-    preview: {
-      host: "127.0.0.1",
-      port: 4173,
-      strictPort: true,
-      headers: {
-        "X-Content-Type-Options": "nosniff",
-        "Referrer-Policy": "strict-origin-when-cross-origin",
-      },
-    },
-    resolve: { alias: { "@app": new URL("./src", import.meta.url).pathname } },
-    test: {
-      environment: "jsdom",
-      include: ["tests/**/*.test.{ts,tsx}"],
-    },
-  };
+  },
+  resolve: { alias: { "@app": new URL("./src", import.meta.url).pathname } },
+  test: {
+    environment: "jsdom",
+    include: ["tests/**/*.test.{ts,tsx}"],
+  },
 });
