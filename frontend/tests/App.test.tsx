@@ -53,6 +53,42 @@ function lessonMenu() {
   return within(screen.getByRole("navigation", { name: t("menu") }));
 }
 
+it("closes the menu with Escape and resets practice when the browser changes lessons", () => {
+  openLesson("#direction");
+  const menu = screen.getByRole("button", { name: t("menu") });
+  fireEvent.click(menu);
+  expect(menu.getAttribute("aria-expanded")).toBe("true");
+  fireEvent.keyDown(window, { key: "Escape" });
+  expect(menu.getAttribute("aria-expanded")).toBe("false");
+
+  fireEvent.click(
+    screen.getByRole("button", { name: t("practice"), pressed: false }),
+  );
+  fireEvent.click(menu);
+  history.replaceState(null, "", "#melody");
+  fireEvent(window, new HashChangeEvent("hashchange"));
+  expect(menu.getAttribute("aria-expanded")).toBe("false");
+  expect(
+    lessonMenu().getByRole("button", { current: "page" }).textContent,
+  ).toContain(lessons[2][0]);
+  expect(
+    screen.getByRole("button", { name: t("lesson"), pressed: true }),
+  ).toBeTruthy();
+});
+
+it("reads legacy song progress and falls back to home for an unknown hash", () => {
+  localStorage.setItem("earwood", "[6,7]");
+  history.replaceState(null, "", "#unknown");
+  render(<App />);
+  expect(
+    screen.getByRole("button", { name: new RegExp(t("msgResume")) }),
+  ).toBeTruthy();
+  expect(screen.getByText("1 / " + lessonOrder.length)).toBeTruthy();
+  fireEvent.click(lessonMenu().getByText(lessons[10][0]));
+  expect(location.hash).toBe("#by-ear");
+  expect(screen.getByText(t("msgLessonComplete"))).toBeTruthy();
+});
+
 function playReference(button: string) {
   fireEvent.click(screen.getByText(button));
   const note = vi.mocked(play).mock.lastCall?.[0][0][0];

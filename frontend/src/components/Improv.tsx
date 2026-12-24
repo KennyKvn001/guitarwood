@@ -9,6 +9,7 @@ import {
 } from "@app/common/music/backing";
 import { audioTime, play, stop } from "@app/common/audio/audio";
 import { Listener } from "@app/components/Listener";
+import { SongContext } from "@app/common/context/songContext";
 import { Play, Square } from "lucide-react";
 const empty: number[][] = [];
 const steps = [
@@ -156,7 +157,6 @@ export function Song() {
     </article>
   );
 }
-import { SongContext } from "@app/views/mySong/MySong";
 import { getTranslation as songText } from "@app/i18n/songText";
 import { Instrument } from "@app/components/Instrument";
 import { Fretboard } from "@app/components/Fretboard";

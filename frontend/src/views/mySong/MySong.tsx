@@ -1,11 +1,5 @@
 // Copyright 2026 Earwood
-import React, {
-  createContext,
-  useState,
-  useCallback,
-  useMemo,
-  useRef,
-} from "react";
+import React, { useState, useCallback, useMemo, useRef } from "react";
 import {
   AudioLines,
   Upload,
@@ -82,7 +76,6 @@ import { guitarReference } from "@app/views/mySong/youtube/chartRecording";
 import { indexAt } from "@app/views/mySong/youtube/chordChart";
 import { YouTubeLesson } from "@app/views/mySong/youtube/YouTubeLesson";
 import type { VideoLink } from "@app/views/mySong/youtube/videoLink";
-export const SongContext = createContext<(file?: File) => void>(() => {});
 interface MySongProps {
   library: ReturnType<typeof useRecording>;
 }
