@@ -1,9 +1,17 @@
 // Copyright 2026 Earwood
+import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
-// The FastAPI backend serves /api. Start it in the backend folder.
-const backend = "http://127.0.0.1:8787";
+export default defineConfig(({ mode }) => {
+  const { BACKEND_URL_DEV, BACKEND_URL_PROD } = loadEnv(
+    mode,
+    ".",
+    "BACKEND_URL_",
+  );
+  const target =
+    (mode === "production" && BACKEND_URL_PROD?.trim()) ||
+    BACKEND_URL_DEV?.trim();
 
 export default defineConfig({
   plugins: [viteSingleFile()],
