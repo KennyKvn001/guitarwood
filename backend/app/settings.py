@@ -4,9 +4,9 @@
 import os
 from dataclasses import dataclass
 
-DEFAULT_HOST = "0.0.0.0"
+DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8787
-DEFAULT_ALLOWED_HOSTS = ("guitarwood.onrender.com", "localhost", "0.0.0.0")
+DEFAULT_ALLOWED_HOSTS = ("guitarwood.onrender.com", "localhost", "127.0.0.1", "0.0.0.0")
 DEFAULT_SUBMISSIONS_PER_HOUR = 60
 
 
